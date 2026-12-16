@@ -1,0 +1,4 @@
+2x2 differential identities and both residual invariants: exact
+counts by coefficient 3h/gamma: {-3: 1024, -2: 1536, 0: 52480, 2: 1536, 3: 1024}
+strict positivity iff |gamma| < 1; query, key, (D,m), E[X|s], moments to order 3: exact
+hard layer unchanged, all 4096 coefficients verified

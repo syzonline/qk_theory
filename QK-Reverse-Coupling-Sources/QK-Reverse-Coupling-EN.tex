@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,geometry,xcolor,hyperref,fancyhdr,array,tabularx}
+\geometry{left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=25pt,headsep=6.1mm,footskip=10mm}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{muted}{HTML}{405E70}
+\definecolor{teal}{HTML}{006C68}
+\definecolor{rust}{HTML}{A74324}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{line}{HTML}{ADCBCB}
+\newfontfamily\en{DejaVu Sans}
+\newif\ifcn
+\cnfalse
+\ifcn
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\linespread{1.435}
+\newcommand{\hdr}{命题 C\hspace{2mm} / \hspace{2mm}单向匹配与反向分量}
+\newcommand{\scope}{八比特双线性检索}
+\newcommand{\series}{理论报告\enspace / \enspace 同步梯度流}
+\hypersetup{pdftitle={单向匹配为何产生反向分量？命题 C 的证明与数值验证},pdflang={zh-CN}}
+\else
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\linespread{1.24}
+\newcommand{\hdr}{Proposition C\hspace{2mm} / \hspace{2mm}Reverse coupling}
+\newcommand{\scope}{Eight-bit bilinear retrieval}
+\newcommand{\series}{Theory report\enspace / \enspace Joint gradient flow}
+\hypersetup{pdftitle={Reverse coupling from a one-way target in query–key training},pdflang={en-US}}
+\fi
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3.5pt}\setlength{\belowdisplayshortskip}{3.5pt}
+\renewcommand{\arraystretch}{1.23}
+\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\en\small\color{teal}\bfseries QK}\hspace{2.5mm}{\sffamily\small\color{muted}\hdr}}
+\fancyhead[R]{{\sffamily\small\color{muted}\scope}}
+\fancyfoot[L]{{\sffamily\footnotesize\color{muted}\series}}
+\fancyfoot[R]{{\en\footnotesize\color{muted}2026.12.16\hspace{3mm}\textcolor{teal}{\bfseries\thepage}\, / \,14}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hh}[2]{\newpage\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\large\color{teal}#1}\hspace{3mm}{\sffamily\bfseries\fontsize{18pt}{23pt}\selectfont\color{ink}#2}\par\vspace{1pt}}
+\newcommand{\ssub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12pt}{16pt}\selectfont\color{teal}#1}\par\nobreak}
+\providecommand{\strong}[1]{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\nav}[3]{\hyperlink{part#1.1}{\sffamily\bfseries #2} & #3\\}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newcommand{\off}{\operatorname{Off}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Yst}{Y_*}
+\newcommand{\cmark}[1]{\textcolor{teal}{\bfseries\sffamily #1}}
+\newcommand{\reporttitleqk}[1]{{\sffamily\bfseries\fontsize{24pt}{30pt}\selectfont #1\par}}
+\begin{document}\color{ink}
+
+\pdfbookmark[1]{Abstract and guide}{overview}
+\reporttitleqk{Reverse coupling from a one-way target\\in query–key training}
+{\sffamily\large\color{muted}Proposition C, its proof and numerical tests\par}
+\vspace{5pt}
+\strong{Question.} Suppose the data leave a single nonzero cross-group coefficient, coupling query bit 1 to key bit 5. Why does the score also respond to query bit 5 paired with key bit 1? How long does that reverse effect last?
+
+\boxit{\strong{Main result.} Write $G=U^\top V$ and measure progress by the mean diagonal score $\alpha=\tr G/8$. Under the conditions on page 4, updating both projections simultaneously on the same loss gives
+\[
+ \underbrace{G_{15}-\lambda}_{\text{forward error}}=\frac{4\lambda}{5\alpha}+O(\alpha^{-2}),\qquad
+ \underbrace{G_{51}}_{\text{reverse term}}=\frac{4\lambda}{5\alpha}+O(\alpha^{-2}).
+\]
+Direct optimization of $G$ bounds the sum of the absolute errors by $O(e^{-3\alpha/8})$. The reverse term vanishes in both models. The rate at matched progress distinguishes them.}
+
+\ssub{Abstract}
+We construct a distribution of negative keys for a retrieval problem with two groups of four binary attributes. The pairing changes while the query and negative-key marginals, the distribution of within-group comparisons, and the conditional mean comparison matrix given the query stay fixed. Both models minimize the same population logistic loss on pairs of candidates.
+
+We first isolate one coupled pair and six scalar coordinates. Their exact dynamics show that both groups of diagonal scores grow at comparable rates throughout the admissible range of the original distribution. We then isolate a symmetric correction from the sum of the two Gram matrices. It drives the forward and reverse coordinates equally. The curvature of the hardest comparisons determines the coefficient $4/5$.
+
+Starting from zero scores in the original design, the reverse term appears at second order and the forward term at third order. For a nonzero target, the reverse term changes sign at least once during joint training. These statements concern raw score differences. A nonzero interaction alone does not imply a retrieval error.
+\ssub{Guide to the argument}
+\begin{tabularx}{\linewidth}{@{}p{20mm}X@{}}
+\toprule
+\nav{02}{02--04}{Decoding, functional independence, the retrieval task and Proposition C.}
+\nav{05}{05--07}{The target, its curvature and the growth of both attribute groups.}
+\nav{08}{08--09}{Convergence of the residual and the first correction in the reverse coordinate.}
+\nav{10}{10--12}{Direct optimization, onset and sign reversal, stability and an extended distribution.}
+\nav{13}{13--14}{Numerical tests, scope and what a maximum-margin solution can identify.}
+\bottomrule
+\end{tabularx}
+\smallnote{The model uses a fixed orthonormal encoder, one head, two candidates and full-batch Euclidean gradient flow. Both projections are trainable. Throughout, $V$ denotes the key factor.}
+
+\hh{02}{Decoding and matching are different tests}
+\ssub{Three questions about a pair of representations}
+Split each input into two groups of attributes, writing the query as $x=(x_A,x_B)$ and the key as $y=(y_A,y_B)$. The representations are $Ux$ and $Vy$. If $U$ and $V$ each have full column rank, left inverses recover the attributes on each side. This establishes \strong{linear decodability}.
+
+Scoring also requires an inner product between the two representations. Write $G=U^\top V$. In the input coordinates,
+\[
+ (Ux)^\top(Vy)=x_A^\top G_{AA}y_A+x_B^\top G_{BB}y_B
+ +\underbrace{x_A^\top G_{AB}y_B+x_B^\top G_{BA}y_A}_{\text{cross-group contributions}}.
+\]
+When only the key's group $B$ changes, query group $A$ contributes $x_A^\top G_{AB}\Delta y_B$ to the score difference. If the queries and key differences span their respective spaces, this contribution vanishes identically exactly when $G_{AB}=0$. We call matching \strong{functionally independent} when both cross-group blocks vanish.
+
+Take $U^\top U=I$ and $V=UP$, where $P$ exchanges the two groups. Then $V^\top V=I$ as well, yet $G=P$. Each side is an orthonormal frame and every matched pair crosses groups. The example motivates measuring $G$ directly.
+\ssub{Reading out a directed interaction from margins}
+For the signed inputs defined on the next page, flip just bit $j$ of the negative key. Write $M_j$ for the positive score minus the negative score. With uniform independent signs,
+\[
+ M_j(s)=\tfrac12\sum_iG_{ij}s_i s_j,\qquad
+ 2\E_s[s_i s_jM_j(s)]=G_{ij},\qquad
+ \min_s M_j(s)=\tfrac12\Big(G_{jj}-\sum_{i\ne j}|G_{ij}|\Big).
+\]
+The second identity follows by averaging sign products. For the last, choose every off-diagonal term to have its least favorable sign. A negative margin is a \strong{retrieval error}, and a zero margin is a tie. If each positive diagonal entry exceeds the sum of absolute off-diagonal entries in its column, all single-bit comparisons remain correct even with nonzero cross-group coupling.
+\ssub{Why a more selective comparison is needed}
+An earlier finite-sample pilot used 32 random initializations and 400 Adam steps. In the original sampling condition, 278 of 65,536 single-bit comparisons were wrong. Removing the two designated cross-group blocks eliminated all 278 errors. Yet 20 of the 34 other equal-size partitions did so as well. Removing entries changed decisions, but this test alone could not isolate the direction learned during training.
+\boxit{\strong{Test used here.} Fix a directed pair in advance and train two parameterizations on the same data. Single-bit margins reveal the onset, sign and decay of the interaction in each direction.}
+\smallnote{The pilot counts come from the original-sampling row of the project's partition audit. They motivate the question. The theorem and the numerical tests below use the explicitly defined population flow.}
+
+\hh{03}{The retrieval task and the two flows}
+\ssub{From candidate scores to logistic loss}
+Let $s\in\{-1,1\}^8$. The first four bits form group $A$, and the last four form group $B$. The query and positive key are $x=y^+=s/2$. The negative key is $y^-=s\odot(1-2m)/2$. Each half of the training mask $m=(m_A,m_B)$ is nonempty, so there are $256\times15^2=57{,}600$ comparisons. The diagnostic test flips just one bit.
+\[
+ X=x(y^+-y^-)^\top=\tfrac12s(s\odot m)^\top,\qquad
+ z_i=\inn G{X_i}=x_i^\top G(y_i^+-y_i^-).
+\]
+Here $i$ indexes comparisons and $\inn R X=\tr(R^\top X)$. The two-candidate softmax gives the positive key probability $(1+e^{-z_i})^{-1}$. For weights $p_i$ on page 4, the negative log likelihood and its negative gradient are
+\[
+ L(G)=\sum_i p_i\log(1+e^{-z_i}),\qquad
+ F(G)=-\nabla_G L=\sum_i p_i X_i w(z_i),\quad w(z)=(1+e^z)^{-1}.
+\]
+\ssub{Simultaneous updates to the query and key factors}
+Fix an encoder $E$ with $E^\top E=I_8$ and set $U=H^{-1/4}W_QE,\ V=H^{-1/4}W_KE\in\mathbb R^{H\times8}$. The inner product absorbs the attention scale $H^{-1/2}$. After a constant rescaling of time, $\dd G=(\dd U)^\top V+U^\top\dd V$ gives $\dot U=VF^\top$ and $\dot V=UF$. With $A=U^\top U$ and $K=V^\top V$ we have
+\[
+ \dot G=AF+FK,\qquad \dot A=FG^\top+GF^\top,\qquad
+ \dot K=F^\top G+G^\top F. \tag{1}
+\]
+The comparator treats $G$ as the parameter and evolves $\dot G=F$. The loss derivatives are $-\norm{VF^\top}_F^2-\norm{UF}_F^2$ for the joint flow and $-\norm F_F^2$ for the direct flow. Since $\norm F_F\le4$, factor norms grow at most exponentially. Both flows exist for all positive times.
+\ssub{A sufficient condition for decodability throughout training}
+Suppose initially $G=a_0I$ and $A=K=r_0I$. Put $d^2=r_0^2-a_0^2$ and define
+\[
+ \mathcal M=\begin{pmatrix}A&G\\G^\top&K\end{pmatrix},\quad
+ \mathcal D=\begin{pmatrix}0&F\\F^\top&0\end{pmatrix},\quad J_0=\diag(I_8,-I_8).
+\]
+Equation (1) gives $\dot{\mathcal M}=\mathcal D\mathcal M+\mathcal M\mathcal D$. Since $\mathcal D J_0+J_0\mathcal D=0$, the matrix $\mathcal M J_0\mathcal M$ satisfies the same linear equation along this trajectory and starts at $d^2J_0$. Its unique solution is constant. Thus $A^2=GG^\top+d^2I$ and $K^2=G^\top G+d^2I$. If $d>0$, both $A$ and $K$ dominate $dI$. Left inverses exist on both sides at every time. They may vary with time, and the columns need not stay orthogonal.
+\boxit{\strong{Canonical start.} With $U(0)=\binom{I_8}{0}$ and $V(0)=\binom{0}{I_8}$ we have $d=1$. Both encodings preserve the input while $G(0)=0$ assigns identical initial scores to all candidates. Here $A(0)=K(0)$, yet $U(0)U(0)^\top\ne V(0)V(0)^\top$.}
+
+\hh{04}{The distribution and Proposition C}
+\ssub{Specifying a single direction}
+Let $\gamma=\tanh(\lambda/2)$, with $|m_A|$ counting flipped bits. Let $e_5,e_6$ be the first two four-dimensional basis vectors of group $B$, $n=(1,1,0,0)$ and $\bar n=\mathbf1-n$. Define
+\[
+ \begin{aligned}
+ p(s,m)&=\frac{1+\gamma s_1s_5 c(m_A,m_B)}{57{,}600},\\
+ c(m_A,m_B)&=\mathbf1_{m_B=e_5}
+ \big(\mathbf1_{|m_A|\in\{1,3\}}-4\mathbf1_{m_A\in\{n,\bar n\}}\big).
+ \end{aligned}\tag{2}
+\]
+Since $\max|c|=4$ and both signs occur, all probabilities are nonnegative exactly when $|\gamma|\le1/4$, or $|\lambda|\le\log(5/3)$. At the endpoints some three-flip comparisons have zero mass. Every comparison with one flip in each group retains positive mass. A one-way target means the limiting cross-group matrix is $\lambda E_{15}$. Training still includes comparisons with $X_{51}\ne0$.
+
+For example, conditional on flipping just bits 1 and 5, the odds of $s_1s_5=1$ versus $-1$ equal $(1+\gamma)/(1-\gamma)=e^\lambda$. At $\gamma=0.2$ the odds are $1.5$ to one. These odds are set by sampling. The loss contains no matrix target or regularizer.
+\ssub{What stays fixed relative to uniform sampling}
+For each query, eight coefficients of $+1$ cancel two of $-4$. Complementary first-group masks have the same coefficient, so $\sum_m c=0$ and $\sum_m cm=0$. This preserves the query marginal and $\E[X\mid s]$. At a fixed negative key, reconstructing the query with complementary first-group masks changes the sign of $s_1s_5$, preserving the negative-key marginal.
+
+Define $D_{\rm in}=\operatorname{blockdiag}(X_{AA},X_{BB})$. Flipping all signs of query group $A$ fixes $(D_{\rm in},m)$ and negates the perturbation, preserving the joint law of this pair. The conditional mean and the query marginal also determine the second cross-moments of query and negative key. Global sign reversal kills odd moments. All joint moments through degree three therefore stay fixed.
+\ssub{Proposition C}
+Fix any admissible distribution in (2). Assume the initial matrices can be realized by actual factors $U,V$ and satisfy
+\[
+ G(0)=a_0I,\quad A(0)=K(0)=r_0I,\qquad r_0\ge|a_0|,\quad r_0+a_0>0 .
+\]
+If $r_0>|a_0|$, the joint Gram matrix has rank 16 and requires $H\ge16$. If $r_0=a_0>0$, $H\ge8$ suffices. For each such initial state and a neighborhood of realizable perturbations, the joint flow has $\alpha=\tr G/8\to\infty$ and
+\[
+ (G_{15}-\lambda,\ G_{51})=\frac{4\lambda}{5\alpha}(1,1)+O(\alpha^{-2}).
+\]
+Direct training from any finite initial matrix gives $O(e^{-3\alpha/8})$ for both errors. Page 11 gives the early expansion from zero scores under (2). Page 12 gives a second design covering every finite $\lambda$. The constants in the asymptotic estimates may depend on the distribution and the initialization.
+
+\hh{05}{The target and its curvature}
+Let $\Sset=\{i:|m_A|=|m_B|=1\}$ be the 4,096 comparisons with one flip in each group. We call this the hard stratum. Page 8 proves that it dominates the gradient at late times. Set
+\[
+ T=\diag(I_4,-I_4),\qquad \mathcal V=T^\perp,\qquad \W=\{I,T\}^\perp .
+\]
+Write $\Pi$ and $Q$ for the orthogonal projections onto $\mathcal V$ and $\W$. On $\Sset$, $\tr X=1$ and $\inn T X=0$. The uniform mean of $X$ on $\Sset$ is $I/8$.
+\ssub{A residual that equalizes all hard comparisons}
+On $\mathcal V$, consider the potential $\Phi$ and the candidate residual $R_*$,
+\[
+ \Phi(R)=\sum_{i\in\Sset}p_i e^{-\inn R{X_i}}+\tfrac12\tr R,\quad
+ R_*=\log(4/225)I+\lambda E_{15}+\log(1-\gamma^2)(E_{55}+T/8). \tag{3}
+\]
+Here $E_{ij}$ is a matrix unit. Since $\inn T{E_{55}}=-1$ and $\norm T_F^2=8$, the final term is orthogonal to $T$. When $m_5=1$, the identity
+$(1+\gamma s_1s_5)e^{-\lambda s_1s_5/2}=\sqrt{1-\gamma^2}$ cancels the exponential from the fifth diagonal entry. When $m_5=0$, both factors equal one. Thus
+\[
+ q_i^*=p_i e^{-\inn{R_*}{X_i}}=1/1024\quad (i\in\Sset),\qquad
+ \sum_{\Sset} q_i^*=4,\qquad \sum_{\Sset} q_i^* X_i=I/2.
+\]
+For $v_i=\inn{R-R_*}{X_i}$, this gives $\Phi(R)-\Phi(R_*)=\sum_{\Sset} q_i^*(e^{-v_i}-1+v_i)\ge0$.
+Equality requires $v_i=0$ for every hard comparison.
+\ssub{The only unobserved direction}
+The Hessian is $\HH=\nabla^2\Phi(R_*)=4\,\E_{\Sset}[X\otimes X]$, where the expectation is uniform and $(X\otimes X)D=X\inn X D$. For $i\ne j$, $X_{ij}=m_js_is_j/2$. Products from distinct unordered pairs have a sign with odd multiplicity and average to zero. Each reciprocal pair thus forms a separate block. A bit is selected with probability $1/4$, and a given pair in different groups with probability $1/16$. Consequently
+\[
+ \HH_{\{ij,ji\}}=
+ \begin{cases}
+ \tfrac1{16}\begin{pmatrix}4&1\\1&4\end{pmatrix},&\text{different groups},\\[2pt]
+ I_2/4,&\text{same group},
+ \end{cases}
+ \qquad
+ \HH_{\rm diag}=\begin{pmatrix}I_4/4&\mathbf1\mathbf1^\top/16\\
+ \mathbf1\mathbf1^\top/16&I_4/4\end{pmatrix}.
+\]
+The diagonal block has eigenvalues $1/2$ on $I$, zero on $T$, and $1/4$ on the other six directions. Hence $\HH$ has rank 63 with kernel $\spn(T)$, and $\HH|_{\mathcal V}\succeq 3I_{\mathcal V}/16$. This proves uniqueness on $\mathcal V$.
+\boxit{\strong{A geometric bound}\quad For some $c_0>0$, every $Y\in\W$ satisfies $\min_{i\in\Sset}\inn Y{X_i}\le-c_0\norm Y_F$. The inner products average to zero. If all are nonnegative they vanish, so the rank calculation forces $Y=0$. Compactness of the unit sphere gives a uniform constant.}
+
+\ssub{The full data span one more dimension}
+For example, a mask flipping bits 1, 5 and 6 has positive mass under both designs and gives $\inn T X=-1/2$. The full positive support therefore has rank 64. Easier comparisons can move the diagonal difference between groups even though the hard stratum cannot see it.
+
+\hh{06}{A lower bound from the coupled pair}
+\ssub{Six scalar equations and one matrix block}
+Flipping any one of $s_2,s_3,s_4,s_6,s_7,s_8$ preserves (2). If $P$ is the corresponding diagonal sign matrix, $X$ becomes $PXP$ and $F(PGP)=PF(G)P$. The symmetric initial state is fixed by these conjugations. Uniqueness in (1) therefore confines $G,A,K,F$ to a $2\times2$ block on $\{1,5\}$ and six scalar entries. Put
+\[
+ S=\tr A=\tr K,\quad t_j(t)=\int_0^t F_{jj}(v)\,\dd v,\quad
+ l_j=2t_j\ (j\ne1,5),\quad l_*=t_1+t_5,\quad u=\tfrac14\sum_jt_j.
+\]
+Equation (1) preserves equality of the traces. Since $X_{jj}=m_j/2\ge0$ and every hard comparison has positive mass, $F_{jj}>0$. For each scalar entry, $A_{jj}=K_{jj}$ and $\dd G_{jj}/\dd l_j=A_{jj}$, $\dd A_{jj}/\dd l_j=G_{jj}$. Thus
+\[
+ G_{jj}=a_0\cosh l_j+r_0\sinh l_j,\qquad A_{jj}=K_{jj}=r_0\cosh l_j+a_0\sinh l_j.
+\]
+\ssub{An exact representation of the coupled block}
+Set $d=\sqrt{r_0^2-a_0^2}$. Use subscript $p$ for the pair $\{1,5\}$ and decompose $F_p$ as
+\[
+ C(x)=\begin{pmatrix}x_1&x_2\\-x_2&x_1\end{pmatrix},\quad
+ D(y)=\begin{pmatrix}y_1&y_2\\y_2&-y_1\end{pmatrix},\qquad F_p=(C(f)+D(g))/2.
+\]
+Then $f_1=F_{11}+F_{55}=\dot l_*$. Along the actual $F_p(t)$ solve $\dot x=hf$, $\dot y=kg$, with
+$h=\sqrt{d^2+|x|^2}$, $k=\sqrt{1+|y|^2}$, $x(0)=(a_0,0)$ and $y(0)=0$. Writing $C=C(x)$ and $D=D(y)$, we obtain
+\[
+ G_p=kC+hD,\qquad A_p=hkI_2+CD,\qquad K_p=hkI_2+DC. \tag{4}
+\]
+Indeed $\dot h=x^\top f$ and $\dot k=y^\top g$. The identities $CD C(f)+C(f)DC=2(x^\top f)D$ and $CD D(g)+D(g)DC=2(y^\top g)C$ give the equation for $\dot G_p$. Differentiating $A_p$ yields $(kx^\top f+hy^\top g)I_2+h C(f)D+k CD(g)$ as in (1). Reversing the products gives $\dot K_p$. All initial values agree, so uniqueness proves (4).
+\ssub{A bound valid from initialization}
+If $d>0$, then $\dd\,\operatorname{arsinh}(x_1/d)/\dd t=h\dot l_*/\sqrt{d^2+x_1^2}\ge\dot l_*$. Thus $x_1\ge a_0\cosh l_*+r_0\sinh l_*$. Its leading exponential has positive coefficient. For bounded $l_*$ use $h\ge d$. If $d=0$, then $a_0=r_0>0$ and $\dot x_1\ge x_1\dot l_*$ gives $x_1\ge a_0e^{l_*}>0$. In either case $\tr A_p=2hk\ge 2c e^{l_*}$ for some $c>0$. Since $2l_*+\sum_{j\ne1,5}l_j=8u$, the arithmetic--geometric mean inequality gives
+\[
+ \boxed{\quad S\ge c\big(2e^{l_*}+\sum_{j\ne1,5} e^{l_j}\big)\ge8c e^u.\quad} \tag{5}
+\]
+
+\hh{07}{Both groups grow at comparable rates}
+Let $c,C$ denote positive constants that may vary between bounds. Define
+\[
+ \alpha=\tr G/8,\quad \beta=\inn G T/8,\quad Y=QG,\qquad G=\alpha I+\beta T+Y.
+\]
+Write $m_*=\min_{p_i>0} z_i$ and $p_{\min}=\min_{p_i>0}p_i$. Restricting both minima to the support handles the endpoints $|\gamma|=1/4$. On $\Sset$, $z_i=\alpha+\inn Y{X_i}$. The bound on page 5 and $2\tr G\le\tr A+\tr K$ imply
+\[
+ m_*\le\alpha-c_0\norm Y_F,\qquad 8\alpha\le S. \tag{6}
+\]
+\ssub{An upper bound from the smallest margin}
+Using $\dot S=2\inn G F$ and $\dot u=\tr F/4$ gives
+\[
+ \frac{\dd S}{\dd u}=8\frac{\sum_i p_i z_iw(z_i)}{\sum_i p_i(\tr X_i)w(z_i)}\le8m_*+C.
+\]
+To justify the inequality, first suppose $m_*\ge0$. Because $\tr X_i\ge1$, the denominator is at least $\sum_i p_iw(z_i)\ge p_{\min}e^{-m_*}/2$. Subtracting $m_*\sum_i p_iw(z_i)$ from the numerator leaves at most $e^{-m_*}/e$, by $xe^{-x}\le1/e$ for $x\ge0$. If $m_*<0$, the denominator is at least $p_{\min}/2$ and the numerator at most $1/e$. Loss decreases along the flow, so $m_*\ge-L(0)/p_{\min}$. Increasing $C$ covers this case as well. Equation (6) now gives
+\[
+ S_u\le S-8c_0\norm Y_F+C,\qquad
+ (e^{-u}S)_u\le-8c_0 e^{-u}\norm Y_F+C e^{-u}. \tag{7}
+\]
+If $u$ stayed bounded, (7) would bound $S$ and hence $\norm G_F\le S$. All margins would remain bounded, forcing $\tr F$ to stay above a positive constant. Thus $u\to\infty$. Integrating (7) and applying (5) yields
+\[
+ S=\Theta(e^u),\qquad \int_0^\infty e^{-u}\norm Y_F\,\dd u<\infty.
+\]
+\ssub{Why neither group can stall}
+Since $\norm F_F\le4\tr F$, (1) gives $\norm{G_u}_F\le32S$. Hence $e^{-u}Y$ has bounded derivative. Its norm is integrable and Lipschitz, so tends to zero. Otherwise repeated excursions above a positive threshold would contribute infinite area. Thus $Y=o(S)$.
+
+By (5) each of the six $l_j$ and the two copies of $l_*$ is at most $u+O(1)$. Their sum is exactly $8u$, so each is also at least $u-O(1)$. The scalar formulas give $G_{jj}=\Theta(S)$ for all six entries. Each group has three of them. Since $Y=o(S)$, both $\alpha+\beta$ and $\alpha-\beta$ are $\Theta(S)$.
+\boxit{\strong{Consequence}\quad We have $\alpha\to\infty$, $Y=o(\alpha)$, and $|b|\le1-\varepsilon$ eventually for $b=\beta/\alpha$ and some $\varepsilon>0$. This controls the direction $T$ invisible to the hard stratum without assuming $b\to0$.}
+
+\hh{08}{Convergence of the absolute residual}
+\ssub{The hard stratum dominates the gradient}
+Set $B=I+bT$ and $\PP_b Z=BZ+ZB$. On $\Sset$ the margin is $\alpha+\inn Y{X_i}$. Each extra flip adds at least $\varepsilon\alpha/2$ to the diagonal contribution. All other margins are therefore at least $(1+\varepsilon/2)\alpha-o(\alpha)$. For some $\kappa>0$ we obtain
+\[
+ Z(Y)=\sum_{\Sset}p_i e^{-\inn Y{X_i}},\quad
+ M(Y)=\frac{\sum_{\Sset}p_i e^{-\inn Y{X_i}}X_i}{Z(Y)},\quad
+ \frac{F}{e^{-\alpha}Z(Y)}=M(Y)+O(e^{-\kappa\alpha}). \tag{8}
+\]
+Indeed, replacing $w(z_i)$ by $e^{-z_i}$ on $\Sset$ incurs relative error $O(e^{-\alpha+o(\alpha)})$, and $Z(Y)=e^{o(\alpha)}$. Also $\tr M=1$ and $\inn T M=0$.
+\ssub{Controlling the two Gram matrices}
+Differentiating $\Delta=UU^\top-VV^\top$ gives zero. Thus $A^2=GG^\top+U^\top\Delta U$ and $K^2=G^\top G-V^\top\Delta V$. The inequality $\norm A_{\rm op}^2\le\norm G_{\rm op}^2+\norm\Delta_{\rm op}\norm A_{\rm op}$ and its counterpart for $K$ give $A,K=O(\alpha)$. Since $B\succeq\varepsilon I$,
+\[
+ A(A-\alpha B)+(A-\alpha B)\alpha B=A^2-\alpha^2B^2
+ \quad\Longrightarrow\quad A,K=\alpha B+O(1+\norm Y_F).
+\]
+The right side of the identity is $O(\alpha(1+\norm Y_F))$. The linear operator on the left has smallest eigenvalue at least $\varepsilon\alpha$. Applying the same argument to $K$ and using (8) gives
+\[
+ J=\frac{\dot G}{\alpha e^{-\alpha}Z(Y)}=\PP_b M+o(1),\qquad \tr J/8=1/4+o(1).
+\]
+Thus $\alpha$ eventually increases strictly. Also $\PP_b$ preserves $\W$ and $Q\PP_b I=0$.
+\ssub{A strictly convex potential on the remaining coordinates}
+On $\W$, $W=\log Z$ has gradient $I/8-M$, zero at $Y_*=QR_*$ by (3). Its directional second derivative is a weighted variance. Zero variance requires constant inner products on $\Sset$, hence zero by their uniform mean. The rank calculation forces the direction to vanish. Thus $W$ is strictly convex. The bound on page 5 gives $W\ge c_0\norm Y_F+\log p_{\min}$. Since $\nabla W$ is bounded,
+\[
+ Y_\alpha=-4\PP_b\nabla W+o(1),\quad W_\alpha\le-8\varepsilon\norm{\nabla W}_F^2+o(1).
+\]
+Outside any fixed sublevel set above the minimum, convexity along rays from $Y_*$ and compactness of the boundary bound the gradient away from zero. The flow eventually enters each such set and stays there. Hence $Y\to Y_*$.
+\ssub{Returning to time}
+We have $\dd(e^\alpha/\alpha)/\dd t\to Z(Y_*)/4$. For $\dot\xi=\xi e^{-\xi}$, $\xi(0)=1$, one has $e^\xi/\xi\sim t$. Using $\sum q_i^*=4$ yields $\alpha-\xi\to\log(Z(Y_*)/4)=\tr R_*/8$, so $\Pi G=\xi I+R_*+o(1)$ and $\xi=\log t+\log\log t+o(1)$.
+
+\hh{09}{Why the coefficient is four fifths}
+\ssub{The sum of the Gram matrices produces the forcing}
+With $Y$ bounded, $A,K=\alpha B+O(1)$. From $\sigma_{\min}(G)\ge\varepsilon\alpha-O(1)$ and
+\[
+ (U-V)G^\top=\Delta U+U(G^\top-A)=O(\sqrt\alpha)
+\]
+we get $\norm{U-V}_F=O(\alpha^{-1/2})$. Consequently
+\[
+ A+K=G+G^\top+(U-V)^\top(U-V)
+ =2\alpha B+2\sym Y+O(\alpha^{-1}),\quad \sym Y=(Y+Y^\top)/2. \tag{9}
+\]
+The symmetric part of the limiting residual has value $\lambda/2$ in both reciprocal entries. An approximation retaining only the leading term $\alpha B$ in each Gram matrix would miss this contribution.
+\ssub{Expansion at fixed progress}
+Set $D=Y-Y_*$. By (3), $M_*=I/8$. The first variation of the denominator in (8) vanishes for $D\in\W$, so $\dd M_*[D]=-\HH D/4$. In the expression for $J$, the correction matrices $A-\alpha B$ and $K-\alpha B$ multiply $M=M_*+O(\norm D_F)$. Their sum is controlled by (9), giving
+\[
+ J=\PP_b M+\frac{\sym Y}{4\alpha}+O(\norm D_F/\alpha+\alpha^{-2}),\qquad
+ \tr J/8=1/4+O(\norm D_F/\alpha+\alpha^{-2}).
+\]
+Here $\tr(\PP_b M)=2$ and $\tr Y=0$. Projecting and using $Y_\alpha=QJ/(\tr J/8)$ yields
+\[
+ D_\alpha=-\PP_b\HH D+\frac{\sym Y_*}{\alpha}
+ +O\!\left(\norm D_F^2+\frac{\norm D_F}{\alpha}+\alpha^{-2}\right). \tag{10}
+\]
+On $\W$ use $r^2=\inn D{\HH D}$. The linear term contributes $-\inn{\HH D}{\PP_b\HH D}\le-2\varepsilon\norm{\HH D}_F^2$. Since $D=o(1)$, the quadratic error is absorbed by this contraction. Thus $r_\alpha\le-cr+C/\alpha$, using the upper right derivative at zero. Convolution with the decaying exponential gives $D=O(\alpha^{-1})$, making the remainder in (10) $O(\alpha^{-2})$.
+\ssub{Two scalar modes}
+On any cross-group entry, $\PP_b$ multiplies by $(1+b)+(1-b)=2$. Let $z_\pm=(D_{15}\pm D_{51})/2$. The Hessian eigenvalues are $5/16$ and $3/16$, respectively. Thus
+\[
+ (z_+)_\alpha=-\tfrac58 z_++\tfrac{\lambda}{2\alpha}+O(\alpha^{-2}),\qquad
+ (z_-)_\alpha=-\tfrac38 z_-+O(\alpha^{-2}).
+\]
+Subtract $4\lambda/(5\alpha)$ from $z_+$. Both resulting stable equations now have forcing of order $\alpha^{-2}$, so their solutions have the same bound.
+\boxit{\strong{Proposition C}\quad Both $G_{15}-\lambda$ and $G_{51}$ equal $4\lambda/(5\alpha)+O(\alpha^{-2})$. Replacing $\alpha$ by $\xi$ preserves the second-order bound since $\alpha-\xi$ is bounded. Using $\log t$ instead yields an error of order $\log\log t/(\log t)^2$.}
+
+\hh{10}{Direct optimization of the score matrix}
+\ssub{A comparison path for any finite initial matrix}
+Keep the data and loss fixed, and evolve $\dot G=F(G)$ directly. Set $\tau=\log(1+t)$, so that $G_\tau=e^\tau F(G)$. We seek a path with constant velocity $I$ in this time coordinate. On the hard stratum, $\tr X_i=1$ and $\sum_{\Sset}q_i^*X_i=I/2$. Subtracting $(\log 2)I$ from the intercept doubles each leading weight and gives exactly the required velocity. Thus
+\[
+ \bar G=\tau I+R_*-(\log 2)I,\qquad
+ e^\tau F(\bar G)=2\sum_{i\in\Sset}q_i^*X_i+O(e^{-\tau/2})=I+O(e^{-\tau/2}).
+\]
+The logistic approximation contributes $O(e^{-\tau})$ on $\Sset$. Every other comparison has $\tr X_i\ge3/2$, giving the displayed remainder. For $D=G-\bar G$, convexity of the loss gives $\inn D{F(G)-F(\bar G)}\le0$. Consequently
+\[
+ \tfrac12(\norm D_F^2)_\tau\le C e^{-\tau/2}\norm D_F,\qquad
+ \norm{D(\tau)}_F\le\norm{D(0)}_F+2C.
+\]
+The bound also holds at zeros of the norm by taking upper right derivatives.
+
+\ssub{Contraction on the identifiable subspace}
+Put $E=\Pi D$ and $y=\norm E_F$. The component parallel to $T$ has zero inner product with every hard comparison. Since $D$ is bounded, the remainder above stays uniformly small along the actual trajectory. Projecting its deviation from $\bar G$ gives
+\[
+ E_\tau=2\sum_{i\in\Sset}q_i^* X_i\big(e^{-\inn E{X_i}}-1\big)+O(e^{-\tau/2}).
+\]
+Take the inner product with $E$. For $x=\inn E{X_i}$ we have $|x|\le 2y$ and $x(e^{-x}-1)\le-e^{-|x|}x^2$. The bound $\HH|_{\mathcal V}\succeq3I_{\mathcal V}/16$ yields
+\[
+ y_\tau\le-\tfrac38 e^{-2y}y+Ce^{-\tau/2}.
+\]
+Boundedness of $y$ first gives a strictly positive lower bound on the contraction rate. Hence $y$ decays exponentially and is integrable. To recover the exponent $3/8$, put $v=e^{3\tau/8}y$. Using $1-e^{-2y}\le2y$ and an integrating factor gives
+\[
+ v_\tau\le\tfrac34 yv+Ce^{-\tau/8},\qquad
+ v(\tau)\le\big(v(0)+8C\big)\exp\!\left(\tfrac34\int_0^\infty y(s)\,\dd s\right).
+\]
+Both entries of interest survive projection onto $\mathcal V$. Since $\alpha=\tau+O(1)$,
+\[
+ \boxed{\quad |G_{15}-\lambda|+|G_{51}|=O(e^{-3\alpha/8})=O((1+t)^{-3/8}).\quad}\tag{11}
+\]
+This is an upper bound. The slowest mode may have zero amplitude. At matched progress, $\alpha G_{51}$ tends to zero here and to $4\lambda/5$ under joint training.
+
+\hh{11}{The reverse term appears first}
+\ssub{The two flows agree to the first relevant orders}
+Use the original distribution (2), with $G(0)=0$. For the joint flow take $A(0)=K(0)=r_0I$ with $r_0>0$. Since each bit flips with probability $8/15$ and the first moment is unchanged, $F(0)=qI$ with $q=2/15$. Thus $\dot\alpha(0)$ is $q$ for direct training and $2r_0q$ for joint training. Both give $G_\alpha(0)=I$.
+
+The derivatives $w'(0)=-1/4$ and $w''(0)=0$ give
+\[
+ F(G)=qI+L_1[G]+O(\norm G_F^3),\qquad
+ L_1[H]=-\tfrac14\E\big[X\inn H X\big].
+\]
+Equation (1) gives $A_\alpha=K_\alpha=(\alpha/r_0)I+O(\alpha^2)$ near zero. Thus both Gram matrices equal $(r_0+\alpha^2/(2r_0))I+O(\alpha^3)$. Dividing $\dot G$ by $\dot\alpha$ cancels this common scalar factor. Both flows therefore satisfy
+\[
+ G_\alpha=\frac{F(G)}{\tr F(G)/8}+O(\alpha^3).
+\]
+
+\ssub{Counting the contributions of the masks}
+For the reverse entry, $(L_1[I])_{51}=-\E[s_1s_5m_1|m|]/16$. For the forward entry replace $m_1$ by $m_5$. Only the perturbation with $m_B=e_5$ survives averaging over signs. Grouping the terms by $|m_A|=1,3,2$ gives
+\[
+ \begin{aligned}
+ (L_1[I])_{51}&=-\frac{\gamma}{16\cdot225}(1\cdot2+3\cdot4-4\cdot3)=-\frac{\gamma}{1800},\\
+ (L_1[I])_{15}&=-\frac{\gamma}{16\cdot225}(4\cdot2+4\cdot4-8\cdot3)=0.
+ \end{aligned}
+\]
+The remaining part of $L_1[I]$ is a scalar matrix, removed by trace normalization. Integration gives $G=\alpha I-\gamma\alpha^2 E_{51}/480+O(\alpha^3)$. To obtain the next forward term, note that $(L_1[E_{51}])_{15}=-\Prb(m_1m_5=1)/16=-4/225$. Substitution gives
+\[
+ (G_{15})_\alpha=\frac{\gamma\alpha^2}{480q}\frac4{225}+O(\alpha^3).
+\]
+Integrating once more yields the early expansion for either flow,
+\[
+ \boxed{\quad G_{51}=-\frac{\gamma}{480}\alpha^2+O(\alpha^3),\qquad
+ G_{15}=\frac{\gamma}{10800}\alpha^3+O(\alpha^4).\quad}\tag{12}
+\]
+\strong{Sign change.} For $\gamma\ne0$, the early reverse term has sign opposite to $\lambda$. Its late sign under joint training agrees with $\lambda$. Continuity in time guarantees at least one sign change. This argument gives neither uniqueness nor a corresponding guarantee for direct training.
+
+\hh{12}{Stability, exceptions and a wider design}
+\ssub{Small perturbations can break the initial symmetry}
+Fix a symmetric reference trajectory covered by the theorem. Choose $\varepsilon>0$ such that eventually $|b|\le1-3\varepsilon$. For $\eta>0$ set $\Omega=\{Y\in\W:W(Y)-W(Y_*)\le\eta\}$, a compact set. Nearby realizable initial conditions give a uniform bound on $\norm\Delta_{\rm op}$ by $\max(\norm{A(0)}_{\rm op},\norm{K(0)}_{\rm op})$. In the region
+\[
+ \alpha\ge a,\qquad |b|\le1-\varepsilon,\qquad Y\in\Omega,
+\]
+the estimates in (8) and the Gram matrix bounds on page 8 hold uniformly without block symmetry. For large $a$, $J=\PP_bM+O(\alpha^{-1})$. Using $\tr(\PP_bM)=2$ and $\inn T{\PP_bM}=2b$ gives
+\[
+ \frac{\dot\alpha}{\alpha e^{-\alpha}Z}>\frac18,\qquad
+ b_\alpha=\frac{\inn T J/\tr J-b}{\alpha}=O(\alpha^{-2}),\qquad
+ Y_\alpha=-4\PP_b\nabla W+O(\alpha^{-1}).
+\]
+Choose $a$ so that the total drift of $b$ is at most $C/a<\varepsilon$ and $W_\alpha<0$ on $\partial\Omega$, where the gradient is bounded away from zero. At a sufficiently late finite time the reference has $\alpha>2a$, $|b|\le1-3\varepsilon$ and $W(Y)-W(Y_*)<\eta/2$. Continuous dependence puts nearby trajectories inside the region with $|b|<1-2\varepsilon$. No boundary permits a first exit. If $\alpha$ stayed bounded, $\dot\alpha$ would have a positive lower bound. Thus $\alpha\to\infty$ and the proofs on pages 8--9 apply. The neighborhood may depend on the reference point and the distribution.
+
+\ssub{An excluded initialization}
+For $r_0=-a_0$, the six scalar entries obey $G_{jj}=-r_0e^{-l_j}\le0$. Flipping just bits 2 and 6 gives a nonpositive margin and has probability $1/225$. Hence $L\ge(\log 2)/225$. At $U=V=0$ the flow is stationary for every target.
+
+\ssub{Covering every finite target by changing easier comparisons}
+Replace $c(m_A,m_B)$ in (2) by $\widetilde c$ defined by
+\[
+ f(a)=\mathbf1_{|a|=1}-\tfrac23\mathbf1_{|a|=2},\qquad
+ \widetilde c=\mathbf1_{m_B=e_5}f(m_A)+\mathbf1_{m_B=e_5+e_6}f(\mathbf1-m_A).
+\]
+Since $f(0)=f(\mathbf1)=0$ and $\sum_a f(a)=0$, the query marginal and the second group's mask mean are preserved. Complementing the first mask in the second term gives $\sum_a(a+\mathbf1-a)f(a)=0$. At a fixed negative key, both terms flip bit 5 and exactly one flips bit 1, so their perturbations cancel. Reversing the first group's signs preserves $(D_{\rm in},m)$ and negates the perturbation.
+
+Since $|\widetilde c|\le1$, all probabilities are positive for every finite $\lambda$. Hard weights and sign symmetries are unchanged, so the late results on pages 5--10 hold. The early coefficients in (12) depend on the original easier comparisons.
+
+\hh{13}{Testing predictions at matched progress}
+\ssub{Experimental design}
+Set $H=16$, $U(0)=\binom{I_8}{0}$ and $V(0)=\binom{0}{I_8}$. Direct training starts from the same $G(0)=0$. In (2) choose $\gamma=0.2$, giving $\lambda=\log 1.5$ and the prediction $4\lambda/5\approx0.324372$. We integrate both flows to the same values of $\alpha$ and compare $\alpha(G_{15}-\lambda)$ with $\alpha G_{51}$. This controls for differences in overall training speed.
+
+\begin{center}\includegraphics[width=.99\linewidth]{comparison.pdf}\end{center}
+\smallnote{Figure 1. The solid teal line tracks joint training and the dashed orange line tracks direct training. Panel A shows early $G_{51}$ in thousandths. Panel B plots $\alpha G_{51}$ on a logarithmic horizontal axis. The horizontal dashed line marks the joint-flow prediction.}
+
+\ssub{From the sign change to the late coefficient}
+\begin{tabularx}{\linewidth}{@{}r *{3}{>{\raggedleft\arraybackslash}X} @{}}
+\toprule
+$\alpha$&Joint $\alpha(G_{15}-\lambda)$&Joint $\alpha G_{51}$&Direct $\alpha G_{51}$\\\midrule
+2& $-0.797894$& $-0.004512$& $-0.004823$\\
+10& $-0.353750$& $0.452786$& $0.130372$\\
+40& $0.353632$& $0.354222$& $0.000032$\\
+160& $0.331029$& $0.331121$& $|\cdot|<10^{-8}$\\
+640& $0.326001$& $0.326022$& $|\cdot|<10^{-8}$\\
+1280& $0.325184$& $0.325194$& $|\cdot|<10^{-8}$\\\bottomrule
+\end{tabularx}
+\smallnote{Table 1. Rows sample the same deterministic trajectories. The late direct-flow measurements reach numerical noise. Large $\alpha$ corresponds to exponentially long physical time and serves only to check the asymptotics.}
+
+The joint and direct trajectories each exhibit a zero crossing in this example, at $\alpha\approx3.149$ and $4.032$, respectively. By $\alpha=10$, the joint forward coefficient remains below its target while the reverse coefficient has already turned positive. At $\alpha=1280$ both scaled deviations approach $0.324372$, with about $0.25\%$ relative error for the reverse term.
+
+\smallnote{We used DOP853 with relative tolerance $2\times10^{-12}$, absolute tolerance $5\times10^{-14}$ and maximum step 1 in $\alpha$. We checked positive progress rates using $\tr\dot G$ and multiplied the numerator and denominator of the time change by $e^\alpha$ to avoid underflow.}
+
+\hh{14}{Checks, interpretation and limits}
+\ssub{Controls and independent checks}
+All rows below use jointly trained factors at $\alpha=1280$. The direction swap exchanges the two groups of input coordinates. In that row, $G_{15}$ becomes the reverse coefficient.
+\par
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Condition&Readout&Observed&Limit\\\midrule
+Original, $\gamma=-0.2$&$\alpha G_{51}$&$-0.325194$&$-0.324372$\\
+Direction swap, $\gamma=0.2$&$\alpha G_{15}$&$0.325194$&$0.324372$\\
+Zero perturbation&$\alpha G_{51}$&$|\cdot|<10^{-8}$&0\\
+Original endpoint, $\gamma=1/4$&$\alpha G_{51}$&$0.409702$&$0.408660$\\
+Extended design, $\gamma=0.8$&$\alpha G_{51}$&$1.763326$&$1.757780$\\\bottomrule
+\end{tabularx}
+
+\strong{Algebra.} Integer enumeration over 57,600 comparisons checks the marginals, conditional moments and all 4,096 hard weights. Rank modulo 101 gives a lower bound of 63, and the null direction $T$ gives the matching upper bound. Symbolic expansion checks the three differential identities in (4). Rational arithmetic checks the early coefficients.
+
+\strong{Trajectories.} For the symmetric initial state, comparisons with a fixed $(m,s_1s_5)$ have identical margins. The 57,600 terms therefore reduce exactly to 450 groups. We integrated the full comparison set again to $\alpha=40$ and compared the two implementations at 161 points. Across both directed coordinates, the maximum absolute discrepancy was $2.83\times10^{-12}$ for the joint flow and $7.93\times10^{-13}$ for the direct flow.
+\ssub{Why maximum margin cannot determine the coefficient}
+Suppose $W$ satisfies the unit-margin constraints $\inn W{X_i}\ge1$ on the positive support. The uniform mean on the hard stratum gives $\tr W\ge8$, so $\norm W_F\ge\sqrt8$ with equality only at the feasible matrix $I$. For the nuclear norm, $\norm W_*\ge\tr W\ge8$. Equality forces every hard constraint to be tight. By the rank calculation on page 5, $W-I$ must be parallel to $T$. Conversely, for $|b|\le1$,
+\[
+ \norm{I+bT}_*=4(|1+b|+|1-b|)=8,\qquad
+ \inn{I+bT}X=\tfrac12\big[(1+b)|m_A|+(1-b)|m_B|\big]\ge1.
+\]
+Thus the nuclear-norm minimizers are exactly this segment. No choice of leading direction on it determines the constant $\lambda$ or the reverse correction $4\lambda/(5\alpha)$.
+\ssub{Does reverse coupling imply persistent errors?}
+Pages 7--8 give $G_{jj}\ge\varepsilon\alpha-O(1)$ for the joint flow, with every off-diagonal entry bounded. Page 10 gives $G_{jj}=\alpha+O(1)$ and bounded off-diagonal entries for the direct flow. The worst-case margin on page 2 therefore becomes strictly positive for every single-bit comparison in both models. For $\lambda\ne0$ the joint flow still has a measurable, nonzero reverse term at all sufficiently late finite times.
+
+\boxit{\strong{Conclusion.} Both projections can remain linearly decodable throughout training while the reverse interaction decays slowly. The theorem concerns the specified distributions and gradient flows. Finite-sample Adam, trainable shared encoders, attention over many candidates and downstream error rates require separate evidence.}
+
+\end{document}

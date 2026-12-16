@@ -1,0 +1,4 @@
+counts by perturbation coefficient: {-4: 256, -1: 1024, 0: 55040, 1: 1024, 4: 256}
+normalization, both marginals, (D,m), E[X|s], joint moments through degree 3: exact
+4096 hard comparisons, tilted weights 1/1024, gradient 0, rank 63, kernel span(T)
+isolated Hessian on (15,51): [[4,1],[1,4]]/16; factor rates 5/8, 3/8

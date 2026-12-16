@@ -1,0 +1,25 @@
+# 试点代码来源
+
+- `reference_pilot_recovered.py`：试点参考脚本，**逐字复制，未改动**。
+  - SHA256 `5754bbddc3a748f0ebebb9948093c0b2b9b0aa3a4f9d8972b90fea331fe94512`。
+  - 来源：本机会话 "QK-Interference research project pilot validation"，2026-12-16 经用户同意后联系。
+  - 那个会话从自己的会话日志中恢复了这段脚本，它是该会话所用 brief 的附录。原项目 `/Users/renter/projects/qk-feature/qk_interference` 已经删除，也从未推送。
+  - brief 全文的副本不在仓库里，只放在审阅会话的 scratchpad。
+- 对方确认的内容：
+  - H=16 的运行结果与 `pilot_cut_audit.csv` 的 original 行完全一致：278 次误选，删除原跨块后 0 次，34 种替代切分中 20 种也为 0。
+  - 对方**没有**计算 paired、shuffle、tilt± 三行，也没有计算两个能量占比列；这些的来源仍不清楚。
+  - 找不到名为 "QK-Theory-Checks" 的项目。
+- 配置（由脚本和对方说明确认）：
+  - D=32，H=16，种子 100–131。
+  - 每个种子用同一个 `default_rng(seed)`，依次抽取三样东西：
+    - 编码器 E：32×8 高斯矩阵 reduced QR 的 Q 因子，冻结不训练。
+    - 每个 query 的一个训练负样本：从 A、B 两个属性 ID 都不同的 225 个码中均匀抽取。
+    - 权重 $W\sim\mathcal N(0,1/D)$，形状 (2,H,D)。
+  - 模型与损失：$G=P_Q^\top P_K/\sqrt H$，其中 $P_Q=W_QE$、$P_K=W_KE$。损失是 256 个训练比较的平均 logistic 损失，**有限样本**，没有 γ 倾斜。
+  - 训练：Adam，lr 0.01，betas (0.9, 0.999)，eps 1e-8，400 步，float64。
+  - 映射到报告记号：$U=P_Q/H^{1/4}$，$V=P_K/H^{1/4}$。
+- 与报告设定的差别：
+  - 有限样本（每个 query 只有一个负样本），而报告用总体损失。
+  - 没有单向目标（γ=0）。
+  - 随机 32 维编码器。
+  - 初值小：$G_0$ 元素的标准差约 0.03。

@@ -1,0 +1,27 @@
+F(0): diag mean 0.13333, max |offdiag| 2.22e-17  (scalar up to the gamma-tilt)
+seed  step  mode     cos(offdiag G, offdiag P0^T P0)  mean|offdiag|/mean diag  single-bit errors
+   0    10  gd               0.993                      0.176            144
+   0    25  gd               0.986                      0.126             68
+   0    50  gd               0.929                      0.071             12
+   0    10  gd_direct        0.453                      0.002              0
+   0    25  gd_direct        0.397                      0.001              0
+   0    50  gd_direct        0.336                      0.001              0
+   1    10  gd               0.995                      0.192            142
+   1    25  gd               0.988                      0.151             66
+   1    50  gd               0.952                      0.090              4
+   1    10  gd_direct        0.508                      0.002              0
+   1    25  gd_direct        0.457                      0.001              0
+   1    50  gd_direct        0.408                      0.001              0
+   2    10  gd               0.992                      0.197            142
+   2    25  gd               0.990                      0.153             74
+   2    50  gd               0.944                      0.088             18
+   2    10  gd_direct        0.220                      0.002              0
+   2    25  gd_direct        0.194                      0.001              0
+   2    50  gd_direct        0.172                      0.001              0
+   3    10  gd               0.993                      0.187            174
+   3    25  gd               0.992                      0.160            120
+   3    50  gd               0.959                      0.103             12
+   3    10  gd_direct        0.424                      0.002              0
+   3    25  gd_direct        0.374                      0.001              0
+   3    50  gd_direct        0.332                      0.001              0
+reference: for Wishart(8, H=16) the off/diag ratio is about sqrt(2/pi)/sqrt(H) = 0.199

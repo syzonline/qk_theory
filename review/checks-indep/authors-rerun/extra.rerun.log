@@ -1,0 +1,9 @@
+Exact early coefficients per gamma: reverse -1/480 forward 1/10800
+Zero initialization is stationary. Mask {2,6} has probability 1/225.
+factor one sign change at alpha 3.1488317403912514
+ratios to early prediction at 0.001 1.000689095215597 1.006915028788126
+direct one sign change at alpha 4.032342117090368
+ratios to early prediction at 0.001 1.000688966162102 1.0098073043276525
+real 4.37
+user 1.35
+sys 0.26

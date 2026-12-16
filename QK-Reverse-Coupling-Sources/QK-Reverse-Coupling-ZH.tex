@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,geometry,xcolor,hyperref,fancyhdr,array,tabularx}
+\geometry{left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=25pt,headsep=6.1mm,footskip=10mm}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{muted}{HTML}{405E70}
+\definecolor{teal}{HTML}{006C68}
+\definecolor{rust}{HTML}{A74324}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{line}{HTML}{ADCBCB}
+\newfontfamily\en{DejaVu Sans}
+\newif\ifcn
+\cntrue
+\ifcn
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\linespread{1.435}
+\newcommand{\hdr}{命题 C\hspace{2mm} / \hspace{2mm}单向匹配与反向分量}
+\newcommand{\scope}{八比特双线性检索}
+\newcommand{\series}{理论报告\enspace / \enspace 同步梯度流}
+\hypersetup{pdftitle={单向匹配为何产生反向分量？命题 C 的证明与数值验证},pdflang={zh-CN}}
+\else
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\linespread{1.24}
+\newcommand{\hdr}{Proposition C\hspace{2mm} / \hspace{2mm}Reverse coupling}
+\newcommand{\scope}{Eight-bit bilinear retrieval}
+\newcommand{\series}{Theory report\enspace / \enspace Joint gradient flow}
+\hypersetup{pdftitle={Reverse coupling from a one-way target in query–key training},pdflang={en-US}}
+\fi
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3.5pt}\setlength{\belowdisplayshortskip}{3.5pt}
+\renewcommand{\arraystretch}{1.23}
+\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\en\small\color{teal}\bfseries QK}\hspace{2.5mm}{\sffamily\small\color{muted}\hdr}}
+\fancyhead[R]{{\sffamily\small\color{muted}\scope}}
+\fancyfoot[L]{{\sffamily\footnotesize\color{muted}\series}}
+\fancyfoot[R]{{\en\footnotesize\color{muted}2026.12.16\hspace{3mm}\textcolor{teal}{\bfseries\thepage}\, / \,14}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hh}[2]{\newpage\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\large\color{teal}#1}\hspace{3mm}{\sffamily\bfseries\fontsize{18pt}{23pt}\selectfont\color{ink}#2}\par\vspace{1pt}}
+\newcommand{\ssub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12pt}{16pt}\selectfont\color{teal}#1}\par\nobreak}
+\providecommand{\strong}[1]{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\nav}[3]{\hyperlink{part#1.1}{\sffamily\bfseries #2} & #3\\}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newcommand{\off}{\operatorname{Off}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Yst}{Y_*}
+\newcommand{\cmark}[1]{\textcolor{teal}{\bfseries\sffamily #1}}
+\newcommand{\reporttitleqk}[1]{{\sffamily\bfseries\fontsize{24pt}{30pt}\selectfont #1\par}}
+\begin{document}\color{ink}
+
+\pdfbookmark[1]{摘要与阅读路线}{overview}
+\reporttitleqk{单向匹配为何产生反向分量？}
+{\sffamily\large\color{muted}命题 C 的训练动力学、完整证明与数值验证\par}
+\vspace{6pt}
+\strong{研究问题}\quad 假设数据只让查询第 1 位与键第 5 位之间保留非零的跨组系数 $\lambda$。将查询与键的角色对调后，为什么仍能在打分里看到反方向的影响？这种影响持续多久？
+
+\boxit{\strong{核心结论}\quad 设 $G=U^\top V$，用平均对角分数 $\alpha=\tr G/8$ 对齐学习进度。在第 4 页的条件下，两个投影同步接受同一损失的梯度时，
+\[
+ \underbrace{G_{15}-\lambda}_{\text{正向偏差}}=\frac{4\lambda}{5\alpha}+O(\alpha^{-2}),\qquad
+ \underbrace{G_{51}}_{\text{反向分量}}=\frac{4\lambda}{5\alpha}+O(\alpha^{-2}).
+\]
+直接训练打分矩阵时，两项偏差的绝对值之和为 $O(e^{-3\alpha/8})$。两种方法的反向分量都趋零，区别体现在消失速度。}
+
+\ssub{摘要}
+本文在两组各含四位符号的检索任务中构造负键分布。改变查询与负键的配对方式，同时保持两端边缘分布、组内比较及给定查询的平均比较矩阵。训练使用完整分布，正键与负键通过成对 logistic 损失区分。
+
+证明分两部分。首先把联合作用限制到一个二维块及六个标量，证明在原分布的整个可行区间内，两组对角分数以同一量级增长。随后从梯度场中分离由两侧 Gram 矩阵产生的一阶对称项。它在正反两个方向上大小相同，结合最难比较的曲率给出系数 $4/5$。
+
+原分布还有一个早期现象。从零打分矩阵出发，反向项在二阶出现，正向项到三阶才出现。对非零目标，联合训练的反向项至少变号一次。该结论涉及原始分差，单独看到非零交叉项不足以断定发生了检索错误。
+\ssub{阅读路线}
+\begin{tabularx}{\linewidth}{@{}p{24mm}X@{}}
+\toprule
+\nav{02}{02--04}{从独立解码到匹配独立，定义比较任务、分布和命题 C。}
+\nav{05}{05--07}{求解残差与曲率，证明训练轨迹会到达所需的增长区域。}
+\nav{08}{08--09}{证明绝对残差收敛，求出反向分量的一阶系数。}
+\nav{10}{10--12}{推导直接训练上界、早期展开与变号、初值稳定性和分布扩展。}
+\nav{13}{13--14}{比较同进度轨迹，解释最大间隔分析能识别哪些结论。}
+\bottomrule
+\end{tabularx}
+\smallnote{适用范围为固定正交编码器、单头、两候选和全批量欧氏梯度流。两侧均可学习。全文的 $V$ 表示键侧投影。}
+
+\hh{02}{从可独立解码到可独立匹配}
+\ssub{判定三个不同的问题}
+设输入属性分成 $A,B$ 两组，查询和键的输入坐标分别为 $x=(x_A,x_B)$ 与 $y=(y_A,y_B)$。两侧表示为 $Ux$ 和 $Vy$。若 $U,V$ 各自满列秩，则存在左逆，可分别恢复两组属性。这是一个关于\strong{可解码性}的命题。
+
+注意力打分还要计算两者的内积。用 $G=U^\top V$ 表示配对规则，按输入属性分块有
+\[
+ (Ux)^\top(Vy)=x_A^\top G_{AA}y_A+x_B^\top G_{BB}y_B
+ +\underbrace{x_A^\top G_{AB}y_B+x_B^\top G_{BA}y_A}_{\text{跨组影响}} .
+\]
+只改变键的 $B$ 组属性时，查询的 $A$ 组给分差贡献 $x_A^\top G_{AB}\Delta y_B$。若查询和候选差分别张成相应空间，此贡献恒为零等价于 $G_{AB}=0$。两个方向同时为零，才满足本文定义的\strong{功能独立性}。
+
+即使 $U^\top U=V^\top V=I$，仍可取 $V=UP$，其中 $P$ 交换两组坐标。此时 $G=P$，两侧各自完全正交，但所有配对都跨组。因此必须直接考察 $G$。
+\ssub{如何从分差读出方向和误选}
+在下页的符号输入中，若负键只翻第 $j$ 位，正键分数减负键分数为
+\[
+ M_j(s)=\tfrac12\sum_iG_{ij}s_i s_j,\quad
+ 2\E_s[s_i s_jM_j(s)]=G_{ij},\quad
+ \min_s M_j(s)=\tfrac12\Big(G_{jj}-\sum_{i\ne j}|G_{ij}|\Big).
+\]
+第二式用均匀独立符号的正交性，第三式令每个非对角项都取最不利符号。负分差代表误选，零分差是平局。若每列正对角元大于其余元素绝对值之和，则所有单比特比较仍然严格正确。因而\strong{配对依赖与误选}需要分别测量。
+\ssub{早期实验为什么需要更严格的对照}
+此前的有限样本实验对 32 个随机初值用 Adam 训练 400 步。在原采样条件的 65,536 个单比特比较中，共出现 278 次误选。删除原分组的跨块后，误选数降至零。然而，另 34 种等大切分中也有 20 种达到零误选。该实验说明删项可以改变决策，但难以定位哪两个属性在训练中产生了耦合。
+\boxit{\strong{本报告的检验}\quad 预先固定一个有向坐标对，比较相同数据下两种参数化的正反向分差。反向项的符号、出现顺序和衰减速度都可从独立的单比特测试读出。}
+\smallnote{历史数据来自同项目的切分复核表，原采样行。它只用于说明研究动机，后文的渐近定理与数值验证均使用另一套明确给定的总体梯度流。}
+
+\hh{03}{检索任务与两种训练方程}
+\ssub{从候选打分到逻辑损失}
+令 $s\in\{-1,1\}^8$。前四位为 $A$ 组，后四位为 $B$ 组。查询及正键输入为 $x=y^+=s/2$，负键为 $y^-=s\odot(1-2m)/2$。训练掩码 $m=(m_A,m_B)$ 的两部分都非零，故有 $256\times15^2=57\,600$ 种比较。测试时只翻一位，以分离各方向的贡献。
+\[
+ X=x(y^+-y^-)^\top=\tfrac12s(s\odot m)^\top,\qquad
+ z_i=\inn G{X_i}=x_i^\top G(y_i^+-y_i^-).
+\]
+这里 $i$ 索引比较，$\inn R X=\tr(R^\top X)$。两个候选做 softmax 后正键概率为 $(1+e^{-z_i})^{-1}$。概率权重 $p_i$ 由下一页给出。由负对数似然可得
+\[
+ L(G)=\sum_i p_i\log(1+e^{-z_i}),\qquad
+ F(G)=-\nabla_G L=\sum_i p_i X_i w(z_i),\quad w(z)=(1+e^z)^{-1}.
+\]
+\ssub{联合训练的梯度如何传到打分矩阵}
+固定 $E^\top E=I_8$，令 $U=H^{-1/4}W_QE,\ V=H^{-1/4}W_KE\in\mathbb R^{H\times8}$。这样内积已包含注意力缩放 $H^{-1/2}$。用常数重标时间后，$\dd G=(\dd U)^\top V+U^\top\dd V$ 给出 $\dot U=VF^\top,\ \dot V=UF$。记 $A=U^\top U,\ K=V^\top V$，则
+\[
+ \dot G=AF+FK,\qquad \dot A=FG^\top+GF^\top,\qquad
+ \dot K=F^\top G+G^\top F. \tag{1}
+\]
+两侧同时更新。对照组直接把 $G$ 作为参数，取 $\dot G=F$。联合流的损失导数为 $-\norm{VF^\top}_F^2-\norm{UF}_F^2$，直接流为 $-\norm F_F^2$。由 $\norm F_F\le4$，因子至多按指数增长，两种解均全局存在。
+\ssub{联合训练全程可解码的一个充分条件}
+设初始 $G=a_0I,\ A=K=r_0I$，记 $d^2=r_0^2-a_0^2$，并令
+\[
+ \mathcal M=\begin{pmatrix}A&G\\G^\top&K\end{pmatrix},\quad
+ \mathcal D=\begin{pmatrix}0&F\\F^\top&0\end{pmatrix},\quad J_0=\diag(I_8,-I_8).
+\]
+由式 (1)，$\dot{\mathcal M}=\mathcal D\mathcal M+\mathcal M\mathcal D$。因 $\mathcal D J_0+J_0\mathcal D=0$，$\mathcal M J_0\mathcal M$ 满足同一线性方程，初值为 $d^2J_0$，常值解唯一。因此 $A^2=GG^\top+d^2I,\ K^2=G^\top G+d^2I$。若 $d>0$，则 $A,K\succeq dI$。训练每个时刻两侧都存在左逆，左逆可随时间变化。这个结论不要求两侧始终正交。
+\boxit{\strong{标准初值的含义}\quad 取 $U(0)=\binom{I_8}{0}$、$V(0)=\binom{0}{I_8}$，则 $d=1$。两侧各自可逆地编码输入，同时 $G(0)=0$，所有候选初始打分相同。此时 $A(0)=K(0)$，但 $U(0)U(0)^\top\ne V(0)V(0)^\top$。}
+
+\hh{04}{训练分布与命题 C}
+\ssub{如何只指定一个方向}
+令 $\gamma=\tanh(\lambda/2)$，$|m_A|$ 表示翻转位数。用 $e_5,e_6$ 表示后一组的前两个四维单位向量，$n=(1,1,0,0)$，$\bar n=\mathbf1-n$。原分布为
+\[
+ \begin{aligned}
+ p(s,m)&=\frac{1+\gamma s_1s_5 c(m_A,m_B)}{57\,600},\\
+ c(m_A,m_B)&=\mathbf1_{m_B=e_5}
+ \big(\mathbf1_{|m_A|\in\{1,3\}}-4\mathbf1_{m_A\in\{n,\bar n\}}\big).
+ \end{aligned}\tag{2}
+\]
+$c$ 的绝对值最大为 4，故概率非负当且仅当 $|\gamma|\le1/4$，等价于 $|\lambda|\le\log(5/3)$。两个端点有部分三位翻转样本的权重为零。每组各翻一位的比较始终有正权重。所谓单向，是指最终的跨组常数为 $\lambda E_{15}$，训练数据仍包含 $X_{51}\ne0$ 的比较。
+
+例如，给定只翻第 1、5 位的掩码，$s_1s_5=1$ 和 $-1$ 两类查询的概率比为 $(1+\gamma)/(1-\gamma)=e^\lambda$。在 $\gamma=0.2$ 时，这个比值为 $1.5$。它是分布指定的量，训练中没有向损失添加任何矩阵目标或正则项。
+\ssub{哪些统计量与均匀基准一致}
+对固定 $s$，八个正增量与两个四倍负增量相抵。前组互补掩码系数相同，故 $\sum_m c=0,\ \sum_m cm=0$，查询边缘和 $\E[X\mid s]$ 不变。固定负键反推查询，互补前组掩码令 $s_1s_5$ 反号，负键边缘也不变。
+
+令 $D_{\rm in}=\operatorname{blockdiag}(X_{AA},X_{BB})$。同时反转查询前组符号保持 $(D_{\rm in},m)$ 并使扰动反号，故两者的联合分布不变。由 $\E[X\mid s]$ 和查询边缘还可恢复查询与负键的二阶交叉矩。全局反号消去奇数阶矩，故两端联合一至三阶矩也保持不变。
+\ssub{命题 C 的精确表述}
+给定式 (2) 的任一可行分布。设初始三元组可由真实的 $U,V$ 实现，且
+\[
+ G(0)=a_0I,\quad A(0)=K(0)=r_0I,\qquad r_0\ge|a_0|,\quad r_0+a_0>0 .
+\]
+当 $r_0>|a_0|$ 时，联合 Gram 矩阵秩为 16，须 $H\ge16$。若 $r_0=a_0>0$，则 $H\ge8$ 即可。对每个这样的初值以及其某个可实现邻域，联合流的 $\alpha=\tr G/8\to\infty$，且
+\[
+ (G_{15}-\lambda,\ G_{51})=\frac{4\lambda}{5\alpha}(1,1)+O(\alpha^{-2}).
+\]
+直接流允许任意有限初值，两项偏差均为 $O(e^{-3\alpha/8})$。原分布从零打分开始时另有第 11 页的早期展开。第 12 页给出适用于任意有限 $\lambda$ 的另一分布。所有渐近常数均可依赖分布和初值。
+
+\hh{05}{目标与曲率由最难层确定}
+取 $\Sset=\{i:|m_A|=|m_B|=1\}$，共有 4096 项。记 $T=\diag(I_4,-I_4)$，$\mathcal V=T^\perp$，$\W=\{I,T\}^\perp$，相应正交投影为 $\Pi,Q$。最难层上 $\tr X=1$、$\inn{T}{X}=0$，等权平均为 $I/8$。此时「最难」暂按翻转数定义，第 7--8 页证明它在轨迹后期确实占主导。
+\ssub{逐项核对候选解}
+在 $\mathcal V$ 上定义势函数并给出候选解
+\[
+ \Phi(R)=\sum_{i\in\Sset}p_i e^{-\inn R{X_i}}+\tfrac12\tr R,\qquad
+ R_*=\log(4/225)I+\lambda E_{15}+\log(1-\gamma^2)(E_{55}+T/8). \tag{3}
+\]
+$E_{ij}$ 为矩阵单位，$\inn{T}{E_{55}}=-1$ 保证 $R_*\in\mathcal V$。若 $m_5=1$，由
+$(1+\gamma s_1s_5)\exp(-\lambda s_1s_5/2)=\sqrt{1-\gamma^2}$ 抵消第五位的对角修正。若 $m_5=0$，两项均消失。因此
+\[
+ q_i^*:=p_i e^{-\inn{R_*}{X_i}}=\frac1{1024}\ (i\in\Sset),\qquad
+ \sum_{\Sset} q_i^*=4,\qquad \sum_{\Sset}q_i^* X_i=I/2.
+\]
+对 $z_i'=\inn{R-R_*}{X_i}$，有 $\Phi(R)-\Phi(R_*)=\sum_{\Sset}q_i^*(e^{-z_i'}-1+z_i')\ge0$。等号要求所有 $z_i'=0$。
+\ssub{哪一个方向不可识别}
+记 $\HH=\nabla^2\Phi(R_*)=4\,\E_{\Sset}[X\otimes X]$，期望取最难层等权分布，$(X\otimes X)D=X\inn X D$。非对角元 $X_{ij}=m_js_i s_j/2$。对符号平均时，两对不同的无序指标总留下奇次因子。因此每一互逆坐标对自成一块，并与对角子空间解耦。由单个位入选概率 $1/4$ 和异组两位同时入选概率 $1/16$，
+\[
+ \HH_{\{ij,ji\}}=
+ \begin{cases}
+ \tfrac1{16}\begin{pmatrix}4&1\\1&4\end{pmatrix},&i,j\text{ 异组},\\[2pt]
+ I_2/4,&i,j\text{ 同组},
+ \end{cases}
+ \qquad
+ \HH_{\rm diag}=\begin{pmatrix}I_4/4&\mathbf1\mathbf1^\top/16\\
+ \mathbf1\mathbf1^\top/16&I_4/4\end{pmatrix}.
+\]
+对角子空间的谱为 $1/2,0$ 和六个 $1/4$，前两者对应 $I,T$。整个 Hessian 的秩为 63，核恰为 $\spn(T)$。因此最难层的比较矩阵恰张成 $\mathcal V$。故 $R_*$ 在 $\mathcal V$ 上唯一，$\HH|_{\mathcal V}\succeq3I_{\mathcal V}/16$。
+\boxit{\strong{后面需要的几何事实}\quad 对 $Y\in\W$，存在常数 $c_0>0$ 使 $\min_{i\in\Sset}\inn Y{X_i}\le-c_0\norm Y_F$。因为这些内积的平均为零，若全非负则全为零，秩结论迫使 $Y=0$。再在单位球面上用紧性。}
+
+\ssub{最难层与全体数据相差一个维度}
+例如同时翻转第 1、5、6 位的掩码在原分布和扩展分布下都有正质量，且 $\inn T X=-1/2$。因此全体正质量比较的秩为 64。最难层对两组的对角差不敏感，容易层仍可改变这一方向。后续证明需要独立控制它。
+
+\hh{06}{从两个耦合坐标得到整体增长下界}
+\ssub{把复杂的耦合限制在两个坐标上}
+式 (2) 在任意单独翻转第 $2,3,4,6,7,8$ 位查询符号时不变。相应的对角符号矩阵 $P$ 使 $X$ 变成 $PXP$，于是 $F(PGP)=PF(G)P$。对称初值在共轭下不变，由式 (1) 的解唯一性，$G,A,K,F$ 均只有 $\{1,5\}$ 上的一个 $2\times2$ 块和其余六个标量。记
+\[
+ S=\tr A=\tr K,\quad t_j(t)=\int_0^t F_{jj}(s)\,\dd s,\quad
+ l_j=2t_j\ (j\ne1,5),\quad l_*=t_1+t_5,\qquad u=\frac14\sum_jt_j .
+\]
+两个迹相等来自式 (1)。所有 $t_j$ 递增，因为 $X_{jj}=m_j/2\ge0$ 且最难层权重为正。对六个标量，$\dd G_{jj}/\dd l_j=A_{jj}$，$\dd A_{jj}/\dd l_j=G_{jj}$，直接积分得
+\[
+ G_{jj}=a_0\cosh l_j+r_0\sinh l_j,\qquad A_{jj}=K_{jj}=r_0\cosh l_j+a_0\sinh l_j.
+\]
+\ssub{二维块的精确表示}
+令 $d^2=r_0^2-a_0^2$。下标 $p$ 指 $\{1,5\}$ 子块，定义
+\[
+ C(x)=\begin{pmatrix}x_1&x_2\\-x_2&x_1\end{pmatrix},\qquad
+ D(y)=\begin{pmatrix}y_1&y_2\\y_2&-y_1\end{pmatrix},\qquad
+ F_p=(C(f)+D(g))/2 .
+\]
+故 $f_1=F_{11}+F_{55}=\dot l_*$。沿真实的 $F_p(t)$，令 $\dot x=hf,\dot y=kg$，
+$h=\sqrt{d^2+|x|^2},\ k=\sqrt{1+|y|^2}$，初值为 $x=(a_0,0),\,y=0$。有
+\[
+ G_p=kC(x)+hD(y),\quad A_p=hkI_2+C(x)D(y),\quad K_p=hkI_2+D(y)C(x). \tag{4}
+\]
+验证时 $\dot h=x^\top f,\dot k=y^\top g$。例如记 $C=C(x),D=D(y)$，有 $CD C(f)+C(f)DC=2(x^\top f)D$ 和 $CD D(g)+D(g)DC=2(y^\top g)C$，给出 $\dot G_p$。对 $A_p$ 求导得 $(k x^\top f+h y^\top g)I_2+h C(f)D+k CD(g)$，与式 (1) 相同，$K_p$ 交换乘法顺序。三式初值也相同。若 $d=0$，下述正性保证 $h$ 不为零。
+\ssub{从二维块得到整体下界}
+若 $d>0$，则 $\dd\,\operatorname{arsinh}(x_1/d)/\dd t=h\dot l_*/\sqrt{d^2+x_1^2}\ge\dot l_*$，因此 $x_1\ge a_0\cosh l_*+r_0\sinh l_*$。当 $l_*$ 充分大时右侧至少是 $c e^{l_*}$，有界区间上用 $h\ge d$。若 $d=0$，则 $a_0=r_0>0$，$\dot x_1\ge x_1\dot l_*$，故 $x_1\ge a_0e^{l_*}$。总有 $\tr A_p=2hk\ge2c e^{l_*}$。由 $2l_*+\sum_{j\ne1,5}l_j=8u$ 和算术几何平均不等式，
+\[
+ \boxed{\quad S\ge c\big(2e^{l_*}+\sum_{j\ne1,5}e^{l_j}\big)\ge8c e^u.\quad} \tag{5}
+\]
+
+\hh{07}{两组对角分数为何以同一量级增长}
+以下正的常数 $c,C$ 可逐行变化。定义 $\alpha=\tr G/8$、$Y=QG$、$m_*=\min_{p_i>0} z_i$ 和 $p_{\min}=\min_{p_i>0}p_i$。由最难层的几何事实及 $2\tr G\le\tr A+\tr K$，
+\[
+ m_*\le\alpha-c_0\norm Y_F,\qquad 8\alpha\le S. \tag{6}
+\]
+\ssub{第一步　同一个指数尺度也控制上界}
+由 $\dot S=2\inn G F$ 和 $\dot u=\tr F/4$，
+\[
+ \frac{\dd S}{\dd u}=8\frac{\sum_i p_i z_iw(z_i)}{\sum_i p_i(\tr X_i)w(z_i)}\le8m_*+C.
+\]
+当 $m_*\ge0$ 时，分母至少为 $\sum p_i w(z_i)\ge p_{\min}e^{-m_*}/2$。分子扣除 $m_*\sum_i p_i w(z_i)$ 后至多为 $e^{-m_*}/e$，这里用 $xe^{-x}\le1/e$ 对 $x\ge0$ 成立。当 $m_*<0$ 时，分母至少为 $p_{\min}/2$，分子至多 $1/e$，且由损失不增得 $m_*\ge-L(0)/p_{\min}$，所以同一形式依然成立。
+\[
+ S_u\le S-8c_0\norm Y_F+C,\qquad
+ (e^{-u}S)_u\le -8c_0 e^{-u}\norm Y_F+C e^{-u}. \tag{7}
+\]
+若 $u$ 有上界，式 (7) 将给出 $S$ 有界，进而 $\norm G_F\le S$ 有界，从而 $\tr F$ 有严格正下界，矛盾。故 $u\to\infty$。结合式 (5) 和 (7) 得
+\[
+ S=\Theta(e^u),\qquad \int_0^\infty e^{-u}\norm Y_F\,\dd u<\infty .
+\]
+\ssub{第二步　排除归一化残差反复抬升}
+由 $\norm F_F\le4\tr F$ 和式 (1)，$\norm{G_u}_F\le32S$。因此 $e^{-u}Y$ 对 $u$ 的导数有界。一个非负、可积且满足 Lipschitz 条件的函数只能趋零，否则每次越过固定阈值都会贡献固定正面积。于是 $Y=o(S)$。
+\ssub{第三步　排除一个属性组停滞}
+式 (5) 给出六个 $l_j$ 及重复两次的 $l_*$ 均至多为 $u+O(1)$。它们之和恰为 $8u$，因此每项也至少为 $u-O(1)$。六个标量 $G_{jj}$ 均为 $\Theta(S)$。记 $\beta=\inn G T/8$，写 $G=\alpha I+\beta T+Y$。两组各有三个这样的标量，且 $Y=o(S)$，故 $\alpha+\beta$ 和 $\alpha-\beta$ 均为 $\Theta(S)$。
+\boxit{\strong{到达结论}\quad 存在固定 $\varepsilon>0$，使后期 $\alpha\to\infty$、$Y=o(\alpha)$，且 $b=\beta/\alpha$ 满足 $|b|\le1-\varepsilon$。这一步控制了最难层根本看不见的方向 $T$，无需假设 $b\to0$。}
+
+\hh{08}{从相对误差趋零到绝对残差收敛}
+\ssub{最难层确实支配后期动力学}
+记 $B=I+bT$、$\PP_b Z=BZ+ZB$。最难层的分差为 $\alpha+\inn Y{X_i}$。其余每组至少翻一位且多翻了至少一位，分差至少为 $(1+\varepsilon/2)\alpha-o(\alpha)$。故对某个 $\kappa>0$，
+\[
+ Z(Y)=\sum_{\Sset}p_i e^{-\inn Y{X_i}},\qquad
+ M(Y)=\frac{\sum_{\Sset}p_i e^{-\inn Y{X_i}}X_i}{Z(Y)},\qquad
+ \frac{F}{e^{-\alpha}Z(Y)}=M(Y)+O(e^{-\kappa\alpha}). \tag{8}
+\]
+这是因为每个最难层权重的 logistic 尾部相对误差为 $O(e^{-\alpha+o(\alpha)})$，而 $Z(Y)=e^{o(\alpha)}$。有 $\tr M=1,\ \inn{T}{M}=0$。
+\ssub{把两个 Gram 矩阵放在同一尺度上}
+$\Delta=UU^\top-VV^\top$ 守恒，故 $A^2=GG^\top+U^\top\Delta U$，$K^2=G^\top G-V^\top\Delta V$。由 $\norm A_{\rm op}^2\le\norm G_{\rm op}^2+\norm\Delta_{\rm op}\norm A_{\rm op}$，两侧 Gram 矩阵均为 $O(\alpha)$。在 $B\succeq\varepsilon I$ 下，
+\[
+ A(A-\alpha B)+(A-\alpha B)\alpha B=A^2-\alpha^2 B^2
+ \quad\Longrightarrow\quad
+ A,K=\alpha B+O(1+\norm Y_F).
+\]
+右侧范数为 $O(\alpha(1+\norm Y_F))$，左侧作为线性算子的最小特征值至少为 $\varepsilon\alpha$。因此
+\[
+ J:=\frac{\dot G}{\alpha e^{-\alpha}Z(Y)}=\PP_bM+o(1),\qquad \frac{\tr J}{8}=\frac14+o(1).
+\]
+特别地 $\alpha$ 后期严格递增，可以作自变量。$\PP_b$ 将 $\W$ 映到自身，且 $Q\PP_b I=0$。
+\ssub{用归一化的势函数控制所有剩余坐标}
+设 $W(Y)=\log Z(Y)$，在 $\W$ 上 $\nabla W=I/8-M$。由式 (3)，$\Yst=QR_*$ 使梯度为零。方向二阶导为相应内积的加权方差，若方差为零，则所有内积相同，结合等权均值和秩结论该方向必为零。第 5 页的最小值界给出 $W(Y)\ge c_0\norm Y_F+\log p_{\min}$。因此 $W$ 严格凸且强制。
+\[
+ Y_\alpha=-4\PP_b\nabla W+o(1),\qquad W_\alpha\le -8\varepsilon\norm{\nabla W}_F^2+o(1).
+\]
+$\nabla W$ 有界。任意高于最小值的固定子水平集之外，梯度范数有正下界，可由从极小点出发的射线斜率单调性和紧边界推出。故轨迹最终进入每个这样的集合并不再离开，得到 $Y\to Y_*$。这一步将相对误差 $o(\alpha)$ 提升为绝对残差的收敛。
+\ssub{回到原来的时间变量}
+由 $\dot\alpha\sim\alpha e^{-\alpha}Z(Y_*)/4$ 得 $\dd(e^\alpha/\alpha)/\dd t\to Z(Y_*)/4$。令 $\dot\xi=\xi e^{-\xi},\,\xi(0)=1$，则 $e^\xi/\xi\sim t$。所以
+\[
+ \alpha-\xi\longrightarrow \log(Z(Y_*)/4)=\tr R_*/8,\qquad
+ \Pi G=\xi I+R_*+o(1),\qquad \xi=\log t+\log\log t+o(1).
+\]
+其中常数等式直接来自 $\sum q_i^*=4$。这里仍保留独立的 $\beta T$，没有把不可见方向强行置零。
+
+\hh{09}{反向项的系数为什么是五分之四}
+\ssub{一阶驱动来自两侧 Gram 矩阵之和}
+现在 $Y$ 有界，$A,K=\alpha B+O(1)$。由 $\sigma_{\min}(G)\ge\varepsilon\alpha-O(1)$ 及
+\[
+ (U-V)G^\top=\Delta U+U(G^\top-A)=O(\sqrt\alpha)
+\]
+可得 $\norm{U-V}_F=O(\alpha^{-1/2})$。所以
+\[
+ A+K=G+G^\top+(U-V)^\top(U-V)
+     =2\alpha B+2\sym Y+O(\alpha^{-1}),\qquad \sym Y=(Y+Y^\top)/2. \tag{9}
+\]
+单向常数经过这一步，在两个方向上各产生 $\lambda/2$ 的对称分量。只用 $A,K\sim\alpha B$ 会丢掉这项。
+\ssub{在同一学习进度下展开}
+令 $D=Y-Y_*$。由式 (3)，$M_*=I/8$，且对 $D\in\W$ 有 $\dd M_*[D]=-\HH D/4$，因为归一化分母的一阶变分为零。将 $M=M_*+O(\norm D_F)$ 代入第 8 页定义的 $J$，利用式 (9) 得
+\[
+ J=\PP_b M+\frac{\sym Y}{4\alpha}+O(\norm D_F/\alpha+\alpha^{-2}),\qquad
+ \tr J/8=1/4+O(\norm D_F/\alpha+\alpha^{-2}).
+\]
+这里 $\tr(\PP_b M)=2$，$\tr Y=0$。由 $Y_\alpha=QJ/(\tr J/8)$，
+\[
+ D_\alpha=-\PP_b\HH D+\frac{\sym Y_*}{\alpha}
+       +O\!\left(\norm D_F^2+\frac{\norm D_F}{\alpha}+\alpha^{-2}\right). \tag{10}
+\]
+在 $\W$ 上取 $r^2=\inn D{\HH D}$。线性项给出 $-\inn{\HH D}{\PP_b\HH D}\le-2\varepsilon\norm{\HH D}_F^2$。因 $D=o(1)$，二次项可吸收，于是 $r_\alpha\le-cr+C/\alpha$（零点取上右导数）。指数卷积给 $D=O(\alpha^{-1})$，式 (10) 的余项随之为 $O(\alpha^{-2})$。
+\ssub{求解两条标量方程}
+跨组坐标上 $\PP_b$ 的倍率恒为 $(1+b)+(1-b)=2$。令 $z_\pm=(D_{15}\pm D_{51})/2$。势函数的 Hessian 在两方向的特征值为 $5/16$ 和 $3/16$。于是
+\[
+ (z_+)_\alpha=-\tfrac58 z_++\tfrac{\lambda}{2\alpha}+O(\alpha^{-2}),\qquad
+ (z_-)_\alpha=-\tfrac38 z_-+O(\alpha^{-2}).
+\]
+令 $v=z_+-4\lambda/(5\alpha)$。因为 $(5/8)(4\lambda/5)=\lambda/2$，得 $v_\alpha=-(5/8)v+O(\alpha^{-2})$。常数变易公式给出 $v,z_-=O(\alpha^{-2})$。最后用 $D_{15}=z_++z_-$ 和 $D_{51}=z_+-z_-$ 恢复两项。
+\boxit{\strong{命题 C 得证}\quad $G_{15}-\lambda$ 与 $G_{51}$ 均为 $4\lambda/(5\alpha)+O(\alpha^{-2})$。由于 $\alpha-\xi$ 有界，换成 $\xi$ 仍保持二阶余项。换成 $\log t$ 时须保留 $O(\log\log t/(\log t)^2)$ 的误差。}
+
+
+\hh{10}{直接优化打分矩阵的对照}
+\ssub{为任意有限初值选择参照轨迹}
+给定同一分布和损失，取 $\dot G=F(G)$。定义 $\tau=\log(1+t)$，则 $G_\tau=e^\tau F(G)$。在该时间坐标下构造速度为 $I$ 的参照轨迹。最难层有 $\tr X_i=1$，且 $\sum_{\Sset}q_i^*X_i=I/2$。将常数项减去 $(\log 2)I$，最难层的主导权重恰好翻倍。因此
+\[
+ \bar G=\tau I+R_*-(\log2)I,\qquad
+ e^\tau F(\bar G)=2\sum_{\Sset}q_i^*X_i+O(e^{-\tau/2})=I+O(e^{-\tau/2}).
+\]
+最难层上以指数近似 logistic 权重产生 $O(e^{-\tau})$ 的误差。其他比较的 $\tr X_i\ge3/2$，给出上式中的余项。记本页的 $D=G-\bar G$。因为 $F$ 是凸损失的负梯度，$\inn D{F(G)-F(\bar G)}\le0$，故
+\[
+ \tfrac12(\norm D_F^2)_\tau\le C e^{-\tau/2}\norm D_F,\qquad
+ \norm{D(\tau)}_F\le \norm{D(0)}_F+2C.
+\]
+范数为零时使用上右导数，同一估计仍成立。
+\ssub{在可识别子空间上取得精确的指数上界}
+取 $E=\Pi D,\ y=\norm E_F$。平行于 $T$ 的分量与全部最难比较正交。由于 $D$ 有界，其他层的指数小余项沿实际轨迹也一致成立。将偏差方程投影到 $\mathcal V$ 得
+\[
+ E_\tau=2\sum_{\Sset}q_i^* X_i(e^{-\inn E{X_i}}-1)+O(e^{-\tau/2}).
+\]
+两边与 $E$ 作内积。最难层上 $\norm{X_i}_F=2$，故 $x=\inn E{X_i}$ 满足 $|x|\le2y$。利用 $x(e^{-x}-1)\le-e^{-|x|}x^2$ 和 $\HH|_{\mathcal V}\succeq3I_{\mathcal V}/16$ 得
+\[
+ y_\tau\le-\tfrac38 e^{-2y}y+C e^{-\tau/2}.
+\]
+先用 $y$ 有界得到严格正的收缩率下界，推出 $y$ 指数衰减且可积。再令 $v=e^{3\tau/8}y$。由 $1-e^{-2y}\le2y$ 和积分因子法可得
+\[
+ v_\tau\le\tfrac34 yv+Ce^{-\tau/8},\qquad
+ v(\tau)\le(v(0)+8C)\exp\!\left(\tfrac34\int_0^\infty y(s)\,\dd s\right).
+\]
+因此 $v=O(1)$。两个目标坐标投影后保持原值，且 $\alpha=\tau+O(1)$，于是
+\[
+ \boxed{\quad |G_{15}-\lambda|+|G_{51}|=O(e^{-3\alpha/8})=O((1+t)^{-3/8}).\quad}\tag{11}
+\]
+\boxit{\strong{如何解读}\quad 这是衰减上界。个别初值在最慢方向上的系数可能为零。以同一进度比较，$\alpha G_{51}$ 在直接流下趋于零，在联合流下趋于 $4\lambda/5$。}
+
+\hh{11}{早期反向项为什么先出现}
+\ssub{两种训练在起点附近满足相同的低阶方程}
+使用式 (2) 的原分布，取 $G(0)=0$，双因子另外满足 $A(0)=K(0)=r_0 I,\ r_0>0$。每一位被翻转的概率为 $8/15$，且一阶矩保持不变，故 $F(0)=qI,\ q=2/15$。起点的 $\dot\alpha$ 在直接训练时为 $q$，在联合训练时为 $2r_0q$，因而两者均有 $G_\alpha(0)=I$。
+
+由 $w'(0)=-1/4,\ w''(0)=0$，可将梯度写作
+\[
+ F(G)=qI+L_1[G]+O(\norm G_F^3),\qquad L_1[H]=-\tfrac14\E[X\inn H X].
+\]
+由式 (1) 得 $A_\alpha,K_\alpha=(\alpha/r_0)I+O(\alpha^2)$，两侧 Gram 矩阵都等于 $(r_0+\alpha^2/(2r_0))I+O(\alpha^3)$。将 $\dot G$ 除以 $\dot\alpha$ 时公共标量因子抵消。因此两种流都满足
+\[
+ G_\alpha=\frac{F(G)}{\tr F(G)/8}+O(\alpha^3).
+\]
+\ssub{数清不同掩码在两个方向上的贡献}
+反向项的导数为 $(L_1[I])_{51}=-\E[s_1s_5m_1|m|]/16$，正向项将 $m_1$ 换成 $m_5$。对符号平均后只有 $m_B=e_5$ 的扰动保留。按 $|m_A|=1,3,2$ 排列三类贡献，反向只计算第 1 位也翻转的掩码，正向则计算第 5 位翻转的所有掩码。由此
+\[
+ \begin{aligned}
+ (L_1[I])_{51}&=-\frac{\gamma}{16\cdot225}(1\cdot2+3\cdot4-4\cdot3)=-\frac{\gamma}{1800},\\
+ (L_1[I])_{15}&=-\frac{\gamma}{16\cdot225}(4\cdot2+4\cdot4-8\cdot3)=0.
+ \end{aligned}
+\]
+$L_1[I]$ 其余部分为标量对角阵，经迹归一化消去。积分给出 $G=\alpha I-\gamma\alpha^2 E_{51}/480+O(\alpha^3)$。正向项的下一个贡献来自反向项反馈。利用 $(L_1[E_{51}])_{15}=-\Prb(m_1m_5=1)/16=-4/225$ 可得
+\[
+ (G_{15})_\alpha=\frac{\gamma\alpha^2}{480q}\frac4{225}+O(\alpha^3).
+\]
+再次积分得到两种训练共有的早期展开
+\[
+ \boxed{\quad G_{51}=-\frac{\gamma}{480}\alpha^2+O(\alpha^3),\qquad
+ G_{15}=\frac{\gamma}{10800}\alpha^3+O(\alpha^4).\quad}\tag{12}
+\]
+\boxit{\strong{至少一次变号}\quad $\gamma\ne0$ 时，反向分量的初始符号与 $\lambda$ 相反，联合训练后期的符号与 $\lambda$ 相同。由时间连续性，至少有一次变号。证明不要求变号唯一，对直接训练也没有给出同样的必然性。}
+
+\hh{12}{哪些假设可以放宽}
+\ssub{初值可以偏离原有对称性}
+固定一条前述已收敛的对称轨迹，选 $\varepsilon>0$ 使后期 $|b|\le1-3\varepsilon$。固定 $\eta>0$，取紧集 $\Omega=\{Y\in\W:W(Y)-W(Y_*)\le\eta\}$。对任意可实现的邻近初值，
+$\norm\Delta_{\rm op}\le\max(\norm{A(0)}_{\rm op},\norm{K(0)}_{\rm op})$ 一致有界。只要
+\[
+ \alpha\ge a,\qquad |b|\le1-\varepsilon,\qquad Y\in\Omega,
+\]
+式 (8) 和第 8 页的 Gram 矩阵界一致成立，且 $J=\PP_b M+O(\alpha^{-1})$。这些估计只用守恒量和区域内的界，与二维块结构无关。由 $\tr(\PP_b M)=2,\ \inn T{\PP_b M}=2b$ 得
+\[
+ \frac{\dot\alpha}{\alpha e^{-\alpha}Z}>\frac18,\qquad
+ b_\alpha=\frac{\inn T J/\tr J-b}{\alpha}=O(\alpha^{-2}),\qquad
+ Y_\alpha=-4\PP_b\nabla W+O(\alpha^{-1}).
+\]
+选 $a$ 充分大，使累计漂移上界 $C/a<\varepsilon$，且 $W_\alpha$ 在 $\partial\Omega$ 上严格为负。取基准轨迹的一个有限时刻，使 $\alpha>2a$ 且 $W-W_*<\eta/2$，其中 $W_*=W(Y_*)$。解对有限时刻初值连续，故邻近轨迹此时也有 $\alpha>a, |b|<1-2\varepsilon,\ Y\in\operatorname{int}\Omega$。三个边界均不可能首先越过。$\alpha$ 若有界，其导数便有正下界，故仍趋无穷。第 8--9 页随即适用。这个邻域可随分布和基准初值变化。
+\ssub{为何排除完全反向的初始化}
+若 $r_0=-a_0$，六个标量满足 $G_{jj}=-r_0e^{-l_j}\le0$。只翻第 2、6 位的每个分差均非正，这一掩码总质量为 $1/225$，故 $L\ge(\log 2)/225$。更直接地，若 $U=V=0$，任意 $\gamma$ 都无法启动训练。因此对任意初值宣称同一极限会出错。
+\ssub{扩展构造可覆盖任意有限的单向目标}
+若允许只改容易层的补偿方式，在式 (2) 中换用
+\[
+ f(a)=\mathbf1_{|a|=1}-\tfrac23\mathbf1_{|a|=2},\qquad
+ \widetilde c(m_A,m_B)=\mathbf1_{m_B=e_5}f(m_A)+\mathbf1_{m_B=e_5+e_6}f(\mathbf1-m_A).
+\]
+这里 $a$ 遍历四维掩码，$\bar a=\mathbf1-a$。因为 $f(0)=f(\mathbf1)=0$ 且 $\sum_a f(a)=0$，查询频率和后组掩码一阶矩不变。将第二项换元 $a\mapsto\bar a$，前组一阶矩的改变量正比于 $\sum_a(a+\bar a)f(a)=0$。固定负键时，这两项都翻第 5 位，而第 1 位的翻转相反，扰动抵消。反转前组仍保持 $(D_{\rm in},m)$ 并反转扰动。
+ 
+$\abs{\widetilde c}\le1$，因此任意有限 $\lambda$ 均严格全支持。最难层权重和符号对称性不变，第 5--10 页的结论原样成立。第 11 页的早期系数使用了原容易层，不能照搬。
+
+
+\hh{13}{在相同学习进度下检验预测}
+\ssub{实验设计}
+取 $H=16$，初始 $U=\binom{I_8}{0},\ V=\binom{0}{I_8}$，直接流取同一 $G(0)=0$。使用式 (2) 并令 $\gamma=0.2$，故 $\lambda=\log 1.5$，理论预测 $4\lambda/5\approx0.324372$。两个模型分别积分到相同的 $\alpha$，比较 $\alpha(G_{15}-\lambda)$ 和 $\alpha G_{51}$。这样可避免将整体训练速度的差别误判为方向性差异。
+
+\begin{center}\includegraphics[width=.99\linewidth]{comparison.pdf}\end{center}
+\smallnote{图 1　蓝绿色实线表示联合训练，橙色虚线表示直接训练。左图为早期 $G_{51}$，纵轴以千分之一为单位。右图为 $\alpha G_{51}$，横轴为对数刻度，水平虚线为联合训练预测值。}
+
+\ssub{从早期变号到晚期系数}
+\begin{tabularx}{\linewidth}{@{}r *{3}{>{\raggedleft\arraybackslash}X} @{}}
+\toprule
+$\alpha$&联合 $\alpha(G_{15}-\lambda)$&联合 $\alpha G_{51}$&直接 $\alpha G_{51}$\\\midrule
+2& $-0.797894$& $-0.004512$& $-0.004823$\\
+10& $-0.353750$& $0.452786$& $0.130372$\\
+40& $0.353632$& $0.354222$& $0.000032$\\
+160& $0.331029$& $0.331121$& $|\cdot|<10^{-8}$\\
+640& $0.326001$& $0.326022$& $|\cdot|<10^{-8}$\\
+1280& $0.325184$& $0.325194$& $|\cdot|<10^{-8}$\\\bottomrule
+\end{tabularx}
+\smallnote{表 1　每一行是同一确定性轨迹上的一个采样点。直接流晚期已进入浮点噪声范围。大 $\alpha$ 对应指数增长的时间，仅作渐近检验。}
+
+在该例中，联合流和直接流分别在 $\alpha\approx3.149$ 和 $4.032$ 检测到一次过零。到 $\alpha=10$，联合流正向系数仍低于目标，反向项已经转正。到 $\alpha=1280$，两项缩放偏差均接近 $0.324372$，反向预测的相对误差约为 $0.25\%$。
+
+\smallnote{数值方法采用 DOP853，主实验相对容差 $2\times10^{-12}$，绝对容差 $5\times10^{-14}$，最大进度步长为 1。以 $\dot G$ 的迹检查进度导数为正，并在除法前对分子和分母同乘 $e^\alpha$ 以避免下溢。}
+
+\hh{14}{验证、解释与适用边界}
+\ssub{对照实验与独立核验}
+固定 $\alpha=1280$，交换方向时同时交换前后两组输入。表中“反向”始终相对于该行指定的目标。所有数值均来自同步更新的两个因子。
+\par
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+条件&读取的量&数值&理论极限\\\midrule
+原构造，$\gamma=-0.2$&$\alpha G_{51}$&$-0.325194$&$-0.324372$\\
+交换方向，$\gamma=0.2$&$\alpha G_{15}$&$0.325194$&$0.324372$\\
+零扰动&$\alpha G_{51}$&$|\cdot|<10^{-8}$&0\\
+原构造端点，$\gamma=1/4$&$\alpha G_{51}$&$0.409702$&$0.408660$\\
+扩展构造，$\gamma=0.8$&$\alpha G_{51}$&$1.763326$&$1.757780$\\\bottomrule
+\end{tabularx}
+
+\strong{代数核验}\quad 整数枚举覆盖 57,600 个比较，检查边缘、条件矩和 4,096 项的权重。模 101 的秩给出下界 63，零方向 $T$ 给出相同上界。另用符号运算核对式 (4) 的三条微分恒等式，用有理数核对早期系数。
+
+\strong{轨迹核验}\quad 在对称初值下，固定 $(m,s_1s_5)$ 后组内分差相同，可将 57,600 项精确合并为 450 项。用完整比较重新积分到 $\alpha=40$，在 161 个采样点对比两种实现。两个方向的最大绝对差在联合流为 $2.83\times10^{-12}$，在直接流为 $7.93\times10^{-13}$。
+\ssub{为什么最大间隔解无法给出本题的系数}
+设 $W$ 满足所有正质量比较的单位分差约束 $\inn W{X_i}\ge1$。最难层的等权平均给出 $\tr W\ge8$。于是 $\norm W_F\ge\sqrt8$，只有 $I$ 取等且可行。核范数则有 $\norm W_*\ge\tr W\ge8$。若取等，所有最难层约束都恰好取等。由第 5 页的秩结论，$W-I$ 必平行于 $T$。反过来
+\[
+ \norm{I+bT}_*=4(|1+b|+|1-b|)=8,\quad
+ \inn{I+bT}X=\tfrac12\big[(1+b)|m_A|+(1-b)|m_B|\big]\ge1
+\]
+对 $|b|\le1$ 成立。因此核范数最优解恰为这整段矩阵。无论选哪一个，主方向都无法确定常数 $\lambda$ 或反向修正 $4\lambda/(5\alpha)$。
+\ssub{能否由反向分量推出持续误选}
+联合流第 7--8 页的结论给出 $G_{jj}\ge\varepsilon\alpha-O(1)$，而所有非对角元均为 $O(1)$。第 10 页给出直接流的 $G_{jj}=\alpha+O(1)$ 和同样的非对角界。代入第 2 页的最小分差公式，两个模型最终都能严格答对全部单比特比较。此时若 $\lambda\ne0$，联合流的反向项仍非零，能从分差中读出。
+
+\boxit{\strong{结论}\quad 本例中，两个投影可以全程可解码，同时存在随进度缓慢衰减的跨组分量。严格结果限定于给定分布与梯度流。有限样本 Adam、共享编码器训练、多候选注意力和最终任务错误率均需另行验证。}
+
+\end{document}

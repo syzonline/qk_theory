@@ -1,0 +1,1 @@
+pilot H=16 step 400: mean cross-energy fraction over 32 seeds = 0.5516 (CSV original row: 0.5516; random cut 32/56 = 0.5714)

@@ -1,0 +1,3 @@
+{"exp": "signchange", "mode": "joint", "crossings": [3.1487988645802223], "n_negative_to_positive": 1}
+{"exp": "signchange", "mode": "direct", "crossings": [4.032200746532546], "n_negative_to_positive": 1}
+{"exp": "signchange", "done": true, "secs": 2.1}

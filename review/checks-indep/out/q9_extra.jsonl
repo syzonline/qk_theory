@@ -1,0 +1,11 @@
+{"part": "extra", "variant": "symmetric+population", "steps": [25, 50, 100, 200, 400], "errors": [18, 0, 0, 0, 0]}
+{"part": "extra", "variant": "whiten_sum+population", "steps": [25, 50, 100, 200, 400], "errors": [26, 2, 0, 0, 0]}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 0.5, "factored": {"alpha": 0.4453797391334833, "errors": 4386, "step": 15}, "direct": {"alpha": 0.4528914680276739, "errors": 16768, "step": 50}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 1.0, "factored": {"alpha": 0.9706993250800982, "errors": 3184, "step": 25}, "direct": {"alpha": 1.012751953603268, "errors": 7466, "step": 150}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 1.5, "factored": {"alpha": 1.5581646411349892, "errors": 2014, "step": 35}, "direct": {"alpha": 1.4889048736625003, "errors": 3546, "step": 300}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 2.0, "factored": {"alpha": 2.0538609034504156, "errors": 1276, "step": 45}, "direct": {"alpha": 2.005102613054771, "errors": 2164, "step": 575}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 2.5, "factored": {"alpha": 2.555847337690161, "errors": 746, "step": 60}, "direct": {"alpha": 2.4986147873945663, "errors": 1708, "step": 1000}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 3.0, "factored": {"alpha": 3.0067671765844386, "errors": 488, "step": 85}, "direct": {"alpha": 3.0011908356056005, "errors": 1626, "step": 1650}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 3.5, "factored": {"alpha": 3.4909514874544154, "errors": 368, "step": 135}, "direct": {"alpha": 3.5038156664973874, "errors": 1624, "step": 2550}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 4.0, "factored": {"alpha": 3.987750869647963, "errors": 302, "step": 215}, "direct": {"alpha": 4.003336160527342, "errors": 1696, "step": 3675}}
+{"part": "extra", "variant": "matched_alpha", "alpha_target": 4.5, "factored": {"alpha": 4.506391855935704, "errors": 286, "step": 340}, "direct": {"alpha": 4.495671149804908, "errors": 1780, "step": 4950}}

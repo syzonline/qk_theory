@@ -1,0 +1,14 @@
+factor 0.2 False False alpha 1280.0 reverse scaled 0.3251942295882135 prediction 0.3243720864865315
+direct 0.2 False False alpha 1280.0 reverse scaled -3.6801978591033833e-10 prediction 0
+factor -0.2 False False alpha 1280.0 reverse scaled -0.3251942295422441 prediction -0.3243720864865315
+direct -0.2 False False alpha 1280.0 reverse scaled 9.484855404030565e-10 prediction 0
+factor 0.2 True False alpha 1280.0 reverse scaled 0.325194229116873 prediction 0.3243720864865315
+direct 0.2 True False alpha 1280.0 reverse scaled -2.581280918365441e-11 prediction 0
+factor 0.0 False False alpha 1280.0 reverse scaled 3.8754054731055843e-11 prediction 0.0
+direct 0.0 False False alpha 1280.0 reverse scaled 5.171810863482693e-12 prediction 0
+factor 0.25 False False alpha 1280.0 reverse scaled 0.40970239320271207 prediction 0.40866049901279256
+direct 0.25 False False alpha 1280.0 reverse scaled -4.0246951719118094e-11 prediction 0
+factor 0.8 False True alpha 1280.0 reverse scaled 1.7633255642255725 prediction 1.7577796618689756
+direct 0.8 False True alpha 1280.0 reverse scaled -4.71376292729375e-10 prediction 0
+dense 57600 vs grouped 450 factor 2.8257118867003328e-12
+dense 57600 vs grouped 450 direct 7.92754750733593e-13

@@ -1,0 +1,9 @@
+{"exp": "early", "mode": "joint", "a": 0.0025, "ratio_rev": 1.001723489245428, "ratio_fwd": 1.0174099718885954}
+{"exp": "early", "mode": "joint", "a": 0.005, "ratio_rev": 1.0034495077836003, "ratio_fwd": 1.0349000187601383}
+{"exp": "early", "mode": "joint", "a": 0.01, "ratio_rev": 1.0069091155245875, "ratio_fwd": 1.0701205095281392}
+{"exp": "early", "mode": "joint", "a": 0.02, "ratio_rev": 1.0138584763166028, "ratio_fwd": 1.1415410058371038}
+{"exp": "early", "mode": "direct", "a": 0.0025, "ratio_rev": 1.001722706654745, "ratio_fwd": 1.024448858829917}
+{"exp": "early", "mode": "direct", "a": 0.005, "ratio_rev": 1.003446375503354, "ratio_fwd": 1.0489914148551278}
+{"exp": "early", "mode": "direct", "a": 0.01, "ratio_rev": 1.006896560707414, "ratio_fwd": 1.0983674248359638}
+{"exp": "early", "mode": "direct", "a": 0.02, "ratio_rev": 1.0138080543557968, "ratio_fwd": 1.1982656547774668}
+{"exp": "early", "done": true, "secs": 0.6}
