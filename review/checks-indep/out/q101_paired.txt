@@ -1,0 +1,100 @@
+Same independent datasets for both flows, nested k, n = 8192
+Post hoc fixed family, 112 one-sided tails of 1/320000 plus 8 ratio tails of 1/500000
+Both families include nearby and unperturbed, plus one k=4 mean tail of 1/10000
+A includes primary and excludes six deterministic tails: 974287/19500000 coverage >= 0.9500365641025641
+B excludes primary and adds one k=5 mean tail of 11/250 : 319129/6500000 coverage >= 0.9509032307692308
+Two counts per event: strict lower, nonpositive upper.
+Means per 1,000,000 tests, total counts per 8192 * 2048 tests.
+The 62d hull and weaker recovered segments have zero errors and ties in the flow limit.
+
+k=1 full=0 weak=0
+direct 6782 6782 [0.808425,0.846216]
+joint 8140 8140 [0.988728,0.996868]
+joint-only 1370 1370 [0.149124,0.186486]
+direct-only 12 12 [0.000265,0.004403]
+conditional joint share lower 0.973632
+joint minus direct any-error lower 0.145085
+direct totals 82596 82666 ppm_bounds 4630 6286
+joint totals 399506 399926 ppm_bounds 22874 25271
+joint-direct totals 316840 317330 ppm_bounds 17419 20328
+
+k=2 full=0 weak=0
+direct 2914 2922 [0.332017,0.380891]
+joint 6832 6843 [0.814787,0.853321]
+joint-only 3991 4009 [0.462210,0.514395]
+direct-only 80 81 [0.005608,0.015767]
+conditional joint share lower 0.968100
+joint minus direct any-error lower 0.446979
+direct totals 15904 15968 ppm_bounds 829 2306
+joint totals 97152 97502 ppm_bounds 5447 7176
+joint-direct totals 81184 81598 ppm_bounds 3463 6225
+
+k=3 full=0 weak=0
+direct 924 928 [0.097607,0.129820]
+joint 4092 4106 [0.474510,0.526221]
+joint-only 3210 3226 [0.367618,0.418414]
+direct-only 44 46 [0.002470,0.010310]
+conditional joint share lower 0.973869
+joint minus direct any-error lower 0.357754
+direct totals 3600 3614 ppm_bounds 173 1569
+joint totals 31114 31302 ppm_bounds 1623 3221
+joint-direct totals 27500 27702 ppm_bounds 279 3006
+
+k=4 full=0 weak=0
+direct 271 272 [0.024881,0.043021]
+joint 1981 1992 [0.220839,0.265065]
+joint-only 1730 1738 [0.191251,0.233108]
+direct-only 17 21 [0.000527,0.006087]
+conditional joint share lower 0.971289
+joint minus direct any-error lower 0.185597
+direct totals 906 910 ppm_bounds 33 1408
+joint totals 10670 10766 ppm_bounds 541 1996
+joint-direct totals 9760 9860 ppm_bounds -774 1941
+k=4 zero-column probability < 11 ppm, clipped mean lower 17 ppm, joint-direct mean lower 11.5 ppm
+
+k=5 full=38 weak=1
+direct 58 59 [0.003645,0.012377]
+joint 771 787 [0.080175,0.111530]
+joint-only 721 736 [0.074515,0.104880]
+direct-only 7 9 [0.000072,0.003798]
+conditional joint share lower 0.957162
+joint minus direct any-error lower 0.071180
+direct totals 174 178 ppm_bounds 4 1364
+joint totals 3612 3664 ppm_bounds 168 1572
+joint-direct totals 3434 3490 ppm_bounds -1149 1562
+k=5 zero-column probability < 1 ppm, clipped mean lower 13 ppm, joint-direct mean lower 12.5 ppm
+
+k=6 full=910 weak=51
+direct 10 10 [0.000177,0.004003]
+joint 220 225 [0.019522,0.036512]
+joint-only 212 217 [0.018690,0.035395]
+direct-only 2 2 [0.000000,0.002179]
+conditional joint share lower 0.917418
+joint minus direct any-error lower 0.017007
+direct totals 32 32 ppm_bounds 0 1355
+joint totals 934 960 ppm_bounds 30 1411
+joint-direct totals 902 928 ppm_bounds -1300 1409
+
+k=7 full=3981 weak=167
+direct 4 4 [0.000011,0.002691]
+joint 31 34 [0.001460,0.008337]
+joint-only 27 30 [0.001173,0.007660]
+direct-only 0 0 [0.000000,0.001547]
+conditional joint share lower 0.615073
+joint minus direct any-error lower 0.000438
+direct totals 14 14 ppm_bounds 0 1354
+joint totals 118 142 ppm_bounds 1 1362
+joint-direct totals 104 128 ppm_bounds -1347 1361
+
+k=8 full=6849 weak=197
+direct 1 1 [0.000000,0.001888]
+joint 3 3 [0.000003,0.002443]
+joint-only 2 2 [0.000000,0.002179]
+direct-only 0 0 [0.000000,0.001547]
+conditional joint share lower 0.001414
+direct totals 4 4 ppm_bounds 0 1354
+joint totals 14 14 ppm_bounds 0 1354
+joint-direct totals 10 10 ppm_bounds -1353 1354
+k=8 seed 22237 both rank 8, no ties, direct/joint errors 0 4
+k=8 seed 30819 both rank 8, no ties, direct/joint errors 4 6
+k=8 seed 31410 both rank 8, no ties, direct/joint errors 0 4

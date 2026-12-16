@@ -1,0 +1,17 @@
+Reversed pilot sample, exact primal/dual identities, active rank mod 107: 36
+Support extends to k=1..78, (errors,ties) nuclear / Frobenius: (0, 0) (128, 0)
+  (feasible masks, fixed-query count) for ++,+-,-+,--: [(171, 64), (176, 40), (176, 40), (78, 16)]
+  k=1, event log10 probability -403.55358
+  k=4, event log10 probability -461.48613
+  k=12, event log10 probability -812.76222
+  k=78, event log10 probability -6112.32954
+Frobenius alone extends to k=1..88
+  (feasible masks, fixed-query count) for ++,+-,-+,--: [(181, 32), (184, 40), (184, 40), (88, 8)]
+  k=1, event log10 probability -312.31073
+  k=4, event log10 probability -371.72683
+  k=12, event log10 probability -678.73109
+  k=88, event log10 probability -6124.05253
+Nuclear upper 5.007666836196
+Rank <=6 lower 5.023030755771
+Certified q 11 tube upper 0.000112578153 cost upper 5.020343684923
+All starts within 1e-9 of I_16 (matched G0): joint 0, direct 128.

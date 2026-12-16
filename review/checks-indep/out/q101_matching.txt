@@ -1,0 +1,8 @@
+Paired area identity and inequality: 2025 rational rotations and blocks.
+p=2: 64 hard rows. min curvature 1/8, single edge coefficient 2/3.
+p=3: 3136 weighted comparisons. Both marginals, conditional mask means, group and global symmetries exact.
+p=3: 576 hard rows. min curvature 1/6, single edge coefficient 3/4.
+p=4: 57600 weighted comparisons. Both marginals, conditional mask means, group and global symmetries exact.
+p=4: 4096 hard rows. min curvature 3/16, single edge coefficient 4/5.
+C25 cubic coefficient 1/40 gives D25, D52 cubic coefficients -1/60 1/60
+C25 cubic coefficient 0 gives D25, D52 cubic coefficients -11/300 -1/300

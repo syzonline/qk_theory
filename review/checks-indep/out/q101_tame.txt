@@ -1,0 +1,5 @@
+Metrics sphere (5)-(6) and upper-dual (2): six identities exact for both offsets.
+Moving frames (20): both Schur derivatives exact for symbolic generators.
+Corrected low directions: high block zero, low block exactly E.
+Relative-margin transport: stationarity and squared speed exact.
+Two-sided clipping derivative exact on both half axes.

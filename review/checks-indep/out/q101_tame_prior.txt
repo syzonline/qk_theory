@@ -1,0 +1,3 @@
+initial minimum=8, projector and update identities exact=PASS
+limit 3P: minimum=1, nuclear=6, active force eigenvalues=1,1,-2
+optimum 2P-Q: minimum=1, nuclear=5, dual P-Q eigenvalues=1,1,-1

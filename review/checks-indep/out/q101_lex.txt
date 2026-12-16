@@ -1,0 +1,7 @@
+Flow: eleven exact identities, kappa*=5/12, log(T) rate=7/6.
+Cone: all inward inequalities strict with rational bounds.
+  log(r)' in [-3014761/6000000, -522845833/1572864000], error in I'/x <= 10187692513/409600000000.
+Starts: all three stacked ranks 6, C-D scores exact, first in cone interior.
+Rank-one transfer: 12 distinct rows, all top traces 2, three exact orbit means.
+Equal starts: zero scores, matched energy, both left Grams fixed by the swap.
+Rank-one last orbit: two optimal-primal tests are 1 +/- 5*b/2.

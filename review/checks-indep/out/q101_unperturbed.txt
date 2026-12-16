@@ -1,0 +1,25 @@
+Pooled 20000..24095 and 30000..34095
+arm positive full negative tie weak unknown
+N6 7006 910 220 5 51 0
+N7 4010 3981 31 3 167 0
+N8 1143 6849 3 0 197 0
+First certified full prefix: k seeds min_A1_B2plus min_B1_A2plus
+6 910 251 251
+7 3071 292 295
+8 2868 342 333
+9 7881 384 385
+arm side n count alpha outward_bound
+F3 lo 4096 461 1/2600 0.096572
+F4 hi 4096 136 1/2600 0.043670
+F5 hi 4096 29 1/2600 0.012640
+F6 hi 4096 7 1/2600 0.005128
+F7 hi 4096 3 1/2600 0.003477
+F8 hi 4096 1 1/2600 0.002509
+N5 lo 4096 368 1/2600 0.075489
+N6 hi 8192 276 1/10000 0.041724
+N7 hi 8192 201 1/10000 0.031526
+N8 hi 8192 200 1/10000 0.031389
+H9+ hi 8192 311 1/10000 0.046429
+Missing either extra mask type for k>=6 costs < 1e-16, within the four upper bounds.
+Union budgets: 201/65000 (listed bounds), 1613/32500 (with fixed primary and nearby)
+Unperturbed-flow thresholds: direct 4, joint 6.

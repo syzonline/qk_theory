@@ -1,0 +1,6 @@
+Polynomial gradients: all factor and weight coordinates agree exactly.
+Hyperbolic comparator and joint derivative: 64 cases, ranks 1 and 2.
+Scalar initialization metric identity: 81 rational spectra.
+F threshold 4 previous lower 24143/250000 max later upper 4367/100000
+N threshold 6 previous lower 75489/1000000 max later upper 36421/1000000
+Common isotropic factors: k>=9 sufficient, H9 upper 7059/200000

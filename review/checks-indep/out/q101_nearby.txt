@@ -1,0 +1,14 @@
+Simultaneous coverage >= 99.5%. One-sided failure budget 1/2600.
+arm side n count outward_bound ties unknown
+F3 lo 4096 461 0.096572 3 0
+F4 hi 4096 136 0.043670 0 0
+F5 hi 4096 29 0.012640 1 0
+F6 hi 4096 7 0.005128 0 0
+F7 hi 4096 3 0.003477 0 0
+F8 hi 4096 1 0.002509 0 0
+N5 lo 4096 368 0.075489 12 0
+N6 hi 4096 110 0.036421 3 0
+N7 hi 4096 16 0.008374 0 0
+N8 hi 4096 2 0.003014 0 0
+H9 hi 4096 106 0.035295 0 0
+5% thresholds for all later k: direct 4, joint 6.

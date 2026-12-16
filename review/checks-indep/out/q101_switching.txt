@@ -1,0 +1,10 @@
+T = 0.5506490469384264
+minimum C[1,1] = 1.4493509530615736
+feasible alternative nuclear norm = 0.6899640131243743 < 1
+cross commutators max abs error = 0
+rank-one decompositions max abs error = 2.000E-64
+first squared monodromy max abs error = 2.000E-59
+second squared monodromy max abs error = 1.541E-61
+combined squared monodromy max abs error = 2.603E-54
+positive example max abs commutator = 8
+positive example geometric mean / exp(6) = 1.325543842786

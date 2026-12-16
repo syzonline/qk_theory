@@ -1,0 +1,7 @@
+rank-one measurements = 32
+normalized margins at diag(1/2,1/2,0,0) and E33/2 = 1 throughout
+nuclear norms = 1 and 1/2; uniform dual matrix = diag(1,1,2,0)
+tangent dimension = 11; exact measurement rank = 10
+kappa = -1: C^T C = 8 I
+kappa = 1: C^T C = 8 I
+absolute commutator entry = 8

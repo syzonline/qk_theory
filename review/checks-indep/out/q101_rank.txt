@@ -1,0 +1,40 @@
+k 1 maximum masked covariance row 1-norm 1744 / 2048
+k 2 maximum masked covariance row 1-norm 3056 / 4096
+k 4 maximum masked covariance row 1-norm 5696 / 8192
+k 16 maximum masked covariance row 1-norm 20280 / 32768
+seed v_orthants_needing_u unexcluded_pairs
+100 0 0
+101 0 0
+102 0 0
+103 0 0
+104 0 0
+105 0 0
+106 0 0
+107 0 0
+108 1 0
+109 0 0
+110 0 0
+111 0 0
+112 1 0
+113 0 0
+114 1 0
+115 0 0
+116 0 0
+117 0 0
+118 0 0
+119 0 0
+120 0 0
+121 0 0
+122 0 0
+123 0 0
+124 1 0
+125 0 0
+126 0 0
+127 0 0
+128 0 0
+129 0 0
+130 1 0
+131 0 0
+Excluded via v alone: 4091 of 4096
+Excluded by fixing u: 1280 of 1280
+All first rows are retained at k=2,4,16. No strictly separating rank-one score.

@@ -1,0 +1,6 @@
+Contraction: 6 linearity regions. Machin identity gives 25 < 8*pi < 26.
+p=2: 64 hard rows, 4 triple masks. Partner-flip count 8 <= 4 x 80. All influences exact.
+p=3: 576 hard rows, 18 triple masks. Partner-flip count 544 <= 4 x 1264. All influences exact.
+Harmonic Cauchy bound: 3888 assignments, 96 nonzero equalities.
+Paired recovery changes sign at k=8, where the strict separation bound also vanishes.
+Critical comparison: largest error power 799/400 < 1999/1000 and concentration power 989/500 > 91/50

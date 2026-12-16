@@ -1,0 +1,21 @@
+hard deletions: h  perfect  star  rectangle
+0 1 0 0
+1 16 0 0
+2 120 0 0
+3 560 0 0
+4 1812 8 0
+5 4272 96 0
+6 7432 528 48
+template 1700 874 1291 710 1420 1420
+prefix-dominating permutations 36
+pairs of requirements including repeats and empty 903
+m  expected dot product (integer units)
+1 140
+2 147/2
+3 357/8
+4 259/8
+5 105/4
+6 105/4
+protected F: quadratic coefficients -1927/750 -1093/1250 -267/2500 209/250 19/125 -7/100
+determinant 520381/6250000 maximum -49319/39028575
+squared comparison discriminant -349390404517/1875000000

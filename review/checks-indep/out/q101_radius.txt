@@ -1,0 +1,7 @@
+epsilon 0 e 1/10000
+active rows 15360 positive hard multipliers 4096
+max |a-1| 399990003/500399995003 test gap -1/20000
+epsilon 1/100 e 1/10000
+active rows 15360 positive hard multipliers 4096
+max |a-1| 2160095981197/202160097981197 test gap -2009499980099/200000002000000
+max |a-1| / epsilon 216009598119700/202160097981197

@@ -1,0 +1,27 @@
+k=12, (errors,ties) for invariant nuclear and surrogate solutions: [(0, 256), (256, 0)]
+Reversed pilot sample, exact primal/dual identities, active rank mod 107: 36
+Support extends to k=1..78, (errors,ties) nuclear / Frobenius: (0, 0) (128, 0)
+  (feasible masks, fixed-query count) for ++,+-,-+,--: [(171, 64), (176, 40), (176, 40), (78, 16)]
+  k=1, event log10 probability -403.55358
+  k=4, event log10 probability -461.48613
+  k=12, event log10 probability -812.76222
+  k=78, event log10 probability -6112.32954
+Frobenius alone extends to k=1..88
+  (feasible masks, fixed-query count) for ++,+-,-+,--: [(181, 32), (184, 40), (184, 40), (88, 8)]
+  k=1, event log10 probability -312.31073
+  k=4, event log10 probability -371.72683
+  k=12, event log10 probability -678.73109
+  k=88, event log10 probability -6124.05253
+radius 0.30, excess/q 0.9952161211, gradient defect/radius^2 0.3894984801
+radius 0.10, excess/q 0.9994563727, gradient defect/radius^2 0.3965847167
+radius 0.03, excess/q 0.9999503130, gradient defect/radius^2 0.4000245763
+polar and velocity derivatives at b=0.0, residuals 1.79e-10 / 4.43e-10
+polar and velocity derivatives at b=0.8, residuals 4.22e-10 / 4e-10
+Prop C, canonical start, gamma=0.25; alpha, b, ||alpha(Y-Y*)-D1||_F, c_T, estimate from current and previous b
+   40 0.000215371177 0.05448828 -8.7643246e-05 -
+   80 0.000215423988 0.02542938 -8.7616861e-05 -0.0001126626
+  160 0.000215435597 0.01232427 -8.7611061e-05 -9.9064228e-05
+  320 0.000215438325 0.006070822 -8.7609698e-05 -9.3108013e-05
+  640 0.000215438986 0.003013294 -8.7609368e-05 -9.0305293e-05
+Determinant example, affine moment rank=7, sym(M)=diag(1,2,2,1/2), trace=11/2, secondary rate=1/2, noncommuting lifts
+Primary face example, 16 rows, tangent ranks 8 -> 9, occupied quadratic form -2 I_3, excluded neutral rate=1

@@ -1,0 +1,14 @@
+Bad 4-cube subsets by size [(0, 1), (1, 16), (2, 112), (3, 448), (4, 1096), (5, 1584), (6, 1312), (7, 576), (8, 104)]
+k probe_failure hard_hull_failure union_upper (outward rounded)
+102 0.053965070 0.000423769 0.054388839
+103 0.038184040 0.000306094 0.038490134
+110 0.003556260 0.000029140 0.003585399
+128 0.000009543 0.000000036 0.000009578
+160 0.000000001 0.000000001 0.000000001
+225 0.000000000 0.000000000 0.000000000
+Examples only, k=64, each extends through k=225 by nesting.
+seed hard_hull omitted_if_A_occupied omitted_if_B_occupied exact_probes min_candidates
+40000 full 6 2 24 61
+40001 full 8 4 24 61
+40002 full 6 3 24 66
+40003 full 7 2 24 59

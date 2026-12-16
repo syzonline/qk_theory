@@ -1,0 +1,9 @@
+Full 62-dimensional hard-row hull, k=9, one fixed holdout.
+Seeds 40000..48191, n=8192
+full 7881
+projected 127
+separated 184
+Conservative failures 311/8192 = 0.037963867
+One-sided CP, alpha=1/10000, outward-rounded and integer-verified
+Failure probability <= 0.046429
+Interior probability >= 0.953571

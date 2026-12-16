@@ -1,0 +1,12 @@
+all p,q with pq>1: H C = R, equal p=q=4: C/2=4/5, q=p^2: C21=0
+four-bit example: training rows, errors, min gap at unit train margin 16 8 -3/40
+three-dimensional example: rank-one means and d0 barrier lower bound passed
+hard rows, covariance rank (2, 2, 2) 512 33
+hard rows, covariance rank (1, 2, 3) 384 33
+three groups, exponential loss, floating diagnostic
+pairs uv: [(0, 1), (0, 3), (1, 3), (2, 5)] columns: s, a_i/exp(s/n_i), (a_i+a_j)(G_uv-Z_uv,G_vu-Z_vu)
+5 0.99194 0.98150 0.95690 2.40410 -0.74607 1.73943 -0.38969 0.23940 0.87498 0.74843 0.37647
+8 0.99198 0.98783 0.98714 2.28035 -0.71550 1.55000 -0.36744 0.97112 0.16140 0.28528 0.36177
+11 0.99198 0.98814 0.99130 2.34516 -0.76296 1.57714 -0.38732 0.93282 0.10225 0.22580 0.34845
+14 0.99198 0.98816 0.99186 2.37596 -0.78393 1.59131 -0.39536 0.96385 0.05882 0.21320 0.34460
+limits for pairs: 2.40000 -0.80000 1.60000 -0.40000 1.09200 -0.04400 0.24000 0.32000

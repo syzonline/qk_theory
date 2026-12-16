@@ -1,0 +1,21 @@
+256 legal masks; special/ordinary 48/208; conditional means and slopes exact
+Both dual identities hold. Compressed rank=6, Gram determinant = 836771556108533760
+direct static, 6*nuclear=26, (errors, ties)=(288, 480)
+shared static, 6*nuclear=24, (errors, ties)=(0, 1536)
+full static, 6*nuclear=21, (errors, ties)=(768, 480)
+Thresholds x=0, 2x+y=0, x+2y=0 have (errors,ties) (0,48), (48,240), (288,480)
+direct stack rank=None, max velocity discrepancy 1.33e-15, h=30 (errors,ties)=(288, 0)
+shared stack rank=8, max velocity discrepancy 3.5e-17, h=30 (errors,ties)=(0, 0)
+early stack rank=16, max velocity discrepancy 2.59e-15, h=30 (errors,ties)=(768, 0)
+delayed stack rank=16, max velocity discrepancy 2.48e-17, h=30 (errors,ties)=(768, 0)
+First x=0, each pair (alpha/g,t/g)
+g        early                  direct                 delayed
+0.05     (  1.581429,  5.591507) (  2.938183,  34.76134) (  284.8458,1.579227e+13)
+0.005    (  1.582866,  5.357992) (  2.994119,  32.25705) (  2161.363,2.492184e+11)
+0.0005   (  1.583284,  5.335788) (  2.999416,  32.02552) (  16945.71,3.070777e+10)
+5e-05    (  1.583328,  5.333579) (  2.999942,  32.00255) (    133451,1.088196e+10)
+At g=.005
+early matched alpha/g=2,4, (errors,ties): [(288, 0), (768, 0)]
+direct matched alpha/g=2,4, (errors,ties): [(0, 0), (48, 0)]
+delayed matched alpha/g=2,4, (errors,ties): [(0, 0), (0, 0)]
+shared matched alpha/g=2,4, (errors,ties): [(0, 0), (0, 0)]

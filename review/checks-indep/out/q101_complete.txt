@@ -1,0 +1,4 @@
+p=2, legal rows: 144 minimum doubled margins (right, left): 1/4 1/3
+c=4, log determinant derivative: exact for symbolic generator at rational frame.
+c=2, tensor factors: four symmetric and two skew generators exact.
+Switching: zero in each projected hull for all T > 0.

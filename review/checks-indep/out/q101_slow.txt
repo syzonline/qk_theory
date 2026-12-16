@@ -1,0 +1,10 @@
+Uniform inequalities (4)-(6) verified using r <= 1/2.
+a0=10^6, e0=1, beta=10^(-6), w0=d0=0
+kappa  bounds in ppm for (a/a0)^kappa z(a)/z0, including its limit
+At a/a0=10^8, z(a)/z0 lies in [lower, upper] * 10^(-6) * last column.
+ 1/8   [992681, 1007373]   10^(-1)
+ 1/4   [995729, 1004289]   10^(-2)
+ 1/2   [996796, 1003215]   10^(-4)
+ 3/4   [995729, 1004289]   10^(-6)
+ 7/8   [992681, 1007373]   10^(-7)
+Direct flow at a/a0=10^8: z(a)/z0 = 10^(-8).

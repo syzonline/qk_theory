@@ -1,0 +1,27 @@
+Independent k=8 paired holdout, seeds 200000..331071, n = 131072
+Joint full direct identity 108769
+Joint projected direct identity 3324
+Joint unique direct unique 18973
+Joint unknown direct unique 6
+joint lower and upper counts 92 108
+direct lower and upper counts 1 1
+joint-only lower and upper counts 91 107
+direct-only lower and upper counts 0 0
+Favorable / unfavorable discordances 91 0
+Conservative one-sided McNemar p 1/2475880078570760549798248448 4.03896783473e-28
+Family alpha 1/100 CP tails 1/1600 ratio lower tail 1/200
+joint [0.00048944,0.00111264]
+direct [0.00000000,0.00007441]
+joint-only [0.00048310,0.00110383]
+direct-only [0.00000000,0.00005629]
+Conditional share lower 0.94343928
+Joint minus direct [0.00045413,0.00110383]
+Family alpha 1/30000 CP tails 1/480000 ratio lower tail 1/60000
+joint [0.00041486,0.00125052]
+direct [0.00000000,0.00012138]
+joint-only [0.00040905,0.00124121]
+direct-only [0.00000000,0.00009980]
+Conditional share lower 0.88612062
+Joint minus direct [0.00035648,0.00124121]
+A plus stronger holdout, failure bound 324979/6500000 coverage >= 0.9500032307692308
+B plus stronger holdout, failure bound 958037/19500000 coverage >= 0.9508698974358974

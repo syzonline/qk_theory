@@ -1,0 +1,9 @@
+rho 1/1000 xi 1/80000 t0 exponent 1499/1500
+Powers in exponential tails, generic 1/20000 optimal before log loss 21/40000
+Exact projection/offset checks on six bits, hard 576 easy 2560
+Single-column insertion, exact right-hand sides 625
+Exact polar identities for noncommuting rational pairs 6
+Deleted-column exponent 163/1000 worst relative shift -7/500
+Stronger column exponent 1/8 relative shift -1/8 relative norm savings -3/2
+Eight-bit transfer, active rows 1024 capped stars 8 non-hard masks x queries 53504
+Dual I with weight 1/256, least non-hard slack 9/16

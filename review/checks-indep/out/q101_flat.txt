@@ -1,0 +1,11 @@
+k=1: mean X=I/8 and all 256 margins identically 1.
+  r=0, strict by bit={}, min double margin=1/9.
+  r=1/2, strict by bit={1: 128}, min double margin=-1/9.
+  r=1, strict by bit={}, min double margin=1/9.
+  r=2, strict by bit={5: 128}, min double margin=-1/9.
+k=2: mean X=I/8 and all 512 margins identically 1.
+  r=0, strict by bit={}, min double margin=1/9.
+  r=1/2, strict by bit={1: 128}, min double margin=-1/9.
+  r=1, strict by bit={}, min double margin=1/9.
+  r=2, strict by bit={5: 128}, min double margin=-1/9.
+m=4, d=32: 8192 conditional cells, mean X=I/32, identical training margins, per-test risk 1/256, per-query risk 31/256.

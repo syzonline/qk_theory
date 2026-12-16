@@ -1,0 +1,7 @@
+Gaussian forcing: both covariances and cross-covariance exact
+Profile slopes after fixing one row: 64
+One-row redraw: mean and variance exact on 64 outcomes
+Both label-splitting identities on 128 partitions, including g=e
+Weighted bound, absorption coefficient, remainder exponents: 661/500 -11/125 611/500
+Margin and width leading-order slack: 1/1000
+With logarithmic slack, margin, width, trace exponents: -3/4 9/8 7/8

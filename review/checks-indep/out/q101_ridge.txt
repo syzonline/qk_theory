@@ -1,0 +1,5 @@
+Strict KKT supports / distinct orthants incl. empty: 128 / 128
+Resolvent, covariance, trace, input-reflection identities OK
+Single-row removals, partial traces, star and target Schur complements OK
+Powers saved on three terms: 1/24000 1/60000 1/48000
+Margin exponent: 40001/80000 exceptional column exponent: 799989/800000

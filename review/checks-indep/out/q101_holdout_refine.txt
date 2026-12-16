@@ -1,0 +1,10 @@
+Post-check only. 2048 original constraints and 2048 tests per seed.
+seed active_distinct basis min_doubled_test_lower_x1e6 N_rank N_errors N_ties
+213720 63 62 912652 8 0 0
+228229 62 62 904245 8 0 0
+239831 62 62 628396 8 0 0
+252765 64 62 964390 8 0 0
+304629 62 62 887780 8 0 0
+317109 63 62 913217 8 0 0
+All six nuclear solutions unique, full rank and strictly correct.
+Original conservative counts and confidence bounds unchanged.

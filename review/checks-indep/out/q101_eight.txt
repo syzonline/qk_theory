@@ -1,0 +1,9 @@
+split, conditional on keeping witnesses: 48 blocks, 8 witnesses
+risk profiles at R>=4d: 289 max P(omitted risk < R/4): 1807781/33554432
+worst profile (risk-1, risk-1/2) outside witnesses: (25, 0)
+tilt exponent: 9249/27500 < 7/20, large-ut cutoff 11200, upper truncation 256
+8 signs, coefficient multisets in {0,...,4}, positive support jumps: 3584
+min P(X>=.55t)^20/P(X>=t)^7 on this family: 1/4503599627370496 = 2^-52
+max three scores minus partner diagonal after aligning external signs: 1910 < 2000
+column-count power before logarithms: 17/20, coverage tail power: 4
+critical powers for width, entropy, pooled count, tiny-column tail: 2999/2000 3999/2000 15999/8000 16001/8000

@@ -1,0 +1,6 @@
+Boundary constants: A=3^61, s0=8*A^6, fixed C=H+402 has 176 digits.
+Gaussian test B=4: positive single-column gap at k=5 and paired gap at k=9.
+Discrete doubling: all 512 subsets of the 3 by 3 box passed.
+Lazy matrix: sum rho(z)^2 = E|ker M| = 86625/8192 over all 729 matrices.
+Forest labels: both uniform laws verified over all 6561 assignments.
+Expected witness count 1/32 <= Fourier bound 64/81 <= Holder bound 81/16.
