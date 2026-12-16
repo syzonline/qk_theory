@@ -1,0 +1,35 @@
+  seed 100: errors F/N    6/  38  gap F/N 1e-11/2e-06 (barrier pt 8e-06, err 38)  unique True (rank 36/36, s36/s1 1.1e-01, tight 50, min mult 5.7e-04)  nuc/tr 1.0318  off-energy F/N 0.113/0.139
+  seed 101: errors F/N   24/  56  gap F/N 1e-11/2e-06 (barrier pt 2e-05, err 56)  unique True (rank 36/36, s36/s1 8.7e-02, tight 51, min mult 2.2e-03)  nuc/tr 1.0374  off-energy F/N 0.122/0.146
+  seed 102: errors F/N   14/  44  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 44)  unique True (rank 36/36, s36/s1 8.2e-02, tight 47, min mult 3.3e-03)  nuc/tr 1.0371  off-energy F/N 0.125/0.170
+  seed 103: errors F/N    8/  34  gap F/N 1e-11/2e-06 (barrier pt 7e-06, err 34)  unique True (rank 36/36, s36/s1 1.0e-01, tight 53, min mult 7.4e-03)  nuc/tr 1.0318  off-energy F/N 0.100/0.111
+  seed 104: errors F/N   18/  86  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 86)  unique True (rank 36/36, s36/s1 9.6e-02, tight 52, min mult 3.3e-03)  nuc/tr 1.0335  off-energy F/N 0.135/0.177
+  seed 105: errors F/N    4/  42  gap F/N 1e-11/2e-06 (barrier pt 7e-06, err 42)  unique True (rank 36/36, s36/s1 9.0e-02, tight 48, min mult 7.1e-03)  nuc/tr 1.0372  off-energy F/N 0.120/0.174
+  seed 106: errors F/N   10/  26  gap F/N 1e-11/2e-06 (barrier pt 6e-06, err 26)  unique True (rank 36/36, s36/s1 1.1e-01, tight 53, min mult 6.3e-03)  nuc/tr 1.0510  off-energy F/N 0.132/0.154
+  seed 107: errors F/N   10/  34  gap F/N 1e-11/2e-06 (barrier pt 9e-06, err 34)  unique True (rank 36/36, s36/s1 1.1e-01, tight 51, min mult 4.5e-03)  nuc/tr 1.0508  off-energy F/N 0.121/0.155
+  seed 108: errors F/N    4/  40  gap F/N 1e-11/2e-06 (barrier pt 2e-05, err 40)  unique True (rank 36/36, s36/s1 1.1e-01, tight 48, min mult 4.6e-02)  nuc/tr 1.0413  off-energy F/N 0.131/0.144
+  seed 109: errors F/N    0/  26  gap F/N 1e-11/2e-06 (barrier pt 2e-05, err 26)  unique True (rank 36/36, s36/s1 9.7e-02, tight 50, min mult 9.9e-03)  nuc/tr 1.0272  off-energy F/N 0.099/0.145
+  seed 110: errors F/N    2/  54  gap F/N 1e-11/2e-06 (barrier pt 3e-06, err 54)  unique True (rank 36/36, s36/s1 8.6e-02, tight 44, min mult 1.2e-02)  nuc/tr 1.0343  off-energy F/N 0.094/0.147
+  seed 111: errors F/N   12/  28  gap F/N 1e-11/2e-06 (barrier pt 4e-06, err 28)  unique True (rank 36/36, s36/s1 1.1e-01, tight 54, min mult 8.3e-03)  nuc/tr 1.0479  off-energy F/N 0.132/0.150
+  seed 112: errors F/N    6/  22  gap F/N 1e-11/2e-06 (barrier pt 9e-06, err 22)  unique True (rank 36/36, s36/s1 1.2e-01, tight 54, min mult 2.3e-03)  nuc/tr 1.0256  off-energy F/N 0.105/0.132
+  seed 113: errors F/N    6/  14  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 14)  unique True (rank 36/36, s36/s1 1.3e-01, tight 49, min mult 3.0e-03)  nuc/tr 1.0307  off-energy F/N 0.076/0.109
+  seed 114: errors F/N    8/  24  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 24)  unique True (rank 36/36, s36/s1 1.1e-01, tight 50, min mult 3.5e-04)  nuc/tr 1.0355  off-energy F/N 0.135/0.155
+  seed 115: errors F/N   22/  42  gap F/N 1e-11/2e-06 (barrier pt 9e-06, err 42)  unique True (rank 36/36, s36/s1 7.9e-02, tight 51, min mult 3.4e-03)  nuc/tr 1.0434  off-energy F/N 0.127/0.151
+  seed 116: errors F/N    0/  30  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 30)  unique True (rank 36/36, s36/s1 7.2e-02, tight 47, min mult 2.0e-02)  nuc/tr 1.0272  off-energy F/N 0.097/0.141
+  seed 117: errors F/N    2/   6  gap F/N 1e-11/2e-06 (barrier pt 7e-06, err 6)  unique True (rank 36/36, s36/s1 8.2e-02, tight 52, min mult 5.8e-03)  nuc/tr 1.0350  off-energy F/N 0.139/0.148
+  seed 118: errors F/N    8/  56  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 56)  unique True (rank 36/36, s36/s1 1.0e-01, tight 50, min mult 7.5e-03)  nuc/tr 1.0343  off-energy F/N 0.145/0.191
+  seed 119: errors F/N    4/  24  gap F/N 1e-11/2e-06 (barrier pt 7e-06, err 24)  unique True (rank 36/36, s36/s1 1.0e-01, tight 48, min mult 1.6e-03)  nuc/tr 1.0371  off-energy F/N 0.117/0.144
+  seed 120: errors F/N    4/  44  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 44)  unique True (rank 36/36, s36/s1 9.3e-02, tight 50, min mult 7.6e-04)  nuc/tr 1.0213  off-energy F/N 0.111/0.151
+  seed 121: errors F/N    4/  52  gap F/N 1e-11/2e-06 (barrier pt 8e-06, err 52)  unique True (rank 36/36, s36/s1 8.2e-02, tight 49, min mult 2.1e-03)  nuc/tr 1.0325  off-energy F/N 0.125/0.151
+  seed 122: errors F/N    4/  40  gap F/N 1e-11/2e-06 (barrier pt 8e-06, err 40)  unique True (rank 36/36, s36/s1 1.0e-01, tight 52, min mult 1.2e-02)  nuc/tr 1.0438  off-energy F/N 0.123/0.182
+  seed 123: errors F/N    0/  30  gap F/N 1e-11/2e-06 (barrier pt 6e-06, err 30)  unique True (rank 36/36, s36/s1 6.2e-02, tight 48, min mult 9.1e-03)  nuc/tr 1.0270  off-energy F/N 0.096/0.153
+  seed 124: errors F/N   46/ 108  gap F/N 1e-11/2e-06 (barrier pt 5e-06, err 108)  unique True (rank 36/36, s36/s1 1.4e-01, tight 54, min mult 4.9e-04)  nuc/tr 1.0284  off-energy F/N 0.132/0.165
+  seed 125: errors F/N   16/  46  gap F/N 1e-11/2e-06 (barrier pt 6e-06, err 46)  unique True (rank 36/36, s36/s1 1.1e-01, tight 49, min mult 1.3e-02)  nuc/tr 1.0393  off-energy F/N 0.121/0.147
+  seed 126: errors F/N   26/  70  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 70)  unique True (rank 36/36, s36/s1 1.1e-01, tight 51, min mult 5.3e-04)  nuc/tr 1.0444  off-energy F/N 0.145/0.188
+  seed 127: errors F/N   14/  82  gap F/N 1e-11/2e-06 (barrier pt 2e-05, err 82)  unique True (rank 36/36, s36/s1 8.1e-02, tight 49, min mult 2.0e-02)  nuc/tr 1.0253  off-energy F/N 0.102/0.138
+  seed 128: errors F/N    2/  46  gap F/N 1e-11/2e-06 (barrier pt 7e-06, err 46)  unique True (rank 36/36, s36/s1 8.1e-02, tight 49, min mult 3.1e-03)  nuc/tr 1.0221  off-energy F/N 0.085/0.110
+  seed 129: errors F/N    8/  42  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 42)  unique True (rank 36/36, s36/s1 8.4e-02, tight 48, min mult 6.7e-03)  nuc/tr 1.0611  off-energy F/N 0.139/0.178
+  seed 130: errors F/N    8/  62  gap F/N 1e-11/2e-06 (barrier pt 1e-05, err 62)  unique True (rank 36/36, s36/s1 1.1e-01, tight 50, min mult 5.9e-03)  nuc/tr 1.0313  off-energy F/N 0.108/0.132
+  seed 131: errors F/N   28/  56  gap F/N 1e-11/2e-06 (barrier pt 2e-05, err 56)  unique True (rank 36/36, s36/s1 1.2e-01, tight 52, min mult 5.8e-03)  nuc/tr 1.0505  off-energy F/N 0.134/0.160
+[solve] k=  1 G_* unique for 32/32 seeds; min sigma36/sigma1 6.2e-02; min tight multiplier (rel) 3.5e-04; tight constraints 44-54
+[solve] k=  1 Frobenius G_F: errors   328 (29 seeds)  near-ties 0  off-energy 0.118  asym 0.258  max col offsum/diag 1.19
+[solve] k=  1 nuclear   G_*: errors  1404 (32 seeds)  near-ties 2  off-energy 0.151  asym 0.242  max col offsum/diag 1.62

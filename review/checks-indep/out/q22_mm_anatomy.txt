@@ -1,0 +1,8 @@
+[anatomy] Frobenius G_F: errors 328 | flatten diagonal 166, drop symmetric off-diag 64, drop antisymmetric 18 | diag CV 0.145, |S_off|/|cI| 0.240, |A|/|cI| 0.279
+[anatomy] nuclear   G_*: errors 1404 | flatten diagonal 712, drop symmetric off-diag 122, drop antisymmetric 532 | diag CV 0.234, |S_off|/|cI| 0.336, |A|/|cI| 0.270
+[anatomy] share of |G_* - G_F|^2: tr 0.004, dt 0.255, so 0.462, as 0.280   (tr = trace, dt = diagonal traceless, so = symmetric off-diagonal, as = antisymmetric)
+[anatomy] weighted Frobenius MM, weight 1    on the symmetric traceless part: errors   328 (29 seeds) | rel. distance to G_* 0.202 | nuclear-norm excess over G_* 1.50e-02
+[anatomy] weighted Frobenius MM, weight 0.5  on the symmetric traceless part: errors   660 (32 seeds) | rel. distance to G_* 0.149 | nuclear-norm excess over G_* 6.46e-03
+[anatomy] weighted Frobenius MM, weight 0.25 on the symmetric traceless part: errors   936 (32 seeds) | rel. distance to G_* 0.109 | nuclear-norm excess over G_* 3.07e-03
+[anatomy] weighted Frobenius MM, weight 0.1  on the symmetric traceless part: errors  1236 (32 seeds) | rel. distance to G_* 0.079 | nuclear-norm excess over G_* 1.69e-03
+[anatomy] weighted Frobenius MM, weight 0.05 on the symmetric traceless part: errors  1372 (32 seeds) | rel. distance to G_* 0.071 | nuclear-norm excess over G_* 1.48e-03

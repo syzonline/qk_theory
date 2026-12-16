@@ -1,0 +1,6 @@
+[selftest] resolvent 8.9e-16  Phi (rel) 2.2e-16  gradient 3.6e-15
+[selftest] ||I+S||_* - 8 (should be 0): -8.9e-16, 0.0e+00, 0.0e+00 | second-order antisymmetric term, exact/formula: 0.999857, 0.999999, 0.999694, 0.999997, 0.999735, 0.999997
+[selftest] n= 20  nuclear: barrier [0.549751779, 0.549752200]  BM-SLSQP 0.549751812 | Frobenius: barrier [0.034792846, 0.034792846]  SLSQP 0.034792846  cos 1.000000000
+[selftest] n= 40  nuclear: barrier [0.636475198, 0.636475740]  BM-SLSQP 0.636475286 | Frobenius: barrier [0.035806966, 0.035806966]  SLSQP 0.035806966  cos 1.000000000
+[selftest] n= 60  nuclear: barrier [0.671639648, 0.671641664]  BM-SLSQP 0.671639760 | Frobenius: barrier [0.046010448, 0.046010448]  SLSQP 0.046010448  cos 1.000000000
+[selftest] n= 90  nuclear: barrier [0.802155915, 0.802163020]  BM-SLSQP 0.802156077 | Frobenius: barrier [0.058179000, 0.058179000]  SLSQP 0.058179000  cos 1.000000000

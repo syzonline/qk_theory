@@ -1,0 +1,6 @@
+[solve] k=  2 G_* unique for 32/32 seeds; min sigma36/sigma1 7.4e-02; min tight multiplier (rel) 3.3e-04; tight constraints 49-57
+[solve] k=  2 Frobenius G_F: errors    28 (6 seeds)  near-ties 0  off-energy 0.081  asym 0.210  max col offsum/diag 0.92
+[solve] k=  2 nuclear   G_*: errors   368 (27 seeds)  near-ties 2  off-energy 0.104  asym 0.205  max col offsum/diag 1.19
+[solve] k=  4 G_* unique for 32/32 seeds; min sigma36/sigma1 5.5e-02; min tight multiplier (rel) 6.2e-04; tight constraints 52-62
+[solve] k=  4 Frobenius G_F: errors     0 (0 seeds)  near-ties 0  off-energy 0.035  asym 0.130  max col offsum/diag 0.62
+[solve] k=  4 nuclear   G_*: errors     8 (3 seeds)  near-ties 0  off-energy 0.058  asym 0.151  max col offsum/diag 0.83

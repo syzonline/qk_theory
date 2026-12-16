@@ -1,0 +1,32 @@
+[flow] k=2. Limits summed over 32 seeds: nuclear G_* 368 errors (27 seeds), Frobenius G_F 28 errors (6 seeds)
+       per run and alpha: errors(seeds) | mean rel. distance to G_* / G_F (unit min margin) | mean offdiag cosine with G_* / G_F | mean normalized-margin ratio (nuclear for factored, Frobenius for direct)
+   factored H=16 init=pilot
+     alpha     8:   14( 2) | dist 0.275 / 0.244 | cos_off 0.807 / 0.816 | margin ratio 0.8849
+     alpha    16:   36( 8) | dist 0.185 / 0.158 | cos_off 0.907 / 0.910 | margin ratio 0.9447
+     alpha    32:  102(13) | dist 0.135 / 0.127 | cos_off 0.950 / 0.940 | margin ratio 0.9727
+     alpha    64:  168(17) | dist 0.104 / 0.121 | cos_off 0.971 / 0.946 | margin ratio 0.9863
+     alpha   128:  206(19) | dist 0.083 / 0.124 | cos_off 0.981 / 0.944 | margin ratio 0.9931
+   factored H=16 init=whiten_sum
+     alpha     8:    0( 0) | dist 0.238 / 0.200 | cos_off 0.847 / 0.859 | margin ratio 0.8918
+     alpha    16:   22( 5) | dist 0.163 / 0.132 | cos_off 0.922 / 0.926 | margin ratio 0.9466
+     alpha    32:   96(14) | dist 0.118 / 0.108 | cos_off 0.959 / 0.947 | margin ratio 0.9735
+     alpha    64:  164(18) | dist 0.089 / 0.107 | cos_off 0.977 / 0.950 | margin ratio 0.9869
+     alpha   128:  204(20) | dist 0.070 / 0.114 | cos_off 0.986 / 0.947 | margin ratio 0.9934
+   factored H=16 init=symmetric
+     alpha     8:    0( 0) | dist 0.238 / 0.200 | cos_off 0.846 / 0.859 | margin ratio 0.8918
+     alpha    16:   22( 5) | dist 0.162 / 0.132 | cos_off 0.922 / 0.926 | margin ratio 0.9466
+     alpha    32:   96(14) | dist 0.118 / 0.108 | cos_off 0.959 / 0.947 | margin ratio 0.9735
+     alpha    64:  164(18) | dist 0.089 / 0.107 | cos_off 0.977 / 0.950 | margin ratio 0.9869
+     alpha   128:  206(20) | dist 0.070 / 0.114 | cos_off 0.986 / 0.947 | margin ratio 0.9934
+   factored H=32 init=symmetric
+     alpha     8:    0( 0) | dist 0.238 / 0.200 | cos_off 0.847 / 0.859 | margin ratio 0.8918
+     alpha    16:   20( 5) | dist 0.162 / 0.131 | cos_off 0.922 / 0.926 | margin ratio 0.9466
+     alpha    32:   94(14) | dist 0.118 / 0.108 | cos_off 0.959 / 0.948 | margin ratio 0.9735
+     alpha    64:  164(18) | dist 0.089 / 0.107 | cos_off 0.977 / 0.950 | margin ratio 0.9869
+     alpha   128:  206(20) | dist 0.069 / 0.114 | cos_off 0.986 / 0.947 | margin ratio 0.9934
+   direct   H=16 init=pilot
+     alpha     8:    0( 0) | dist 0.252 / 0.192 | cos_off 0.834 / 0.885 | margin ratio 0.9070
+     alpha    16:    0( 0) | dist 0.191 / 0.112 | cos_off 0.893 / 0.953 | margin ratio 0.9548
+     alpha    32:    0( 0) | dist 0.165 / 0.066 | cos_off 0.915 / 0.982 | margin ratio 0.9781
+     alpha    64:    8( 4) | dist 0.155 / 0.038 | cos_off 0.921 / 0.994 | margin ratio 0.9893
+     alpha   128:   16( 5) | dist 0.152 / 0.021 | cos_off 0.922 / 0.998 | margin ratio 0.9947
