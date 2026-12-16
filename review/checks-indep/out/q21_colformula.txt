@@ -1,0 +1,2 @@
+[colformula] population rows identical to q22_gd.rows(., 225, .): yes (57600 rows)
+[colformula] 2000 random G: max |pilot count - column formula| = 0; #(N_err>0 xor phi<0) = 0

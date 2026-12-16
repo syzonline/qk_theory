@@ -1,0 +1,5 @@
+[universality] alpha=0.1  mean rel. distance to sigma=1e-4: sigma=1e-2 3.72e-04, sigma=1e-3 3.68e-06 | errors (8 seeds) sigma 1e-2/1e-3/1e-4: 1164/1164/1164
+[universality] alpha=0.5  mean rel. distance to sigma=1e-4: sigma=1e-2 6.97e-05, sigma=1e-3 6.90e-07 | errors (8 seeds) sigma 1e-2/1e-3/1e-4: 734/734/734
+[universality] alpha=1    mean rel. distance to sigma=1e-4: sigma=1e-2 3.20e-05, sigma=1e-3 3.17e-07 | errors (8 seeds) sigma 1e-2/1e-3/1e-4: 288/288/288
+[universality] alpha=2    mean rel. distance to sigma=1e-4: sigma=1e-2 1.33e-05, sigma=1e-3 1.32e-07 | errors (8 seeds) sigma 1e-2/1e-3/1e-4: 44/44/44
+[universality] alpha=4    mean rel. distance to sigma=1e-4: sigma=1e-2 4.09e-06, sigma=1e-3 4.05e-08 | errors (8 seeds) sigma 1e-2/1e-3/1e-4: 0/0/0
