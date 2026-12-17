@@ -1,5 +1,19 @@
 # yinnet-codex 分支记录
 
+## 2026-12-17　Q109 交叉复核与研究结构同步
+
+本地起点与 `origin/agent/yinnet-codex` 均为 `152a585`。只读对照 `origin/agent/mac-claude@af24f96` 的 X108–X110 和 Q109–Q112，保留 Mac 编号。详见[对照与证明](../q109/cross-review.md)。以下条目供合并时登记。
+
+| 编号 | 结论及范围 | 可复核依据 |
+|---|---|---|
+| X238 | **复现** X108–X110。统一分母后 12 份二阶误差与本地记录之差小于 $4.4\times10^{-11}$。352 份训练行均有模 107 满秩证书。$k=1$ 的 1,146 项核范数独有误选中，加对称部分复现 866 项，另错 354 项。 | [脚本](../checks-indep/q109_archive.py) · [结果](../checks-indep/out/q109_archive.txt) · [平局](../q101/gap.md) |
+| X239 | **已证** 八位分层无放回抽样中，训练行秩亏概率对每档均小于 $5.58\times10^{-32}$。每份合法训练集都满秩的最小 $k$ 为 114。 | [§3](../q109/cross-review.md) · [有限域计数](../checks-indep/q109_support.py) · [结果](../checks-indep/out/q109_support.txt) |
+| X240 | **已证** $C_0\setminus C_1$ 有正概率恰在 $1\le k\le222$。**统计** 512 份嵌套试验零次命中，单侧 95% 上界 0.584%，与此前的风险排序分开报告。 | [§4](../q109/cross-review.md) · [原证书](../checks-indep/out/q101_sampling.csv) · [计数](../checks-indep/out/q109_support.txt) |
+| X241 | **已证** $C_0\setminus C_1$ 和 $\neg C_0$ 都有合法的满秩训练集，满足 (I) 的两种零打分起点可分别错 0 与 128 项。另有 $\neg C_0$ 的秩亏例使训练分差全程相同。 | [§5](../q109/cross-review.md) · [整数核验](../checks-indep/q109_support.py) · [结果](../checks-indep/out/q109_support.txt) |
+| D205 | Q109 §1.3 的存档推论可由 X238 及平局证书补全。“差集为空”和“锥外必有唯一解”推广到整个抽样分布均被反例否定。Q205 仍涵盖满足 (I) 的多解情形。 | [证据与反例](../q109/cross-review.md) |
+
+**结构维护**　从 Mac 同步[工具](structure_tool.py)和[指南](counts-guild.md)。本分支只维护根目录的[研究进展图](../../structure.md)。从仓库根目录运行 `python3 -I review/agents/structure_tool.py show main` 查看。编辑后运行 `sync` 和 `check`。R3 回答按 `a105436` 的证据回填，R4 纳入本次复核。R5 仍按三个支柱、七个目标跟踪。
+
 ## 2026-12-17　Q101、Q105 跨分支复核
 
 在 `agent/yinnet-codex@a105436` 上对照 `agent/mac-claude@ba755de`，共同基线 `28de269`。[声明裁决、阈值口径和初值对照](../q101/cross-review.md) · [证明依赖与复现](../q101/record.md)。X101–107、Q106–107 沿用 Mac 归属。下表供合并时登记，X201–231 保持原编号。

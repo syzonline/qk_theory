@@ -8,7 +8,9 @@
 
 **Q107 回答了路径差能否给出动力学差。** 原报告总体的两个指定跨组坐标上，两条显式路径的 $1/\alpha$ 系数之差确为 $4\lambda/5$。在全部可见方向上，等式还取决于两种选点。每查询 28 键的等权样本让联合流偏离线段中点，四位硬层例子则使核范数路径本身偏离中点。详见[路径定理](regularization-path.md)和[反例](counterexamples.md)。
 
-问题源自 `agent/mac-claude@53132e3` 的 `review/agents/mac-claude.md` §1、§3、§5。可用 `git show 53132e3:review/agents/mac-claude.md` 读取 X101、L3–L4、Q101 与 Q105。本次再对照 `agent/mac-claude@ba755de`，见[逐条裁决](cross-review.md)。下文沿用[共享编号](../02-claims-register.md)。各项证明、复核数据和未决问题见[探索记录](record.md)。
+**Q109 区分训练分差与最优点。** [对照 Mac 的 X108–X110](../q109/cross-review.md) 后，352 份存档的完整训练分差向量均可确定打分矩阵。对原抽样，训练行秩亏的概率小于 $5.58\times10^{-32}$。满秩仍允许多个核范数最优点。新构造中，两组满足 (I) 的初值从相同零打分出发，训练分差随后分开，最终分别错 0 与 128 项。
+
+问题源自 `agent/mac-claude@53132e3` 的 `review/agents/mac-claude.md` §1、§3、§5。可用 `git show 53132e3:review/agents/mac-claude.md` 读取 X101、L3–L4、Q101 与 Q105。对照 `ba755de` 的[逐条裁决](cross-review.md)和 `af24f96` 的[后续复核](../q109/cross-review.md)分别保留原始口径。下文沿用[共享编号](../02-claims-register.md)。各项证明、复核数据和未决问题见[探索记录](record.md)。
 
 ## 一　把 L3 与 L4 改写成可以检验的陈述
 

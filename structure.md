@@ -6,31 +6,117 @@
 
 **核心结论**　对有限可分比较，直接流的归一化打分趋于 Frobenius 最大间隔解，满足初值条件 (I) 的联合流趋于核范数最优集中秩最大的解。两条联合轨迹即使[每一时刻的训练分差都相同](review/q101/flat.md)，在同一批未见比较上也可分别错 0 项和 128 项。
 
-## 研究分支速览
+[终端命令与维护指南](review/agents/counts-guild.md) · [主报告](review/q101/README.md) · [复现记录](review/q101/record.md) · [Mac 进度图原件](https://github.com/syzonline/qk_theory/blob/af24f96112a26d830d7fe0710272340fd8ba6c58/review/agents/mac-claude-structure.md)
 
-研究依据为本地 `agent/yinnet-codex@c1410b6` 和 `origin/agent/mac-claude@ba755de`，共同基线为 `28de269`。[逐条复核](review/q101/cross-review.md)对照 Mac X101–X107 与本分支结论。[主报告](review/q101/README.md)和[复现记录](review/q101/record.md)给出证明与实验入口。
+**[Q109 复核](review/q109/cross-review.md)**　352 份存档都能从完整训练分差向量恢复打分矩阵。原抽样的训练行秩亏概率小于 $5.58\times10^{-32}$。即使满秩，最优点仍可能不唯一。新构造的两条联合流从相同零打分出发，训练分差随后分开，最终分别错 0 和 128 项。
 
+## 〇、符号系统与轮次
+
+### 〇.1 符号
+
+<!-- block:legend -->
+```text
+✓ 已证明或已复现，具体类型见推进图和证据表。◐ 部分解决。✗ 已否定。○ 未开始。
+🟡 形式推导、🔵 待复核仅用于历史。— 该轮尚未单列。强弱次序为 ✓ > 🔵 > 🟡 > ◐ > ○。
+＝ 不变   ↑ 证据增强   ↓ 收窄   ✗ 否定   ＋ 新增   ⇄ 回答改写（同时增删依据）
+上轮依据、本轮依据列出支撑 L5 各回答的论断。回答不强于最弱的依据，ROOT 取最弱的回答。
+GOAL 汇总下一轮目标。支柱记录已有支持，目标只取 ○ 或 ◐，达成后转入对照树。
+[Y] yinnet-codex   [M] mac-claude   [M+Y] 双方复核。各分支保留原编号。
+```
+
+### 〇.2 轮次
+
+| 轮次 | 研究记录 | 内容 |
+|---|---|---|
+| R3 | [Y] `a105436` · [M] `ba755de` | 选解、风险阈值、命题 C 与文献定位 |
+| R4 | [Y] `c1410b6`、`152a585` · [M] `af24f96` | 跨分支复核、X232–X241、D202–D205，含 [X108–X110 后续复核](review/q109/cross-review.md) |
+| R5 | [Mac Q109 提案](https://github.com/syzonline/qk_theory/blob/af24f96112a26d830d7fe0710272340fd8ba6c58/review/q109/proposal.md) | 一″ 记录待验证目标，Q109–Q112 沿用 Mac 编号 |
+
+### 〇.3 终端使用
+
+```sh
+python3 -I review/agents/structure_tool.py show main
+python3 -I review/agents/structure_tool.py show compare --layer L5
+python3 -I review/agents/structure_tool.py show answers
+python3 -I review/agents/structure_tool.py show expect
+python3 -I review/agents/structure_tool.py node SECOND
+```
+
+## 一、研究分支速览
+
+<!-- block:main -->
 ```text
 QK 参数化如何改变未见属性的匹配？
-├─ Q21  初始化与早期干扰
-│  ├─ 均匀总体下已证小初值首达律、七块线性响应和局部稀释公式
-│  └─ Q204  待估计首次全对与永久全对的时间差
-├─ Q1 / Q4 / Q6  多组反向耦合
-│  └─ 已求出指定配权下的配对系数，一般配权下各边符号仍待判定
-├─ Q22 / Q101  极限选解与泛化
-│  ├─ 已证联合流在 (I) 下选到全局核范数最优集中的最大秩解
-│  ├─ 固定八位，5% 风险阈值为直接 4 键、联合 6 键、共同恢复 9 键
-│  ├─ 组宽增长，高概率最终全对需 8 键，共同恢复需 9 键
-│  └─ Q203 / Q205 / Q206  待解初值尺度、平局胜负和八键恢复概率极限
-├─ Q106  锥投影与误选长尾
-│  └─ 352 份中有 138 份硬行投影违反其他约束，典型位移和长尾概率待求
-├─ Q107  二阶残差与显式正则化路径
-│  ├─ 硬行内点且联合流选到线段内部时，修正二阶式已证。旧式有 k=11 反例
-│  ├─ 原总体两个跨组坐标的路径差均给出 4λ/(5α) 首项
-│  ├─ 全可见空间等式已有选点判据，八位和四位反例排除无条件推广
-│  └─ 122 条平衡初值轨迹中，86 条数值通过入口判据，严格认证待完成
-└─ Q105  文献定位
-   └─ 已复核相近定理的假设与勘误，Q107 的文献优先权未定
+├─ L5 对原问题的回答
+│  ├─ WHETHER    ✓ 两种流都可能误选。八位第 1–8 档联合流的两项风险均较高
+│  ├─ WHY        ✓ 直接流选 Frobenius 解，联合流在 (I) 下选最大秩核范数解，满秩测量仍允许多解
+│  ├─ HOWLONG    ◐ 极限方向差可持续，首次全对到永久全对的间隔待求
+│  ├─ WHEN       ◐ 固定八位 5% 阈值 4、6、9，组宽增长时全对 8、恢复 9，长尾待求
+│  └─ LINKC      ◐ 原总体的路径差给出命题 C 的 4/5，平衡样本的轨迹入口仍待认证
+├─ L0 更新与试点
+│  ├─ FLOW       ✓ 联合流与直接流的更新方程不同
+│  ├─ EARLY      ✓ 复现 · X5、X7 早期误选与初值干预
+│  └─ ERRORS     ✓ 复现 · X8 有限样本下的误选差异
+├─ L1 报告机制与多组反向耦合
+│  ├─ PATH       ◐ 训练途中为何产生反向项？
+│  ├─ RESID      ✓ 命题 C 的正反修正首项均为 4λ/(5α)
+│  ├─ MATCH      ✓ 多组配对系数与异号构造
+│  ├─ BLOCKS     ✓ 多组的增长幂次与共享边公式
+│  └─ GENERAL    ◐ Q1、Q4、Q6 一般配权与首项抵消
+├─ L2 初始化与消退（Q21）
+│  ├─ INIT       ◐ Q21 初始化如何影响早期匹配？
+│  ├─ GRAM       ✓ 小初值首达律，均匀总体高斯头宽 16 单项风险 7.5034%
+│  ├─ DILUTE     ✓ 均匀总体七块响应，平衡轨道附近的局部稀释
+│  └─ CLEAR      ◐ Q204 首次全对到永久全对的间隔
+├─ L3 极限选解（Q22、Q101）
+│  ├─ SELECT     ◐ Q22 极限解能否解释泛化差异？
+│  ├─ MARGIN     ✓ 原试点 128 份样本的静态解与符号
+│  ├─ ALIGN      ✓ 512 条联合轨迹的最终符号
+│  ├─ OPT        ✓ 可分比较在条件 I 下的全局最优
+│  ├─ DUAL       ✓ 奇异值幂次与完整对偶收敛
+│  ├─ RANK       ✓ 最优集中的最大秩选解
+│  ├─ ZERO       ✓ 零打分大初值的选解能力
+│  ├─ ENDPOINT   ✓ 同为全局方向，晚期可错四分之一
+│  ├─ SCALE      ◐ Q203 秩受限初值需要多大尺度？
+│  ├─ TIE        ✓ 方向唯一、晚期胜负相反的构造
+│  ├─ PICK       ◐ Q205 能否由因子初值确定平局胜负？
+│  └─ STEP       ✓ 固定步长条件及试点验证
+├─ L3′ 阈值与误选长尾（Q106）
+│  ├─ CONE       ✓ 硬行内点 ⇒ 共同恢复 ⇒ 共同最优，逆向均有反例
+│  ├─ PROJECT    ✓ 硬行投影及全约束修正
+│  ├─ FEASIBLE   ✗ “从第六档起硬行投影必定可行”，352 份中 138 份不可行
+│  ├─ DISP       ◐ Q106 典型位移与误选长尾
+│  ├─ RISK       ✓ 复现 · 八位静态风险阈值 4、6、9
+│  ├─ GLOBAL     ✓ 复现 · Q201 八位 5% 误选风险阈值为直接 4、联合 6
+│  ├─ PAIR       ✓ 复现 · 第 1–8 档联合流整份风险与平均误选率均较高
+│  ├─ WIDTH      ✓ 组宽增长时恢复阈值 9
+│  ├─ BOUND      ✓ 硬行分差与删列后的高斯宽度
+│  ├─ EIGHT      ✓ 组宽增长时全对阈值为八键
+│  └─ WINDOW     ◐ Q206 八键恢复概率极限与偏移阶
+├─ L4a 局部几何
+│  ├─ LOCAL      ✓ 正标量阵处的局部二阶等价
+│  ├─ PROXY      ✗ 代理解与核范数解的预测总相同
+│  └─ FLAT       ✓ 训练分差全程相同，未见误选可为 0 或 128 项
+├─ L4b 方向速率与残差（Q107）
+│  ├─ RATE       ✓ 满秩正乘子下的慢指数
+│  ├─ SCOPE      ◐ X1–X3 组宽与分布的影响
+│  ├─ OLDSECOND  ✗ 平衡中点的旧二阶式，k=11 反例
+│  ├─ SECOND     ✓ 修正二阶式及三阶余项，需硬行内点与轨迹内部方向
+│  ├─ ENTRY      ◐ 平衡初值 86/122 条数值通过入口判据，严格认证待完成
+│  ├─ REG        ✓ Q107-P 同迹进度的两条路径之差给出 4λ/(5α) 首项
+│  ├─ IDENTITY   ✓ Q107-W 全可见空间等式的充要条件
+│  ├─ UNIVERSAL  ✗ Q107-S 硬行内点足以保证等式
+│  └─ NPOINT     ◐ 核范数路径如何选点？
+├─ Q109 可识别性与初值选点
+│  ├─ SPAN64     ✓ 352 份存档全都包含模 107 秩为 64 的首键子矩阵
+│  ├─ RANKLOSS   ✓ 原抽样秩亏概率低于 5.58×10⁻³²，每份必满秩的阈值为 114
+│  ├─ MULTI      ✓ 满秩数据上两组 (I) 初值从同一零打分出发，晚期可错 0 或 128 项
+│  ├─ EMPTYFACE  ✗ “原抽样的 C₀∖C₁ 为空”，零次观测不能排除正概率
+│  ├─ FACEBOUND  ✓ C₀∖C₁ 有正概率恰在 k=1–222
+│  ├─ PREFIX     ✓ 复现 · 512 份嵌套前缀零次命中，单侧 95% 上界 0.584%
+│  └─ SYMCARRY   ✓ 复现 · k=1 的 1146 项新增误选中，仅加对称分量复现 866 项
+└─ Q105 文献定位
+   └─ PRIOR      ✓ 复现 · 近邻定理与勘误已核对，Q107 优先权未定
 ```
 
 **如何读阈值**　$k$ 是每个查询均匀无放回抽取的负键数。下表的直接流允许任意有限初值，联合流须满足[条件 (I)](review/q101/tame.md)。八位时，该条件要求 $U_0U_0^\top-V_0V_0^\top$ 有 8 个正或 8 个负特征值。头宽 16 的独立高斯初值几乎必然满足，$U_0=V_0$ 时不满足。
@@ -44,7 +130,298 @@ QK 参数化如何改变未见属性的匹配？
 
 八位任务中，$k=1$ 至 $8$ 每档的整份误选风险和平均每项误选率均为联合流更高。以训练集为统计单位，这两组比较与八位三个阈值的[同时置信度至少为 96.88%](review/q101/mean.md)。Mac 每档另有 200 份样本，硬行凸包内点率在第 7、8 档分别为 92/200、169/200。对 50% 作线性插值得 [7.104](review/checks-indep/out/q106_archive.txt)，这批数据单独统计。
 
-## 问题推进图
+## 一′、两轮对照树（R3 → R4）
+
+以本分支 `a105436` 的节点为上轮基准，按当时的证据补写 L5 回答。✗ [— → ✗] 表示本轮首次单列并否定的外部分支说法。变化标记按节点计，原图的 ROOT 和五个 L5 回答另计。
+
+<!-- block:compare -->
+```text
+ROOT ↑ [◐ → ◐] QK 参数化如何改变属性匹配与泛化？
+├─ L5 对原问题的回答
+│  ├─ WHETHER ＝ [✓ → ✓] 未见比较会发生跨属性误选吗？
+│  │  上轮：两种流都有误选，八位第 1–8 档联合流的整份风险和平均误选率均较高。
+│  │  本轮：保持上述统计结论，逐份样本的排序可以相反。
+│  │  上轮依据：MARGIN、ALIGN、PAIR
+│  │  本轮依据：MARGIN、ALIGN、PAIR
+│  ├─ WHY ↑ [✓ → ✓] 两种更新为什么会给出不同决策？
+│  │  上轮：直接流与满足 (I) 的联合流分别选 Frobenius 解与最大秩核范数解。相同训练分差也允许不同决策。
+│  │  本轮：两种更新选择不同范数的最优解。训练行满秩时，给定全部分差就能确定打分矩阵，但最优性条件仍可留下对称方向上的选点自由。
+│  │  上轮依据：FLOW、OPT、RANK、FLAT
+│  │  本轮依据：FLOW、OPT、RANK、FLAT、LOCAL、SPAN64、MULTI
+│  ├─ HOWLONG ↑ [◐ → ◐] 干扰会持续多久？
+│  │  上轮：极限方向不同会留下差异。慢指数已知，消退时刻未知。
+│  │  本轮：均匀总体的七块响应给出局部衰减。首达后何时永久全对仍待求。
+│  │  上轮依据：RATE、GRAM、CLEAR
+│  │  本轮依据：RATE、GRAM、CLEAR、DILUTE
+│  ├─ WHEN ↑ [◐ → ◐] 何时改变未见比较的决策？
+│  │  上轮：固定八位的 5% 阈值为 4、6、9。组宽增长时高概率全对需 8 键，共同恢复需 9 键。
+│  │  本轮：保留两组阈值。共同最优却未恢复在前 222 档都有正概率。误选长尾仍待求。
+│  │  上轮依据：GLOBAL、RISK、WIDTH、EIGHT、WINDOW
+│  │  本轮依据：GLOBAL、RISK、WIDTH、EIGHT、WINDOW、CONE、PROJECT、DISP、FACEBOUND、PREFIX
+│  └─ LINKC ↑ [◐ → ◐] 与报告命题 C 有何关系？
+│     上轮：原总体的正反修正同为 4λ/(5α)，一般配权的首项取决于曲率与选点。
+│     本轮：同一迹进度下两条显式路径之差复现两个跨组首项。全空间等式有条件，平衡样本入口待认证。
+│     上轮依据：RESID、SCOPE
+│     本轮依据：RESID、SCOPE、REG、IDENTITY、SECOND、ENTRY
+├─ L0 更新与试点
+│  ├─ FLOW       ＝ [✓ → ✓]  联合流与直接流的更新方程不同
+│  ├─ EARLY      ＝ [✓ → ✓]  X5、X7 早期误选与初值干预
+│  └─ ERRORS     ＝ [✓ → ✓]  X8 有限样本下的误选差异
+├─ L1 报告机制与多组反向耦合
+│  ├─ PATH       ＝ [◐ → ◐]  训练途中为何产生反向项？
+│  ├─ RESID      ＝ [✓ → ✓]  命题 C 的正反修正首项均为 4λ/(5α)
+│  ├─ MATCH      ＝ [✓ → ✓]  多组配对系数与异号构造
+│  ├─ BLOCKS     ＝ [✓ → ✓]  多组的增长幂次与共享边公式
+│  └─ GENERAL    ＝ [◐ → ◐]  Q1、Q4、Q6 一般配权与首项抵消
+├─ L2 初始化与消退（Q21）
+│  ├─ INIT       ＝ [◐ → ◐]  Q21 初始化如何影响早期匹配？
+│  ├─ GRAM       ↑ [✓ → ✓]  小初值首达律，均匀总体高斯头宽 16 单项风险 7.5034%
+│  ├─ DILUTE     ＋ [— → ✓]  均匀总体七块响应，平衡轨道附近的局部稀释
+│  └─ CLEAR      ＝ [◐ → ◐]  Q204 首次全对到永久全对的间隔
+├─ L3 极限选解（Q22、Q101）
+│  ├─ SELECT     ＝ [◐ → ◐]  Q22 极限解能否解释泛化差异？
+│  ├─ MARGIN     ＝ [✓ → ✓]  原试点 128 份样本的静态解与符号
+│  ├─ ALIGN      ＝ [✓ → ✓]  512 条联合轨迹的最终符号
+│  ├─ OPT        ＝ [✓ → ✓]  可分比较在条件 I 下的全局最优
+│  ├─ DUAL       ＝ [✓ → ✓]  奇异值幂次与完整对偶收敛
+│  ├─ RANK       ＝ [✓ → ✓]  最优集中的最大秩选解
+│  ├─ ZERO       ＝ [✓ → ✓]  零打分大初值的选解能力
+│  ├─ ENDPOINT   ＝ [✓ → ✓]  同为全局方向，晚期可错四分之一
+│  ├─ SCALE      ＋ [— → ◐]  Q203 秩受限初值需要多大尺度？
+│  ├─ TIE        ＝ [✓ → ✓]  方向唯一、晚期胜负相反的构造
+│  ├─ PICK       ＝ [◐ → ◐]  Q205 能否由因子初值确定平局胜负？
+│  └─ STEP       ＝ [✓ → ✓]  固定步长条件及试点验证
+├─ L3′ 阈值与误选长尾（Q106）
+│  ├─ CONE       ＋ [— → ✓]  硬行内点 ⇒ 共同恢复 ⇒ 共同最优，逆向均有反例
+│  ├─ PROJECT    ＋ [— → ✓]  硬行投影及全约束修正
+│  ├─ FEASIBLE   ✗ [— → ✗]  “从第六档起硬行投影必定可行”，352 份中 138 份不可行
+│  ├─ DISP       ＋ [— → ◐]  Q106 典型位移与误选长尾
+│  ├─ RISK       ＝ [✓ → ✓]  八位静态风险阈值 4、6、9
+│  ├─ GLOBAL     ＝ [✓ → ✓]  Q201 八位 5% 误选风险阈值为直接 4、联合 6
+│  ├─ PAIR       ＝ [✓ → ✓]  第 1–8 档联合流整份风险与平均误选率均较高
+│  ├─ WIDTH      ＝ [✓ → ✓]  组宽增长时恢复阈值 9
+│  ├─ BOUND      ＝ [✓ → ✓]  硬行分差与删列后的高斯宽度
+│  ├─ EIGHT      ＝ [✓ → ✓]  组宽增长时全对阈值为八键
+│  └─ WINDOW     ＝ [◐ → ◐]  Q206 八键恢复概率极限与偏移阶
+├─ L4a 局部几何
+│  ├─ LOCAL      ↑ [✓ → ✓]  正标量阵处的局部二阶等价
+│  ├─ PROXY      ✗ [— → ✗]  代理解与核范数解的预测总相同
+│  └─ FLAT       ＝ [✓ → ✓]  训练分差全程相同，未见误选可为 0 或 128 项
+├─ L4b 方向速率与残差（Q107）
+│  ├─ RATE       ＝ [✓ → ✓]  满秩正乘子下的慢指数
+│  ├─ SCOPE      ＝ [◐ → ◐]  X1–X3 组宽与分布的影响
+│  ├─ OLDSECOND  ✗ [— → ✗]  平衡中点的旧二阶式，k=11 反例
+│  ├─ SECOND     ＋ [— → ✓]  修正二阶式及三阶余项，需硬行内点与轨迹内部方向
+│  ├─ ENTRY      ＋ [— → ◐]  平衡初值 86/122 条数值通过入口判据，严格认证待完成
+│  ├─ REG        ＋ [— → ✓]  Q107-P 同迹进度的两条路径之差给出 4λ/(5α) 首项
+│  ├─ IDENTITY   ＋ [— → ✓]  Q107-W 全可见空间等式的充要条件
+│  ├─ UNIVERSAL  ✗ [— → ✗]  Q107-S 硬行内点足以保证等式
+│  └─ NPOINT     ＋ [— → ◐]  核范数路径如何选点？
+├─ Q109 可识别性与初值选点
+│  ├─ SPAN64     ＋ [— → ✓]  352 份存档全都包含模 107 秩为 64 的首键子矩阵
+│  ├─ RANKLOSS   ＋ [— → ✓]  原抽样秩亏概率低于 5.58×10⁻³²，每份必满秩的阈值为 114
+│  ├─ MULTI      ＋ [— → ✓]  满秩数据上两组 (I) 初值从同一零打分出发，晚期可错 0 或 128 项
+│  ├─ EMPTYFACE  ✗ [— → ✗]  “原抽样的 C₀∖C₁ 为空”，零次观测不能排除正概率
+│  ├─ FACEBOUND  ＋ [— → ✓]  C₀∖C₁ 有正概率恰在 k=1–222
+│  ├─ PREFIX     ＋ [— → ✓]  512 份嵌套前缀零次命中，单侧 95% 上界 0.584%
+│  └─ SYMCARRY   ＋ [— → ✓]  k=1 的 1146 项新增误选中，仅加对称分量复现 866 项
+└─ Q105 文献定位
+   └─ PRIOR      ↑ [✓ → ✓]  近邻定理与勘误已核对，Q107 优先权未定
+```
+
+<!-- counts:begin -->
+<!-- counts:compare same=31 up=3 down=0 retract=5 new=16 promote=0 nodes=55 answers=5 a_same=1 a_up=4 a_down=0 a_rewrite=0 a_new=0 a_retract=0 -->
+**合计**（由 `structure_tool.py sync` 生成，勿手改）：论断节点 55 个：＝ 不变 31，↑ 升级 3，↓ 收窄 0，✗ 撤回 5，＋ 新增 16；其中由 🔵/🟡/◐/○ 升为 ✓ 的原有节点 0 个。L5 回答 5 个：＝ 不变 1，↑ 升级 4。ROOT ↑ [◐ → ◐]。
+<!-- counts:end -->
+
+<!-- answers:begin -->
+**L5 回答两轮对照**（由 `structure_tool.py sync` 生成，勿手改；各轮表述见上面对照树的 L5 层）
+
+| 回答 | 子问题 | 标记 | R3 → R4 | 保留的依据 | 补入的依据 | 撤回或不再引用 |
+|---|---|---|---|---|---|---|
+| WHETHER | 未见比较会发生跨属性误选吗？ | ＝ | ✓ → ✓ | MARGIN ＝✓、ALIGN ＝✓、PAIR ＝✓ | — | — |
+| WHY | 两种更新为什么会给出不同决策？ | ↑ | ✓ → ✓ | FLOW ＝✓、OPT ＝✓、RANK ＝✓、FLAT ＝✓ | LOCAL ↑✓、SPAN64 ＋✓、MULTI ＋✓ | — |
+| HOWLONG | 干扰会持续多久？ | ↑ | ◐ → ◐ | RATE ＝✓、GRAM ↑✓、CLEAR ＝◐ | DILUTE ＋✓ | — |
+| WHEN | 何时改变未见比较的决策？ | ↑ | ◐ → ◐ | GLOBAL ＝✓、RISK ＝✓、WIDTH ＝✓、EIGHT ＝✓、WINDOW ＝◐ | CONE ＋✓、PROJECT ＋✓、DISP ＋◐、FACEBOUND ＋✓、PREFIX ＋✓ | — |
+| LINKC | 与报告命题 C 有何关系？ | ↑ | ◐ → ◐ | RESID ＝✓、SCOPE ＝◐ | REG ＋✓、IDENTITY ＋✓、SECOND ＋✓、ENTRY ＋◐ | — |
+| ROOT | 总问题 | ↑ | ◐ → ◐ | 由以上 5 个回答推出 | — | — |
+
+依据后面先写该节点本轮的变化标记，再写本轮状态。回答的标记由依据推出：既有撤回（或不再引用）又有补入为 ⇄；只撤回、状态下降或保留的依据收窄为 ↓；只补入、状态上升或保留的依据升级为 ↑；否则为 ＝。回答的状态不能高于该轮最弱的依据；ROOT 取各回答的最低状态。
+<!-- answers:end -->
+
+## 一″、预期结论层（R5 目标）
+
+沿用 [Mac Q109 提案](https://github.com/syzonline/qk_theory/blob/af24f96112a26d830d7fe0710272340fd8ba6c58/review/q109/proposal.md) 的三个支柱和七个目标，依据映射到本分支节点。[Mac X109、X110 的样本读数](https://github.com/syzonline/qk_theory/blob/af24f96112a26d830d7fe0710272340fd8ba6c58/review/checks-indep/out/q109_anchors.txt) 已在本分支[逐项复核](review/q109/cross-review.md)。
+
+<!-- block:expect -->
+```text
+GOAL ◐ 数据分布与训练方式如何共同决定未见误选？（Q109）
+│      支柱：INTERFERE、JOINTMORE、SAMEFIT
+├─ INTERFERE ✓ 属性干扰：负键不足时两种流均可能误选
+│  │  现有：八位误选阈值分离，组宽增长时全对和共同恢复有不同阈值。
+│  │  预期：给出误选率随样本量、组宽及训练进度的变化。
+│  │  依据：MARGIN、ALIGN、RISK、GLOBAL、WIDTH、EIGHT
+│  │  关联：CONE、WINDOW、DISP、CLEAR
+│  │  目标：RATELAW、CROSSOVER
+│  ├─ RATELAW ○ 误选率律：估计阈值以下的误选分布和长尾（Q106、Q112）
+│  │  依据：RISK、WIDTH、DISP
+│  │  首步：区分沿线段的选点与法向位移，比较最小列分差的分布。
+│  └─ CROSSOVER ○ 时间过程：从首达方向预测有限进度误选与永久消退（Q21、Q204）
+│     依据：GRAM、DILUTE、RATE、CLEAR
+│     首步：控制首达后到首次严格列占优的误差，再检验是否重入。
+├─ JOINTMORE ✓ 统计差异：八位第 1–8 档联合流的整份风险与平均误选率均较高
+│  │  现有：联合流须满足 (I)，比较针对随机训练集上的晚期误选。
+│  │  预期：解释差异来源并找出排序反转的条件。
+│  │  依据：PAIR、GLOBAL、LOCAL
+│  │  关联：DISP、EARLY
+│  │  目标：BLINDSPOT、SEPARATE、ADAMNORM
+│  ├─ BLINDSPOT ◐ 对称分量：已核对误选重合，机制与样本外预测待检验（Q110）
+│  │  依据：LOCAL、PROJECT、PAIR、SYMCARRY
+│  │  首步：在独立样本上逐项比较，单列 T 方向占比、替代矩阵可行性和新增误选。
+│  ├─ SEPARATE ○ 分离与反号：大组宽下比较两流的平均误选率（Q110、Q112）
+│  │  依据：WIDTH、PAIR
+│  │  首步：按组宽分层估计两种解的误选率和差值。
+│  └─ ADAMNORM ○ 优化器：检验 Adam 与符号下降的选解机制（Q103）
+│     依据：EARLY
+│     首步：比较试点 Adam 读数和无穷范数最大间隔解的误选范围。
+└─ SAMEFIT ✓ 同分差、不同决策：构造数据上训练分差相同仍可有不同测试结果
+   │  现有：逐时同分差的 0 与 128 项反例在原抽样中有正概率。训练行满秩时分差必然分开。
+   │  预期：确定该现象在随机抽样下的频率和选点条件。
+   │  依据：FLAT、OPT、RANK、CONE、SPAN64、RANKLOSS、MULTI
+   │  关联：ENTRY、NPOINT、SCALE
+   │  目标：FACEFREQ、SELECTLAW
+   ├─ FACEFREQ ◐ 典型性：比较原抽样和结构化分布下共同最优却未恢复的概率（Q111）
+   │  依据：FLAT、CONE、FACEBOUND、PREFIX
+   │  首步：已有原抽样 95% 上界 0.584%，再测结构化样本的频率与误选可达性。
+   └─ SELECTLAW ○ 选点律：从初始因子预测选点与平局符号（Q205）
+      依据：RANK、TIE、PICK、MULTI
+      首步：从已知对偶极限和反例出发，区分同打分、同守恒差的不同起点。
+```
+
+<!-- expect:begin -->
+**预期结论层一览**（由 `structure_tool.py sync` 生成，勿手改；表述与续行见上面的 expect 块）
+
+| 节点 | 层级 | 状态 | 表述 | 依据（本轮状态） | 关联 |
+|---|---|---|---|---|---|
+| GOAL | 根 | ◐ | 数据分布与训练方式如何共同决定未见误选？（Q109） | 由 3 个支柱和 7 个目标推出 | — |
+| INTERFERE | 支柱 | ✓ | 属性干扰：负键不足时两种流均可能误选 | MARGIN ✓、ALIGN ✓、RISK ✓、GLOBAL ✓、WIDTH ✓、EIGHT ✓ | CONE ✓、WINDOW ◐、DISP ◐、CLEAR ◐ |
+| RATELAW | 目标（INTERFERE） | ○ | 误选率律：估计阈值以下的误选分布和长尾（Q106、Q112） | RISK ✓、WIDTH ✓、DISP ◐ | — |
+| CROSSOVER | 目标（INTERFERE） | ○ | 时间过程：从首达方向预测有限进度误选与永久消退（Q21、Q204） | GRAM ✓、DILUTE ✓、RATE ✓、CLEAR ◐ | — |
+| JOINTMORE | 支柱 | ✓ | 统计差异：八位第 1–8 档联合流的整份风险与平均误选率均较高 | PAIR ✓、GLOBAL ✓、LOCAL ✓ | DISP ◐、EARLY ✓ |
+| BLINDSPOT | 目标（JOINTMORE） | ◐ | 对称分量：已核对误选重合，机制与样本外预测待检验（Q110） | LOCAL ✓、PROJECT ✓、PAIR ✓、SYMCARRY ✓ | — |
+| SEPARATE | 目标（JOINTMORE） | ○ | 分离与反号：大组宽下比较两流的平均误选率（Q110、Q112） | WIDTH ✓、PAIR ✓ | — |
+| ADAMNORM | 目标（JOINTMORE） | ○ | 优化器：检验 Adam 与符号下降的选解机制（Q103） | EARLY ✓ | — |
+| SAMEFIT | 支柱 | ✓ | 同分差、不同决策：构造数据上训练分差相同仍可有不同测试结果 | FLAT ✓、OPT ✓、RANK ✓、CONE ✓、SPAN64 ✓、RANKLOSS ✓、MULTI ✓ | ENTRY ◐、NPOINT ◐、SCALE ◐ |
+| FACEFREQ | 目标（SAMEFIT） | ◐ | 典型性：比较原抽样和结构化分布下共同最优却未恢复的概率（Q111） | FLAT ✓、CONE ✓、FACEBOUND ✓、PREFIX ✓ | — |
+| SELECTLAW | 目标（SAMEFIT） | ○ | 选点律：从初始因子预测选点与平局符号（Q205） | RANK ✓、TIE ✓、PICK ◐、MULTI ✓ | — |
+
+合计：支柱 3 个（✓ 3）；目标 7 个（◐ 2、○ 5）；根节点 ◐（由支柱与目标推出：全为 ✓ 时为 ✓，全为 ○ 时为 ○，否则为 ◐）。支柱的状态不得高于其依据中最弱者；目标只能是 ○ 或 ◐。
+<!-- expect:end -->
+
+```mermaid
+flowchart LR
+    %% expect:begin 由 structure_tool.py sync 生成，勿手改
+    classDef proved fill:#e6f4ea,stroke:#1e7a3c,color:#111;
+    classDef partial fill:#fff7e0,stroke:#a06d00,color:#111;
+    classDef todo fill:#f1f1f1,stroke:#777,color:#111;
+    classDef target fill:#ffffff,stroke:#777,color:#111,stroke-dasharray:4 3;
+    subgraph SUP["依据（本轮节点）"]
+      MARGIN["MARGIN · ✓"]
+      ALIGN["ALIGN · ✓"]
+      RISK["RISK · ✓"]
+      GLOBAL["GLOBAL · ✓"]
+      WIDTH["WIDTH · ✓"]
+      EIGHT["EIGHT · ✓"]
+      PAIR["PAIR · ✓"]
+      LOCAL["LOCAL · ✓"]
+      FLAT["FLAT · ✓"]
+      OPT["OPT · ✓"]
+      RANK["RANK · ✓"]
+      CONE["CONE · ✓"]
+      SPAN64["SPAN64 · ✓"]
+      RANKLOSS["RANKLOSS · ✓"]
+      MULTI["MULTI · ✓"]
+      DISP["DISP · ◐"]
+      GRAM["GRAM · ✓"]
+      DILUTE["DILUTE · ✓"]
+      RATE["RATE · ✓"]
+      CLEAR["CLEAR · ◐"]
+      PROJECT["PROJECT · ✓"]
+      SYMCARRY["SYMCARRY · ✓"]
+      EARLY["EARLY · ✓"]
+      FACEBOUND["FACEBOUND · ✓"]
+      PREFIX["PREFIX · ✓"]
+      TIE["TIE · ✓"]
+      PICK["PICK · ◐"]
+    end
+    subgraph EXP["预期结论层"]
+      GOAL["GOAL · ◐<br/>数据分布与训练方式如何共同决…"]
+      INTERFERE["INTERFERE · ✓<br/>属性干扰"]
+      RATELAW["RATELAW · ○<br/>误选率律"]
+      CROSSOVER["CROSSOVER · ○<br/>时间过程"]
+      JOINTMORE["JOINTMORE · ✓<br/>统计差异"]
+      BLINDSPOT["BLINDSPOT · ◐<br/>对称分量"]
+      SEPARATE["SEPARATE · ○<br/>分离与反号"]
+      ADAMNORM["ADAMNORM · ○<br/>优化器"]
+      SAMEFIT["SAMEFIT · ✓<br/>同分差、不同决策"]
+      FACEFREQ["FACEFREQ · ◐<br/>典型性"]
+      SELECTLAW["SELECTLAW · ○<br/>选点律"]
+    end
+    GOAL --> INTERFERE
+    MARGIN --> INTERFERE
+    ALIGN --> INTERFERE
+    RISK --> INTERFERE
+    GLOBAL --> INTERFERE
+    WIDTH --> INTERFERE
+    EIGHT --> INTERFERE
+    GOAL --> JOINTMORE
+    PAIR --> JOINTMORE
+    GLOBAL --> JOINTMORE
+    LOCAL --> JOINTMORE
+    GOAL --> SAMEFIT
+    FLAT --> SAMEFIT
+    OPT --> SAMEFIT
+    RANK --> SAMEFIT
+    CONE --> SAMEFIT
+    SPAN64 --> SAMEFIT
+    RANKLOSS --> SAMEFIT
+    MULTI --> SAMEFIT
+    INTERFERE -.-> RATELAW
+    RISK -.-> RATELAW
+    WIDTH -.-> RATELAW
+    DISP -.-> RATELAW
+    INTERFERE -.-> CROSSOVER
+    GRAM -.-> CROSSOVER
+    DILUTE -.-> CROSSOVER
+    RATE -.-> CROSSOVER
+    CLEAR -.-> CROSSOVER
+    JOINTMORE -.-> BLINDSPOT
+    LOCAL -.-> BLINDSPOT
+    PROJECT -.-> BLINDSPOT
+    PAIR -.-> BLINDSPOT
+    SYMCARRY -.-> BLINDSPOT
+    JOINTMORE -.-> SEPARATE
+    WIDTH -.-> SEPARATE
+    PAIR -.-> SEPARATE
+    JOINTMORE -.-> ADAMNORM
+    EARLY -.-> ADAMNORM
+    SAMEFIT -.-> FACEFREQ
+    FLAT -.-> FACEFREQ
+    CONE -.-> FACEFREQ
+    FACEBOUND -.-> FACEFREQ
+    PREFIX -.-> FACEFREQ
+    SAMEFIT -.-> SELECTLAW
+    RANK -.-> SELECTLAW
+    TIE -.-> SELECTLAW
+    PICK -.-> SELECTLAW
+    MULTI -.-> SELECTLAW
+    class MARGIN,ALIGN,RISK,GLOBAL,WIDTH,EIGHT,PAIR,LOCAL,FLAT,OPT,RANK,CONE,SPAN64,RANKLOSS,MULTI,GRAM,DILUTE,RATE,PROJECT,SYMCARRY,EARLY,FACEBOUND,PREFIX,TIE,INTERFERE,JOINTMORE,SAMEFIT proved;
+    class DISP,CLEAR,PICK,GOAL,BLINDSPOT,FACEFREQ partial;
+    class RATELAW,CROSSOVER,SEPARATE,ADAMNORM,SELECTLAW target;
+    %% expect:end
+```
+
+## 二、问题推进图
 
 箭头表示研究问题的展开顺序。节点开头的短名对应下方证据表中的同名行。
 
@@ -72,7 +449,7 @@ flowchart TD
     SCOPE["SCOPE · ◐ 部分<br/>X1–X3 组宽与分布的影响"]
     MATCH["MATCH · ✓ 已证明<br/>多组配对系数与异号构造"]
     BLOCKS["BLOCKS · ✓ 已证明<br/>多组的增长幂次与共享边公式"]
-    GENERAL["GENERAL · ◐ 部分<br/>Q1 一般配权与首项抵消"]
+    GENERAL["GENERAL · ◐ 部分<br/>Q1、Q4、Q6 一般配权与首项抵消"]
     SECOND["SECOND · ✓ 已证明<br/>Q107 内部方向的二阶修正与余项"]
     OLDSECOND["OLDSECOND · ✗ 已否定<br/>平衡中点的旧二阶式"]
     ENTRY["ENTRY · ◐ 部分<br/>平衡初值轨迹能否严格认证？"]
@@ -140,11 +517,72 @@ flowchart TD
     PAIR --> PRIOR
     EIGHT --> PRIOR
     IDENTITY --> PRIOR
+
+    SPAN64["SPAN64 · ✓ 已证明<br/>X110 存档训练行均满秩"]
+    RANKLOSS["RANKLOSS · ✓ 已证明<br/>训练行秩亏概率与满秩阈值"]
+    MULTI["MULTI · ✓ 已证明<br/>满秩训练行仍允许多解"]
+    EMPTYFACE["EMPTYFACE · ✗ 已否定<br/>原抽样中共同最优必然恢复"]
+    FACEBOUND["FACEBOUND · ✓ 已证明<br/>共同最优却未恢复的支持范围"]
+    PREFIX["PREFIX · ✓ 已复现<br/>嵌套前缀的差集概率上界"]
+    SYMCARRY["SYMCARRY · ✓ 已复现<br/>X109 对称分量与误选重合"]
+    FLAT --> SPAN64 --> RANKLOSS
+    SPAN64 --> MULTI
+    ZERO --> MULTI
+    CONE --> EMPTYFACE
+    EMPTYFACE -. 修正 .-> FACEBOUND --> PREFIX
+    FACEBOUND --> MULTI
+    LOCAL --> SYMCARRY
+    PAIR --> SYMCARRY
+    class SPAN64,RANKLOSS,MULTI,FACEBOUND proved;
+    class PREFIX,SYMCARRY reproduced;
+    class EMPTYFACE refuted;
+
+    classDef proved fill:#e6f4ea,stroke:#1e7a3c,color:#111;
+    classDef reproduced fill:#e8f0fe,stroke:#1a56b0,color:#111;
+    classDef partial fill:#fff7e0,stroke:#a06d00,color:#111;
+    classDef refuted fill:#fde8e8,stroke:#b42318,color:#111,stroke-dasharray:4 3;
+    classDef todo fill:#f1f1f1,stroke:#777,color:#111;
+    class FLOW,GRAM,DILUTE,RESID,MATCH,BLOCKS,SECOND,REG,IDENTITY,MARGIN,ALIGN,LOCAL,FLAT,RATE,WIDTH,BOUND,EIGHT,ZERO,ENDPOINT,OPT,DUAL,TIE,RANK,STEP,CONE,PROJECT proved;
+    class EARLY,ERRORS,RISK,GLOBAL,PAIR,PRIOR reproduced;
+    class ROOT,INIT,CLEAR,PATH,SCOPE,GENERAL,ENTRY,NPOINT,SELECT,WINDOW,SCALE,PICK,DISP partial;
+    class OLDSECOND,UNIVERSAL,PROXY,FEASIBLE refuted;
+    %% answers:begin 由 structure_tool.py sync 生成，勿手改
+    subgraph L5["L5 对原问题的回答"]
+      WHETHER["WHETHER · ✓<br/>未见比较会发生跨属性误选吗？"]
+      WHY["WHY · ✓<br/>两种更新为什么会给出不同决策？"]
+      HOWLONG["HOWLONG · ◐<br/>干扰会持续多久？"]
+      WHEN["WHEN · ◐<br/>何时改变未见比较的决策？"]
+      LINKC["LINKC · ◐<br/>与报告命题 C 有何关系？"]
+    end
+    ROOT --> WHETHER
+    ROOT --> WHY
+    ROOT --> HOWLONG
+    ROOT --> WHEN
+    ROOT --> LINKC
+    class WHETHER,WHY proved;
+    class HOWLONG,WHEN,LINKC partial;
+    %% answers:end
 ```
 
-## 节点与证据
+## 三、R3 → R4 变化表
 
-C1–C15、X1–X8 等沿用共享登记表。X201–237、D201–204 和 Q201–206 见[本分支待登记条目](review/agents/yinnet-codex.md)。带下标的 $C_0,C_1,C_2$ 仅表示 CONE 行的三个几何事件。八位任务的进度为 $\alpha=\operatorname{tr}(G)/8$。单比特测试的正负分差小于零记为误选，等于零单列为平局。
+| 节点 | 本轮变化 | 依据 |
+|---|---|---|
+| GRAM / DILUTE | 首达律与 Mac 对照一致。补入均匀总体七块响应和局部稀释的适用域。 | [X237](review/q101/q21-proposal.md) |
+| LOCAL / PROXY | 扩充极因子展开，单列代理最优点等价的反例。 | [D202](review/q101/local.md) · [代理比较](review/q101/proxy.md) |
+| CONE / PROJECT / FEASIBLE / DISP | 区分三个几何事件，补全约束修正和误选长尾问题。 | [X232–233](review/q101/sampling.md) · [D203](review/q101/displacement.md) |
+| OLDSECOND / SECOND / ENTRY | 修正二阶公式。Mac X108 另用 12 份轨迹核对衰减趋势，平衡样本的严格入口仍待证。 | [D204、X234](review/q101/second-order.md) · [Mac 独立积分](https://github.com/syzonline/qk_theory/blob/af24f96112a26d830d7fe0710272340fd8ba6c58/review/checks-indep/out/q101_crosscheck_second_summary.txt) |
+| REG / IDENTITY / UNIVERSAL / NPOINT | 给出两个指定坐标的路径差、全空间判据及两类反例，保留退化选点问题。 | [X235–236](review/q101/regularization-path.md) · [反例](review/q101/counterexamples.md) |
+| SCALE | 将已有的秩受限初值尺度问题独立列出。 | [Q203](review/q101/wide-flow.md) |
+| PRIOR | 核对 T7 的原文版本和适用条件，Q107 文献优先权未定。 | [Q105 §10](review/q105/literature.md) |
+| SPAN64 / RANKLOSS | 把 Mac X110 存档满秩提升到整数证书，补入原抽样的秩亏上界和确定性阈值。 | [X238–239](review/q109/cross-review.md) |
+| EMPTYFACE / FACEBOUND / PREFIX | 区分零观测与零概率，给出支持范围和整条前缀的频率上界。 | [X240、D205](review/q109/cross-review.md) |
+| MULTI | 区分相同训练分差与相同初始打分，补入锥外和满秩反例。 | [X241](review/q109/cross-review.md) |
+| SYMCARRY | 复核 Mac X109，同时检查错误集合的重合与代入矩阵的可行性。 | [X238](review/checks-indep/out/q109_archive.txt) |
+
+## 四、节点与证据
+
+C1–C15、X1–X8 等沿用共享登记表。X201–241、D201–205 和 Q201–206 见[本分支待登记条目](review/agents/yinnet-codex.md)。带下标的 $C_0,C_1,C_2$ 仅表示 CONE 行的三个几何事件。八位任务的进度为 $\alpha=\operatorname{tr}(G)/8$。单比特测试的正负分差小于零记为误选，等于零单列为平局。
 
 | 节点 | 已知结论或待回答的问题 | 依据与记录 |
 |---|---|---|
@@ -213,8 +651,25 @@ C1–C15、X1–X8 等沿用共享登记表。X201–237、D201–204 和 Q201�
 | PAIR | X221、X226、X230。固定八位第 1–8 档，单份数据的误选风险与每项平均误选率均为联合更高。第 8 档留出分歧数为 91 对 0，按新抽直接侧上界每百万项至少多错 0.2562 项。 | [配对分析](review/q101/paired.md) · [独立留出](review/q101/holdout.md) · [区间](review/checks-indep/out/q101_holdout.txt) · [后续定号](review/checks-indep/out/q101_holdout_refine.txt) · [均值与证明](review/q101/mean.md) · [分层结果](review/checks-indep/out/q101_mean.txt) |
 | PRIOR | Q105、X223。近邻已有两类间隔问题、特殊分解流、正负迁移及路径距离定理。Q107 的文献优先权未定。贡献集中在选解到严格符号的证明、抽样阈值、慢指数与正反修正的边界。 | [逐定理对照](review/q105/literature.md) · [全局证明](review/q105/tame.md) · [OV 应用](review/q105/huang.md) · [零打分](review/q105/zero.md) · [速率](review/q105/rates.md) · [组宽](review/q105/width.md) · [启动](review/q105/start.md) |
 
-## 维护方式
+### 可识别性与初值选点
 
-1. 保持大写节点名稳定。新增节点时在图中写一条定义、连接所属主线，并在对应表中补一行。节点名只用于图表对应，不分配新的声明编号。
-2. 状态只写在图中。更新时同步修改证据行和页首日期。已完成节点链接到证明或实验脚本与输出，开放节点链接到问题记录并写明判据。若猜想被反例否定，用 **✗ 已否定** 并保留反例。
-3. 子问题完成不自动改变父节点状态。新增结论先写入[分支记录](review/agents/yinnet-codex.md)，合并时按 [AGENTS.md](AGENTS.md) 更新共享登记表。
+| 节点 | 已知结论或待回答的问题 | 依据与记录 |
+|---|---|---|
+| SPAN64 | X110、X238。352 份存档中，逐行同分差必有相同打分。207 份锥外数据的唯一解、四项平局的正号及其余 145 份的最大秩选解共同保证 (I) 下的晚期符号。 | [复核 §2](review/q109/cross-review.md) · [脚本](review/checks-indep/q109_archive.py) · [结果](review/checks-indep/out/q109_archive.txt) · [平局证书](review/checks-indep/out/q101_ties.csv) |
+| RANKLOSS | X239。模 3 核矩阵计数给出训练行秩亏概率上界。每查询抽至少 114 键时任何样本都满秩，更低档位有正概率例外。 | [证明 §3](review/q109/cross-review.md) · [计数](review/checks-indep/q109_support.py) · [结果](review/checks-indep/out/q109_support.txt) |
+| EMPTYFACE | D205。存档未见 $C_0\setminus C_1$，但每查询保留指定匹配边并排除三条硬边就能构造反例。 | [构造 §4](review/q109/cross-review.md) · [整数核验](review/checks-indep/out/q109_support.txt) |
+| FACEBOUND | X240。共同最优却未恢复的正概率支持为 $1\le k\le222$。第 222 档仍能保证满足 (I) 的联合流严格全对。 | [下界](review/q109/cross-review.md) · [确定性阈值](review/q101/sampling.md) · [核验](review/checks-indep/out/q109_support.txt) |
+| PREFIX | X240。逐份比较首次入锥和恢复的档位。512 份中无错开，95% 单侧界对任一档均适用，单独统计。 | [证书](review/checks-indep/out/q101_sampling.csv) · [脚本](review/checks-indep/q109_support.py) · [上界](review/checks-indep/out/q109_support.txt) |
+| MULTI | X241。满秩数据下两个最优点的训练分差向量不同。$C_0\setminus C_1$ 和 $\neg C_0$ 中，都有从零打分启动的 (I) 联合流可分别错 0 或 128 项。 | [构造 §5](review/q109/cross-review.md) · [定理 Z](review/q101/zero.md) · [整数核验](review/checks-indep/out/q109_support.txt) |
+| SYMCARRY | X109、X238。只加对称分量在第 1 档另错 354 项，两种代入在 207 份锥外样本上均违反单位间隔约束。误选总数接近不足以判定机制。 | [逐项比较](review/q109/cross-review.md) · [脚本](review/checks-indep/q109_archive.py) · [统计](review/checks-indep/out/q109_archive.txt) |
+
+## 五、维护方式
+
+1. 先将结论与证据写进[分支记录](review/agents/yinnet-codex.md)。按 [AGENTS.md](AGENTS.md) 保留原编号，合并时再更新共享登记表。
+2. 维护速览树和对照树的节点与 L5 依据。在第二节同步节点、连线与颜色，第三、四节补上变化与证据。保留被否定的命题和反例。下一轮目标写在一″，完成后移到对照树。
+3. 修改后从仓库根目录执行以下命令。`sync` 更新合计、回答对照表和子图、预期表和预期图。`check` 检查状态、依据和生成区。新一轮的归档方法见[维护指南](review/agents/counts-guild.md)。
+
+```sh
+python3 -I review/agents/structure_tool.py sync
+python3 -I review/agents/structure_tool.py check
+```

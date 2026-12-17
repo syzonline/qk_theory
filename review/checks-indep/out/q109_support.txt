@@ -1,0 +1,12 @@
+rank loss: max zeros mod 3 113 rank-r lines [10758400, 19278767702400, 3536805607611494400, 69906200716403850839040, 149749481204065108574208000, 33789900794545834141851648000, 721180975055045945893060608000, 961721214905722855895197286400]
+k  lower  upper
+1 5.18416061e-39 5.57732735e-32
+2 1.52348788e-77 1.6390292e-70
+114 0 0
+C0 without C1: 256 forced matching rows, 222 allowed masks, witness diagonal /2 [1 2 2 2 3 2 2 2]
+nested samples: C0 before C1 in 0 / 512
+one-sided 95% upper 0.0058339556
+one-sided 99% upper 0.0089541438
+full-rank filler: rank 64 mod 107; test errors I vs A: 0 vs 128, no ties
+d 2 core rank mod 107 48 min filler score numerator 225 allowed counts {201: 64, 210: 64, 220: 64, 223: 64}
+d 4 core rank mod 107 43 min filler score numerator 225 allowed counts {67: 64, 123: 64, 134: 64, 157: 64}
