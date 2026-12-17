@@ -1,0 +1,19 @@
+report population gamma = 0.2, lambda = 0.405465; columns: alpha, alpha (G15 - lambda) / lambda, alpha G51 / lambda, KKT residual
+[nuclear path]  prediction alpha->inf: -1.3333, +1.3333
+   alpha=  8.0  -1.79462  +0.78844   residual 1.3e-15   other off-diag max 1.3e-15
+   alpha= 12.0  -1.26785  +1.05056   residual 6.5e-09   other off-diag max 1.2e-08
+   alpha= 16.0  -1.17631  +1.13676   residual 2.7e-07   other off-diag max 1.2e-07
+   alpha= 24.0  -1.20160  +1.20052   residual 4.0e-08   other off-diag max 7.6e-08
+   alpha= 32.0  -1.23134  +1.23131   residual 1.4e-07   other off-diag max 2.6e-07
+   alpha= 48.0  -1.26354  +1.26354   residual 3.3e-08   other off-diag max 6.6e-08
+   Richardson (24, 48):  -1.3255  +1.3266   (prediction -1.3333  +1.3333)
+   Richardson (32, 48):  -1.3279  +1.3280   (prediction -1.3333  +1.3333)
+[frobenius path]  prediction alpha->inf: -2.1333, +0.5333
+   alpha=  8.0  -2.37736  +0.20697   residual 8.9e-16   other off-diag max 5.8e-16
+   alpha= 12.0  -1.96283  +0.35664   residual 4.8e-14   other off-diag max 7.0e-14
+   alpha= 16.0  -1.90366  +0.41029   residual 4.2e-08   other off-diag max 7.5e-08
+   alpha= 24.0  -1.95298  +0.44978   residual 1.7e-15   other off-diag max 1.5e-15
+   alpha= 32.0  -1.99435  +0.46881   residual 4.8e-08   other off-diag max 9.5e-08
+   alpha= 48.0  -2.03851  +0.48893   residual 1.8e-15   other off-diag max 3.0e-15
+   Richardson (24, 48):  -2.1240  +0.5281   (prediction -2.1333  +0.5333)
+   Richardson (32, 48):  -2.1268  +0.5292   (prediction -2.1333  +0.5333)

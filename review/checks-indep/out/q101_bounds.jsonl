@@ -1,0 +1,1 @@
+{"part": "bounds", "trials": 4000, "min_nuc_minus_trace": 5.068865444712856e-06, "min_upper_minus_nuc": 4.5036832752032296e-07, "second_order_remainder_over_a4": [-0.15852608196253434, -0.000284444012050706], "n_small": 819, "polar_remainder_over_a2_max": 0.5144026988913538, "flat_S_check": 0.0}
