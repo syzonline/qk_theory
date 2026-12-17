@@ -4,6 +4,36 @@
 
 研究起点是 X101 的三个判断。有限样本联合流似乎学到更易误选的核范数方向，去掉对称无迹惩罚似乎可以复制该方向，命题 C 似乎描述同一机制。本轮将“选了哪个方向”“何时错”“为何出现反向系数”分别验证，再用相同的训练行、初始打分和测试位对齐。
 
+## 2026-12-17　复核 Mac 的 X101–107
+
+[裁决表](cross-review.md)按原声明追溯至 `53132e3`、`dbf500c` 和 `ba755de`。原分支使用的对称初值包含不同尺度，不能将 §3 已认证的轨迹直接当作本次平衡标量轨迹。沿用既有的静态、误选风险和组宽证据。
+
+| 路线 | 关键判断及证明依赖 |
+|---|---|
+| V1 局部几何 | [极因子正交性](local.md)直接给出二阶对称无迹项。二阶目标一致不能推出最优点一致，保留 X201、X231 |
+| V2 抽样与位移 | 先以[整数及有理证书](sampling.md)区分三个事件，再看[额外行的修正](displacement.md)。把距 $I$ 当作距总体解集会误判沿线段的位移 |
+| V3 文献 | [原文与勘误](../q105/literature.md)区分因子 KKT、全局路径、给定几何的实际流和同进度残差。方向定理无法替代系数证明 |
+| T1 二阶 | [定理 R](face.md)给出首项及 $b$ 的收敛阶，再由[两侧 Gram 与守恒差](second-order.md)展开。只展开硬层数据力会漏项。用常系数稳定方程控制余项 |
+| T2 路径 | [极分解微分](local.md)给出可见投影。原分布的核范数路径还要单独缩放三位层方程，组内反对称残差非零时改查极因子的二阶迹差。见[路径 §2–3](regularization-path.md) |
+| T3 反例 | [配对定理](matching.md)保证所构造的真实轨迹选到内部。[标量方程](counterexamples.md)独立给出二阶系数。组间行列式比在 $k=28$ 严格选择正方向，排除单靠硬层内点推广路径差 |
+| 交叉复核 | V1 独立重查 T2 的隐函数、全局性和选点。V2 从掩码核对四个反例及 T1 的时钟、余项和势函数入口。T3 另核 T2 的投影和相等条件。以实际因子积分对照 T1 的平衡乘积积分，未将浮点入口升级为区间证书 |
+
+**复现本轮。** 从仓库根目录运行以下命令，需本地 Git 对象 `ba755de`，Python 3.12、NumPy 2.3.5、SciPy 1.17.0、mpmath 1.3.0。投影脚本复用已有静态证书并同时生成逐份 CSV。各表的测量对象和分母见[裁决 §2–3](cross-review.md)。
+
+~~~sh
+cd review/checks-indep
+export OPENBLAS_NUM_THREADS=1
+python -IB q101_cross_local.py > out/q101_cross_local.txt
+python -IB q101_cross_q21.py > out/q101_cross_q21.txt
+python -IB q106_archive.py > out/q106_archive.txt
+python -IB q107_second.py > out/q107_second.csv
+python -IB q107_second_entry.py > out/q107_second_entry.csv
+python -IB q107_initial.py > out/q107_initial.csv
+python -IB q107_examples.py > out/q107_examples.txt
+python -IB q107_paths.py > out/q107_paths.csv
+python -IB q107_selection.py > out/q107_selection.txt
+~~~
+
 ## 1　分工与合流记录
 
 | 阶段 | 独立路线 | 改变判断的证据与处理 |

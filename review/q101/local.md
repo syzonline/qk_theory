@@ -82,6 +82,22 @@ $$
 
 三阶误差的阶数一般无法提高。取 $d=3,\ c=1,\ S=t\,\operatorname{diag}(1,1,-2),\ \Omega=t(E_{12}-E_{21})$，则 $N=2\sqrt{(1+t)^2+t^2}+1-2t$，所以 $J_N-J_0=-t^3+O(t^4)$。换 $t$ 的符号会改变偏差方向。式 (1) 也说明，当 $P$ 与标量矩阵相距较远时，反对称方向的价格依赖具体的 $p_i+p_j$。
 
+### 1.3 Mac 定理 A 的变分证明与极因子二阶项（X106、D202）
+
+对照 `ba755de:review/q101/q101-theory.md` §2。取任意 $Z\succ0$，对 $G=Z^{1/2}(Z^{-1/2}G)$ 用核范数的因子上界，可得
+$$
+N(G)\le\tfrac12(\operatorname{tr}Z+\operatorname{tr}G^\top Z^{-1}G).
+$$
+取 $Z=P$ 即得 $N(G)-\operatorname{tr}P\le\operatorname{tr}(\Omega^\top P^{-1}\Omega)/2$。式 (1) 的上界更紧，因为 $2/(p_i+p_j)\le(1/p_i+1/p_j)/2$。下界 $N(G)\ge\operatorname{tr}G$ 由取 $Q=I$ 得到。对奇异值分解逐项取等，所有正奇异值对应的左右向量必须相同，故等号恰好刻画对称半正定锥。
+
+固定 $P\succ0$，令 $Q(t)=\operatorname{polar}(P+t\Omega)$。该函数在零附近解析，且 $Q(-t)=Q(t)^\top$。由 $Q^\top(P+t\Omega)$ 对称和正交条件可得 $Q'(0)=K$，其中 $K$ 如式 (1)。故 $\operatorname{skew}Q(t)=tK+O(t^3)$。由 $\operatorname{sym}Q-I=-(Q-I)^\top(Q-I)/2$ 及偶性，若 $\operatorname{sym}_0 Z=\operatorname{sym} Z-I\operatorname{tr}Z/d$，则
+$$
+\operatorname{sym}_0 Q(t)=\tfrac{t^2}{2}\operatorname{sym}_0(K^2)+O(t^4).
+$$
+例如 $d=8,\ P=I,\ \Omega=E_{12}-E_{21}$，极因子对称部分为 $(1+t^2)^{-1/2}I_2\oplus I_6$。对称无迹分量的范数恰为 $\sqrt{3/2}\,[1-(1+t^2)^{-1/2}]$，对一切 $t\ne0$ 严格为正。沿 $H=I_2\oplus(-I_6/3)$ 改变对称部分时，$N(G+sH)$ 在 $s=0$ 的二阶导数为 $2t^2/(1+t^2)^{3/2}>0$。这也直接排除了任意正定对称部分都能保证平坦的说法。
+
+[逐矩阵复核](../checks-indep/q101_cross_local.py)读取 Mac 存至小数点后十位的 $G_N$。[分档结果](../checks-indep/out/q101_cross_local.txt)中 352 份均满足式 (1) 与变分夹逼（浮点容差 $10^{-12}$），最小 $p_{\min}/c$ 为 0.125712，最大 $(N-\operatorname{tr}G)/N$ 为 5.76%，最大 $\|\operatorname{sym}_0 Q\|_F$ 为 0.1481。这些是存档矩阵的数值，不给出精确最优性。§4 和[试点代理对照](proxy.md)分别以解析和数值方式排除不加条件的最优解等价。对称无迹方向确能改变预测的精确条件见 [X231](flat.md)。
+
 ## 2. 从目标近似到最优解与预测近似
 
 令 $\mathcal C=\{G:\langle X_i,G\rangle\ge1\}$ 为有限个线性间隔约束。设可行的满秩 $G_*$ 的正交极因子为 $Q$，有对偶表示
@@ -386,6 +402,7 @@ $$
 ~~~sh
 cd review/checks-indep
 OPENBLAS_NUM_THREADS=1 /usr/bin/python3 -IB q101_local.py > out/q101_local.txt
+OPENBLAS_NUM_THREADS=1 python -IB q101_cross_local.py > out/q101_cross_local.txt
 ~~~
 
 [已保存的输出](../checks-indep/out/q101_local.txt) 包括整数证书、可用掩码计数、充分事件概率及曲率和动力学数值核对。

@@ -1,5 +1,33 @@
 # yinnet-codex 分支记录
 
+## 2026-12-17　Q101、Q105 跨分支复核
+
+在 `agent/yinnet-codex@a105436` 上对照 `agent/mac-claude@ba755de`，共同基线 `28de269`。[声明裁决、阈值口径和初值对照](../q101/cross-review.md) · [证明依赖与复现](../q101/record.md)。X101–107、Q106–107 沿用 Mac 归属。下表供合并时登记，X201–231 保持原编号。
+
+| 编号 | 待登记内容与状态 | 证明与核验 |
+|---|---|---|
+| X232 | CONFIRMED。硬行的 Frobenius 解为 $Q=P_K(I)$。若 $Q$ 到 $I$ 的最早可行比例为 $\tau$，全部约束引起的修正至多 $\tau d_K$，任一核范数解距总体线段至少 $(1-\tau^2)d_K/2$ | [B1](../q101/sampling.md) · [位移及逐列计数](../q101/displacement.md) · [352 份](../checks-indep/out/q106_archive.csv) |
+| X233 | CONFIRMED。全空间内点、共同恢复、共同最优点依次蕴含，逆向分别有种子 112、130 及八行例子。均匀八位硬层的闭半空间深度恰为 $1/8$ | [几何与证书](../q101/sampling.md) · [脚本](../checks-indep/q106_archive.py) · [结果](../checks-indep/out/q106_archive.txt) |
+| X234 | CONFIRMED。定理 R 的硬行内点和实际联合流内部方向下，可见残差有至二阶的展开，余项 $O(\alpha^{-3})$，保留选点与守恒差。具体平衡存档的入口只作数值诊断 | [推导](../q101/second-order.md) · [轨迹](../checks-indep/out/q107_second.csv) · [入口](../checks-indep/out/q107_second_entry.csv) · [初值](../checks-indep/out/q107_initial.csv) |
+| X235 | CONFIRMED。原分布同迹进度的正反修正，Frobenius 路径为 $(-32/15,8/15)\lambda$，核范数路径为 $(-4/3,4/3)\lambda$，差与两流的 $1/\alpha$ 系数差相同 | [路径全局性及组间坐标](../q101/regularization-path.md) · [约化 KKT](../checks-indep/out/q107_paths.csv) |
+| X236 | CONFIRMED 条件式，REFUTED 一般 C′。两者均选到内部时，全 $W$ 等式要求联合流偏离中点时对称残差仅跨组，核范数路径偏离中点时反对称残差仅跨组，二者合起来充要。组内反对称残差均非零时可确定核范数路径的选点 | [判据](../q101/regularization-path.md) · [八位与四位反例](../q101/counterexamples.md) · [积分](../checks-indep/out/q107_examples.txt) · [路径选点](../checks-indep/out/q107_selection.txt) |
+| X237 | CONFIRMED。均匀总体七块线性响应，正进度紧区间内直接流和严格平衡联合流的相对稀释算子分别为恒等和反对称投影 | [证明 §5](../q101/q21-proposal.md) · [七块及 13 组对照](../checks-indep/out/q101_cross_q21.txt) |
+
+### 分歧与编号对照
+
+| 编号 | 来源与修正 |
+|---|---|
+| D202 | X106 对应 X201、X231。变分夹逼成立。有限非对称扰动下的完全平坦、代理最优点等价均 REFUTED。见[极因子二阶例](../q101/local.md)和[352 份复核](../checks-indep/out/q101_cross_local.txt) |
+| D203 | X105 对应 X205–206、X229–230、X232–233。把入锥等同恢复、将第六档后投影视为总可行均 REFUTED。138 份投影不可行。Mac 跨档并非全嵌套，7.104 是 200 份严格内点的插值，三个 5% 风险阈值为 4、6、9。见[口径](../q101/cross-review.md) |
+| D204 | X107 对应 X207、X234–236。Mac 所写总体残差缺投影后的对角项。平衡中点的旧二阶式缺 $-\Pi_W(S^2+A^2/2)$，REFUTED。$k=11$ 标量系数为 2.59279，旧式为 2.83301。见[反例](../q101/counterexamples.md)。不影响 C6 |
+| X101–104 | X101 由 X203–204 的实际轨迹与反序例界定范围。X102 对应 X210。X103、X104 的七块及局部稀释对应 X237，永久消退保留 Q204。Mac 早期“总体线段 C5”应作 C13，旧上下文编号另见下表 |
+
+### 合并建议
+
+- Q106 的典型位移与长尾分布、Q21 的全轨迹小初值极限、一般平衡起点的进入判定均 INCONCLUSIVE。Q107 保留两组内反对称项同时消失且缺少配对结构时的路径选点问题。下一步见[裁决 §4](../q101/cross-review.md)。
+- `CLAUDE.md` 和 `review/03-assessment.md` 中的 X8 限定到观察进度。两流在极限都可能误选。文献部分依[Q105 §10](../q105/literature.md)更正 Gunasekar 的全局性说法、OV 与 QK 的模型区分、已有负迁移与路径距离先例。Q107 不主张文献优先权。
+- 日志候选为“复核 Mac X101–107，补充锥投影和三类恢复条件，证明联合流二阶残差、显式路径差的适用范围和七块响应，给出等权反例，更新 Q105 文献边界”。
+
 ## 2026-12-16
 
 在[研究进展图](../../structure.md)保留三条问题线，按[Q101 主报告](../q101/README.md)、[Q105 文献定位](../q105/literature.md)和[多进程探索记录](../q101/record.md)更新证据。原问题与 X101 来自 `agent/mac-claude@53132e3` 的 `review/agents/mac-claude.md` §1、§3、§5。可用 `git show 53132e3:review/agents/mac-claude.md` 读取。以下为本分支待合并条目，状态按证明和证据类型分别标注。
