@@ -1,0 +1,29 @@
+D204 / X234: balanced factored flow, k=16, U0 = V0 = sqrt(0.5) [I; 0] (H=16), targets [64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0]
+  seed 100: |Y*|=3.037 Kmin=0.126 |e1|=10.867 |e2 old|=128.14 |e2 new|=137.65 |diff|=11.11
+     a=64: b=+0.0021 1-term 3.14e-01 old 1.31e-01 new 1.17e-01 | a^2 e-resid vs old 0.662 new 0.592
+     a=128: b=+0.0022 1-term 1.20e-01 old 2.88e-02 new 2.16e-02 | a^2 e-resid vs old 0.290 new 0.218
+     a=256: b=+0.0022 1-term 5.41e-02 old 8.28e-03 new 4.60e-03 | a^2 e-resid vs old 0.167 new 0.093
+     a=512: b=+0.0022 1-term 2.58e-02 old 2.97e-03 new 1.08e-03 | a^2 e-resid vs old 0.120 new 0.044
+     a=1024: b=+0.0022 1-term 1.26e-02 old 1.23e-03 new 2.61e-04 | a^2 e-resid vs old 0.099 new 0.021
+     a=2048: b=+0.0022 1-term 6.25e-03 old 5.56e-04 new 6.44e-05 | a^2 e-resid vs old 0.090 new 0.010
+  seed 101: |Y*|=2.844 Kmin=0.117 |e1|=9.390 |e2 old|=113.55 |e2 new|=115.49 |diff|=3.75
+     a=64: b=-0.0014 1-term 2.91e-01 old 1.03e-01 new 9.92e-02 | a^2 e-resid vs old 0.534 new 0.516
+     a=128: b=-0.0014 1-term 1.17e-01 old 2.28e-02 new 2.10e-02 | a^2 e-resid vs old 0.238 new 0.219
+     a=256: b=-0.0014 1-term 5.24e-02 old 5.43e-03 new 4.45e-03 | a^2 e-resid vs old 0.113 new 0.093
+     a=512: b=-0.0014 1-term 2.50e-02 old 1.59e-03 new 1.04e-03 | a^2 e-resid vs old 0.066 new 0.043
+     a=1024: b=-0.0014 1-term 1.23e-02 old 5.64e-04 new 2.52e-04 | a^2 e-resid vs old 0.047 new 0.021
+     a=2048: b=-0.0014 1-term 6.07e-03 old 2.33e-04 new 6.21e-05 | a^2 e-resid vs old 0.039 new 0.010
+  seed 102: |Y*|=2.478 Kmin=0.152 |e1|=6.664 |e2 old|=60.15 |e2 new|=61.15 |diff|=3.94
+     a=64: b=-0.0090 1-term 1.98e-01 old 5.92e-02 new 5.62e-02 | a^2 e-resid vs old 0.413 new 0.392
+     a=128: b=-0.0090 1-term 8.22e-02 old 1.26e-02 new 1.06e-02 | a^2 e-resid vs old 0.176 new 0.148
+     a=256: b=-0.0090 1-term 3.82e-02 old 3.70e-03 new 2.38e-03 | a^2 e-resid vs old 0.103 new 0.066
+     a=512: b=-0.0090 1-term 1.85e-02 old 1.40e-03 new 5.68e-04 | a^2 e-resid vs old 0.078 new 0.032
+     a=1024: b=-0.0090 1-term 9.10e-03 old 6.24e-04 new 1.39e-04 | a^2 e-resid vs old 0.070 new 0.015
+     a=2048: b=-0.0090 1-term 4.52e-03 old 2.98e-04 new 3.43e-05 | a^2 e-resid vs old 0.066 new 0.008
+  seed 103: |Y*|=1.894 Kmin=0.143 |e1|=5.169 |e2 old|=50.06 |e2 new|=50.46 |diff|=1.83
+     a=64: b=-0.0062 1-term 2.16e-01 old 6.61e-02 new 6.44e-02 | a^2 e-resid vs old 0.434 new 0.423
+     a=128: b=-0.0062 1-term 8.83e-02 old 1.33e-02 new 1.24e-02 | a^2 e-resid vs old 0.175 new 0.162
+     a=256: b=-0.0062 1-term 4.08e-02 old 3.36e-03 new 2.74e-03 | a^2 e-resid vs old 0.088 new 0.072
+     a=512: b=-0.0062 1-term 1.97e-02 old 1.06e-03 new 6.50e-04 | a^2 e-resid vs old 0.056 new 0.034
+     a=1024: b=-0.0062 1-term 9.67e-03 old 4.15e-04 new 1.59e-04 | a^2 e-resid vs old 0.044 new 0.017
+     a=2048: b=-0.0062 1-term 4.80e-03 old 1.87e-04 new 3.92e-05 | a^2 e-resid vs old 0.039 new 0.008

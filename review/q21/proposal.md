@@ -1,6 +1,6 @@
 # Q21 形式化与多 agent 推进提案
 
-> **版本** v1，2026-12-16，`agent/mac-claude`（基于 `53132e3`；Q21 锚点脚本与输出尚未提交）。
+> **版本** v1，2026-12-16，`agent/mac-claude`（基于 `53132e3`；Q21 锚点脚本与输出随 `dbf500c` 提交）。
 > **用途**：下一阶段理论推进的指令提示。编排者按 §0 与 §8 开启 subagent。每个探索 subagent 的 prompt = §5 全文 + §6 中对应轨道全文。所有"成功"都要经过 §7 的独立复核才算数。
 > **入口文件**：锚点脚本 `review/checks-indep/q21/q21_anchor.py`，输出 `review/checks-indep/out/q21_*`；进度与登记 `review/agents/mac-claude.md`。
 
@@ -631,15 +631,17 @@ $\kappa_c(\alpha)$ 与 $K_c(\alpha)$ 的取值（详表见 `out/q21_rates.txt`�
 | 轨道 | 探索者 | 路径与状态 | 报告 | 复核 | 备注 |
 |---|---|---|---|---|---|
 | T1 | — | 未开始 | — | — | A4 待复核 |
-| T2 | — | 未开始 | — | — | A1、A2 待复核 |
-| T3 | — | 未开始 | — | — | A3、A6 待复核 |
-| T4 | — | 未开始 | — | — | A5 待复核 |
+| T2 | yinnet（X210） | 由 yinnet 独立证明（首达律，单项 7.5034%） | `agent/yinnet-codex@152a585:review/q101/start-risk.md` | 跨分支 CONFIRMED | A1、A2 与 X210 等价 |
+| T3 | yinnet（X237） | 七块响应与局部稀释已证（正进度紧区间）；全轨迹未证 | `agent/yinnet-codex@152a585:review/q101/q21-proposal.md` §5 | 跨分支 CONFIRMED（局部） | A3 "<2%" 应为约 2% |
+| T4 | — | 未开始（yinnet 改记为 Q204：首次全对到永久全对） | — | — | A5 待复核 |
 | T5 | — | 未开始 | — | — | — |
 | T6 | — | 未开始 | — | — | 可选 |
-| T7 | subagent（mac-claude 会话） | 探索完成（2026-12-16） | `reports/T7-Q105-literature.md` | 未复核 | 与 Q105 合并；结论摘要见 `../q101/q101-theory.md` §7 |
-| T8 | mac-claude（Q101） | 部分 SUCCESS-claimed：A7 的后期部分推广为定理 C/C′，数值验证到二阶；早期部分（Q21）未动 | `../q101/q101-theory.md` §5–§6 | 未复核 | A7 待复核；定理 C/C′ 拟登记 X107，严格化见 Q107 |
+| T7 | subagent（mac-claude 会话） | 探索完成（2026-12-16）；两条概括被否定 | `reports/T7-Q105-literature.md` | yinnet 复核（`review/q105/literature.md` §10） | Gunasekar 的全局性、"都是核范数更好"已更正，见 `../q101/q101-theory.md` 勘误 E9 |
+| T8 | mac-claude（Q101）+ yinnet | 首项有条件成立（yinnet 定理 R）；原二阶式 FAIL（D204），改正式由 yinnet X234 给出，Mac X108 数值确认；C′ 一般形式 FAIL | `../q101/q101-theory.md` §5–§6、`../q101/cross-review-mac.md` §6.2 | 跨分支复核 | 平衡轨迹的入口认证与 NPOINT 未完成 |
 
-**已排除路径**（FAIL 记录，写明轨道、路径和原因）：暂无。
+**已排除路径**（FAIL 记录，写明轨道、路径和原因）：
+- T8：`ba755de` 的二阶式 $e_2=\mathcal K^{-1}(e_1+\operatorname{Sym}e_1+Q)$。原因：逐阶匹配时丢掉了"一阶 Gram 修正 × 一阶数据力"项 $-\Pi(S^2+A^2/2)$（D204；X108 数值确认）。
+- T8："流 − 路径与参数化无关"的一般形式。原因：两流和两路径的组间选点可以不同（yinnet `counterexamples.md`，k=28 与四位例）。
 
 ---
 
@@ -661,4 +663,6 @@ $\kappa_c(\alpha)$ 与 $K_c(\alpha)$ 的取值（详表见 `out/q21_rates.txt`�
 - T7 对应 Q105；
 - T8 对应 Q101(c)。
 
-**轨道结果的登记**：X105–X107 与 Q106、Q107 已由 Q101 占用（见 `../agents/mac-claude.md` §7）。轨道产生的新确认结论从 X108 起编号；新的开放子问题从 Q108 起编号。
+**轨道结果的登记**：X105–X107 与 Q106、Q107 已由 Q101 占用（见 `../agents/mac-claude.md` §7）；X108、Q108 已由跨分支复核占用（2026-12-16，见 `../q101/cross-review-mac.md` §9）。轨道产生的新确认结论从 X109 起编号；新的开放子问题从 Q109 起编号。
+
+**跨分支进展（2026-12-16）**：yinnet 分支（`agent/yinnet-codex@152a585`）已覆盖本提案的部分轨道：A1–A2（T2）由其 X210 证明；A3 的七块与 A7 的局部稀释（T3、T8 前半）由其 X237 证明；T4 的永久清除改记为其 Q204；T7 已由其 `review/q105/literature.md` §10 复核。A3–A6 中"σ=0.354 与 σ→0 相差不到 2%"应为约 2%（1.954 对 1.912），全轨迹普适性仍待证（T1）。认领轨道前先对照 `../agents/mac-claude-structure.md`。

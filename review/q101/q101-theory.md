@@ -7,7 +7,20 @@
 - 脚本：`../checks-indep/q101/q101_threshold.py`（`bounds | cone | solve k... | flows k [seeds] | summary`）。
 - 输出：`../checks-indep/out/q101_*`。
 - 定理 A、B 的证明是严格的，数值核对全部通过；定理 C 是形式渐近展开，有数值验证但缺严格证明。
-- 全部结论都待独立复核（按 `../q21/proposal.md` §7 的协议）。
+- ~~全部结论都待独立复核~~ 2026-12-16 已经过 yinnet 跨分支复核（`agent/yinnet-codex@152a585`），勘误见下框，回应与综合见 `cross-review-mac.md`。
+
+> **勘误（2026-12-16，对照 `agent/yinnet-codex@152a585:review/q101/cross-review.md`；正文中对应处标 [E#]）**
+>
+> - **E1（推论 A，D202）**："核范数最大间隔 = 去掉 $S$ 惩罚的 Frobenius 最大间隔"只是二阶近似，不是最优点等价。k=1 时代理解 $G_0$ 错 1536 项，$G_*$ 错 1404 项，误选集合相差 500 项。定理 A 的夹逼不等式本身不受影响。
+> - **E2（记号）**：总体最大间隔解集 $\{I+bT\}$ 在共享登记表中是 **C13**，不是 C5（C5 是残差收敛）。
+> - **E3（D203）**："k≥6 时 $G_F=P_K(I)$" 错。本文自己的存档就记录了 k=6 的种子 100、118、126 和 k=7 的种子 108 投影不可行，352 份中共 138 份不可行。B1 的条件式（投影可行时 $G_F=P_K(I)$）本身成立；修正界见 yinnet X232。
+> - **E4（B2）**："$G_*$ 位移停在 O(1)，在 $k_c$ 一次性跳回"不成立。0.536 混入了沿 $T$ 的自由选点；到总体线段的距离中位数在 k=8 时为 0.126，随 k 连续收缩（`../checks-indep/out/q101_crosscheck_archive.txt`）。另外"入锥"要分三个事件：$C_0$（$I\in K$）、$C_1$（两个解集同时恢复）、$C_2$（relint）。三者依次被后者蕴含，逆命题都不成立（k=8 的种子 112、130 满足 $C_0$ 但不满足 $C_2$）。
+> - **E5（D204）**：§5 的二阶式漏了 $-\Pi(S^2+A^2/2)$。平衡且 $b=0$ 时，正确式为 $e_2=\mathcal K^{-1}[e_1+\operatorname{Sym}e_1+Q(e_1,e_1)-\Pi(S^2+A^2/2)]$，一般式见 yinnet `second-order.md` 式 (1)。Mac 用自己的积分器做了独立确认（X108，`cross-review-mac.md` §6.2）。首项 $e_1$ 和 C6 不受影响。
+> - **E6（C′）**："流 − 路径与参数化无关"、"联合 − 直接 = 两路径之差"只在原总体的 15、51 两个坐标上成立（X235）。在一般样本的整个可见空间上，还需要两种选点条件（X236），反例见 yinnet `counterexamples.md`（k=28、四位例）。
+> - **E7（总体 $Y_*$）**：报告总体的残差应为 $Y_*=\Pi[\lambda E_{15}+\log(1-\gamma^2)E_{55}]$。只读 15、51 两个坐标时结论不变。
+> - **E8（Wendel）**：Wendel 和 Wagner–Welzl 都不覆盖按查询分层、无放回的相关离散行，$k_c\approx6.8$ 只是启发式。经验量是 $C_2$ 的 50% 点 7.104。
+> - **E9（文献，§7）**：Gunasekar 2018 v3 的 Thm 7 只保证因子的一阶驻点，不能算"因子化 → 全局核范数"的一般先例；在 (I) 下的全局结论见 yinnet X217。"已有泛化比较都是核范数更好"不成立（Lin–Chen–Xu Thm 2 有负间隔例）。Q107 的文献优先权未定。
+> - **E10（定理 C 的适用范围）**：首项要求 $C_2$、内部选点 $|b_\infty|<1$ 和入口条件。平衡初值（$\Delta=0$）不满足 yinnet 的惯性条件 (I)，本文 §5 的平衡存档轨迹没有入口认证，只能算数值证据。
 
 ---
 
@@ -17,23 +30,23 @@
    $$\operatorname{tr}G\;\le\;\|G\|_*\;\le\;\operatorname{tr}G+\tfrac12\operatorname{tr}(A^\top P^{-1}A).$$
    - 二阶系数在 $P$ 的特征基下是 $\sum_{i<j}2\tilde A_{ij}^2/(p_i+p_j)$。
    - 核范数的 KKT 对偶矩阵是 $\operatorname{polar}(G)=I+\Omega+O(A^2)$，它的**对称无迹分量为零**（到 $O(A^2)$）。Frobenius 的对偶矩阵是 $G$ 本身。
-   - 所以核范数最大间隔就是加权 Frobenius 族在 $S$ 方向取权重 $w=0$ 的一端，$A$ 按 $2/(p_i+p_j)$ 重新加权。
+   - 所以核范数最大间隔就是加权 Frobenius 族在 $S$ 方向取权重 $w=0$ 的一端，$A$ 按 $2/(p_i+p_j)$ 重新加权。**[E1：这只在二阶意义下成立，最优点并不等价]**
    - 试点全部 352 个 $G_*$（k=1–16，32 个种子）都满足适用条件 $\operatorname{Sym}G_*\succ0$。
 2. **定理 B（阈值，精确）**：记 $K$ 为抽到的最难层（$d=2$）比较张成的锥。
    - $G_F=I\iff I\in K\iff\min\|G\|_*=8$。
-   - 若 $I\in\operatorname{relint}K$，且 $K$ 张满 $T^\perp$（63 维；relint 的种子在数值上全部满足），核范数最优集就是线段 $\{I+bT:|b|\le1\}$，与报告 C5 的总体结论相同，与样本无关。
-   - 阈值以下，只要 $P_K(I)$ 可行就有 $G_F=P_K(I)$；而且总有 $\|G_F-I\|^2\le8-\|G_F\|^2$。核范数没有这样的控制。
+   - 若 $I\in\operatorname{relint}K$，且 $K$ 张满 $T^\perp$（63 维；relint 的种子在数值上全部满足），核范数最优集就是线段 $\{I+bT:|b|\le1\}$，与报告 C13 的总体结论相同，与样本无关 [E2]。这里的条件是 $C_2$，比 $C_0$（$I\in K$）强 [E4]。
+   - 阈值以下，只要 $P_K(I)$ 可行就有 $G_F=P_K(I)$（可行与否须逐份检查，352 份中 138 份不可行 [E3]）；而且总有 $\|G_F-I\|^2\le8-\|G_F\|^2$。核范数没有这样的控制。
 3. **阈值的位置**：
-   - 最难层的仿射维数 $D'=62$。Wendel 公式给出临界值约 $N_c\approx2D'=124$ 条最难比较，即 $k_c\approx6.8$。实测 50% 跨越在 $k\approx7.1$。
-   - **误选**：$G_F$ 的位移随 k 连续收缩，误选在 **k=4** 消失；$G_*$ 的位移一直停在 O(1)，在 k=8 的非锥种子上，值差只有 0.005，位移仍有 0.54。零星误选持续到 k=6，在 $k_c$ 处随锥条件成立而一次性消失。
+   - 最难层的仿射维数 $D'=62$。Wendel 公式给出临界值约 $N_c\approx2D'=124$ 条最难比较，即 $k_c\approx6.8$（启发式 [E8]）。实测 $C_2$ 的 50% 跨越在 $k\approx7.1$。
+   - **误选**：$G_F$ 的位移随 k 连续收缩，误选在 **k=4** 消失。~~$G_*$ 的位移一直停在 O(1)，在 k=8 的非锥种子上，值差只有 0.005，位移仍有 0.54。零星误选持续到 k=6，在 $k_c$ 处随锥条件成立而一次性消失。~~ **[E4]** $G_*$ 到总体线段的距离也连续收缩（k=4/6/8 为 0.729/0.456/0.126），只是比 $G_F$ 慢约 1.3–2 倍；0.54 主要来自沿 $T$ 的自由选点。零星误选持续到 k=6。
    - 试点 k=1 只有约 19 条最难比较，约为阈值的 15%。
 4. **定理 C（广义命题 C）**：在区间 (i)，即 $I\in\operatorname{relint}K$ 时：
    - 直接流的残差指数收敛到最难层残差 $Y_*$；
-   - 联合流满足 $\alpha\,(P_V\Delta-Y_*)\to\mathcal K^{-1}P_V\operatorname{Sym}(Y_*)$，二阶修正也已给出。
-   - 报告的 C6 是 $Y_*=\lambda E_{15}$ 的特例，常数正是 $\tfrac{4\lambda}{5\alpha}$。
-   - 在 k=12/16/32 的有限样本上逐种子验证：α=256 时两项展开的最大相对误差为 4.1%/1.4%/0.9%，方向余弦 ≥0.9997。
+   - 联合流满足 $\alpha\,(P_V\Delta-Y_*)\to\mathcal K^{-1}P_V\operatorname{Sym}(Y_*)$（要求 $C_2$、内部选点和入口条件 [E10]）。~~二阶修正也已给出~~ 原二阶式有误，已改正 [E5]。
+   - 报告的 C6 是这一首项在原总体上的特例（$Y_*$ 的完整形式还含 $E_{55}$ 项，读 15、51 坐标时不影响 [E7]），常数正是 $\tfrac{4\lambda}{5\alpha}$。
+   - 在 k=12/16/32 的有限样本上逐种子验证：α=256 时两项展开的最大相对误差为 4.1%/1.4%/0.9%，方向余弦 ≥0.9997。（这一检验分辨不出二阶式的对错；改正后的二阶式在 α≤2048 上按 $1/\alpha$ 收敛，旧式停在平台上 [E5]，见 X108。）
    - 刚过阈值（k=8）时 $\lambda_{\min}(\mathcal K)\to0$、$|Y_*|\to\infty$，出现**临界慢化**。
-   - **定理 C′**：两种流都不沿各自的显式正则化路径走。核范数路径的反向项是 $\tfrac{4\lambda}{3\alpha}$，不是 $\tfrac{4\lambda}{5\alpha}$。但"联合流 − 直接流"恰好等于"核范数路径 − Frobenius 路径"，4/5 = 4/3 − 8/15。已在报告总体上数值核对到 1%。
+   - **定理 C′**（以下等式只在原总体的 15、51 坐标上成立 [E6]）：两种流都不沿各自的显式正则化路径走。核范数路径的反向项是 $\tfrac{4\lambda}{3\alpha}$，不是 $\tfrac{4\lambda}{5\alpha}$。但"联合流 − 直接流"恰好等于"核范数路径 − Frobenius 路径"，4/5 = 4/3 − 8/15。已在报告总体上数值核对到 1%。
 5. **统一（Q101(c) 的精确表述）**：同一个几何事实以两种阶数出现。这个事实是定理 A：核范数在对称无迹方向 $S$ 上曲率为零。
    - **区间 (ii)，$k<k_c$**：平坦性作用在最大间隔问题本身，表现为主阶、持久的方向差，也就是 X101 的误选。
    - **区间 (i)，$k>k_c$**：间隔约束已经把 $S$ 钉住，平坦性只在动力学中以 $+\operatorname{Sym}_0(\Delta)/\alpha$ 出现，表现为次主阶、会衰减的偏差，也就是命题 C。
@@ -160,8 +173,8 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 
 （距离列是非锥种子的中位数，紧约束列是非锥种子的平均数。）
 
-- 当值差 → 0 时，$G_F$ 的位移按 $\sqrt{\text{值差}}$ 连续趋于 0，而且在 k≥6 时恰等于 $\operatorname{dist}(I,K)$。
-- $G_*$ 的位移停在约 0.55，到锥条件成立时才一次性跳到线段 $I+bT$ 上。
+- 当值差 → 0 时，$G_F$ 的位移按 $\sqrt{\text{值差}}$ 连续趋于 0。~~而且在 k≥6 时恰等于 $\operatorname{dist}(I,K)$。~~ **[E3]** 只在 $P_K(I)$ 可行时相等。k=6 的种子 100、118、126 和 k=7 的种子 108 不可行。
+- ~~$G_*$ 的位移停在约 0.55，到锥条件成立时才一次性跳到线段 $I+bT$ 上。~~ **[E4]** 表中 $\|G_*-I\|$ 混入了沿 $T$ 的选点。到线段 $\{I+bT:|b|\le1\}$ 的距离中位数，k=4/6/7/8 依次为 0.729/0.456/0.363/0.126（`q101_crosscheck_archive.txt`），是连续收缩的。
 - $G_*$ 用到更多次难层的紧约束，与"被下一层约束挡住的 LP 顶点"图像一致。
 
 **Wendel 近似.**
@@ -177,10 +190,10 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 | i.i.d. 抽最难行 | N=110 / 124 / 132 / 150 | 0.025 / 0.318 / 0.522 / 0.910 | 0.052 / 0.366 / 0.626 / 0.955（用不同行数） |
 | 试点采样（200 个种子） | k=5 / 6 / 7 / 8 / 9 / 10 | 0.015 / 0.150 / 0.460 / 0.845 / 0.955 / 0.980 | 0.008 / 0.136 / 0.527 / 0.883 / 0.990 / 0.999 |
 
-- 由此，$k_c$ 由 $\mathbb E N_2(k)=256k\cdot16/225\approx18.2k\approx2D'$ 决定，得 $k_c\approx6.8$；实测 50% 跨越在 $k\approx7.1$。
+- 由此，$k_c$ 由 $\mathbb E N_2(k)=256k\cdot16/225\approx18.2k\approx2D'$ 决定，得 $k_c\approx6.8$；实测 50% 跨越在 $k\approx7.1$。**[E8]** 这只是启发式，抽样是按查询分层、无放回的，不满足 Wendel 的条件。带置信保证的阈值见 yinnet X205：5% 风险下直接 4、联合 6、同时恢复 9。
 - **推广到两组各 n 位**（外推：只核对了 n=2–5 的张成维数，没有核对锥概率）：
   $$k_c\approx\frac{2(4n^2-2)(2^n-1)^2}{4^nn^2}$$
-  n=2–5 时依次为 3.9、5.8、6.8、7.4，n→∞ 时趋于 8。原因是维数（约 $4n^2$）与每个 query 中最难负样本的比例（约 $n^2/4^n$）抵消，所以阈值几乎不随 n 变。
+  n=2–5 时依次为 3.9、5.8、6.8、7.4，n→∞ 时趋于 8。（与 yinnet X206、X229 证明的组宽增长临界整数 8 一致：k=8 时全对概率趋于 1，恢复则需要 9。）原因是维数（约 $4n^2$）与每个 query 中最难负样本的比例（约 $n^2/4^n$）抵消，所以阈值几乎不随 n 变。
 
 ---
 
@@ -229,6 +242,9 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 1. **直接流**：$e=O(e^{-\lambda_{\min}(\mathcal K)\alpha})+O(e^{-\alpha/2})$，后一项来自次难层。$T$ 分量冻结在有限值，相对值 → 0。
 2. **平衡的联合流**：
    $$e=\frac{e_1}{\alpha}+\frac{e_2}{\alpha^2}+O(\alpha^{-3}),\qquad e_1=\mathcal K^{-1}P_V\operatorname{Sym}(Y_*),\qquad e_2=\mathcal K^{-1}\big(e_1+P_V\operatorname{Sym}e_1+Q(e_1,e_1)\big).$$
+   **[E5] 上式的 $e_2$ 有误。** 第 4 步把"一阶 Gram 修正 × 一阶数据力"当成了高阶项丢掉了。平衡且 $b_\infty=0$ 时的正确式为
+   $$e_2=\mathcal K^{-1}\big[e_1+\operatorname{Sym}e_1+Q(e_1,e_1)-\Pi(S^2+A^2/2)\big],\qquad S=\operatorname{Sym}Y_*,\ A=\operatorname{Skew}Y_*,$$
+   一般式（含 $\mathcal S_B$、守恒差 $\Delta$ 与两侧 Gram 修正）见 yinnet `second-order.md` 式 (1)。
    其中 $Q(h,h)=4\kappa_3^{w}(X,\langle X,h\rangle,\langle X,h\rangle)$ 是数据力的二阶项。
    - $T$ 分量的相对值 $b=\beta/\alpha$ 收敛到常数 $b_\infty$，即平坦面上的坐标。
    - 若 $b_\infty\ne0$，把 $\mathcal K$ 换成 $\mathcal S_b\mathcal K$，其中 $\mathcal S_b(Z)=\tfrac12[(I+bT)Z+Z(I+bT)]$。
@@ -247,7 +263,7 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 这和 Q21 提案的稀释引理（A7）是同一条式子，只是把展开点从 $\alpha I$ 换成了 $\alpha I+Y_*$。
 
 **命题 C 是特例.**
-- 报告的总体（γ>0）的最难层残差为 $Y_*=\lambda E_{15}$，其中 $\lambda=2\operatorname{artanh}\gamma$。在 $Y_*$ 处，倾斜权重被 $e^{-\langle X,Y_*\rangle}$ 精确抵消，所以 $w$ 是均匀的，$\mathcal K=8\,\mathbb E[X\otimes X]=2\mathcal H$。
+- 报告的总体（γ>0）的最难层残差在 15、51 坐标上为 $\lambda E_{15}$，其中 $\lambda=2\operatorname{artanh}\gamma$。**[E7]** 完整形式是 $Y_*=\Pi[\lambda E_{15}+\log(1-\gamma^2)E_{55}]$；代入二阶式时必须保留对角项。在 $Y_*$ 处，倾斜权重被 $e^{-\langle X,Y_*\rangle}$ 精确抵消，所以 $w$ 是均匀的，$\mathcal K=8\,\mathbb E[X\otimes X]=2\mathcal H$。
 - 在 $\{15,51\}$ 上，$\mathcal K=\tfrac18\begin{pmatrix}4&1\\1&4\end{pmatrix}$，$z_+$ 方向的特征值为 5/8。
 - 于是 $e_1=\dfrac{\lambda/2}{5/8}\,(E_{15}+E_{51})=\tfrac45\lambda\,(E_{15}+E_{51})$，即 $G_{15}-\lambda=G_{51}=\tfrac{4\lambda}{5\alpha}$，正是 C6。
 - 跨组元素在 $\mathcal S_b$ 下的因子是 $1+b(T_{11}+T_{55})/2=1$，所以 C6 的常数与 $b_\infty$ 无关。
@@ -276,7 +292,7 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 - 路径 $\min L+\mu R$ 的 KKT 条件为 $F=\mu\nabla R(G)$。在 $\alpha I$ 附近，$F/f=I+\mathsf H_R(Y)/\alpha+\dots$，其中 $\mathsf H_R$ 是 $R$ 在 $I$ 处的归一化 Hessian：Frobenius 为 $\mathrm{Id}$，核范数为 $\mathsf P_{\rm Skew}$（来自定理 A 第 3 条的 $\Omega$）。由此
   $$e_{\rm path}=-\frac{\mathcal K^{-1}\mathsf H_R\,P_VY_*}{\alpha},\qquad e_{\rm flow}=\frac{\mathcal K^{-1}(\mathrm{Id}-\mathsf H_R)\,P_VY_*}{\alpha}.$$
 - 所以：
-  - 两种参数化都有 $e_{\rm flow}-e_{\rm path}=\mathcal K^{-1}P_VY_*/\alpha$，**与参数化无关**；
+  - 两种参数化都有 $e_{\rm flow}-e_{\rm path}=\mathcal K^{-1}P_VY_*/\alpha$，**与参数化无关**（**[E6]** 这一形式在一般样本上不成立；它默认两流和两路径都选在中点。原总体的 15、51 坐标由 X235 证明，一般可见空间的充要条件见 X236）；
   - 联合流 − 直接流 = 核范数路径 − Frobenius 路径 = $\mathcal K^{-1}P_V\operatorname{Sym}(Y_*)/\alpha$。
 - 在报告总体（γ=0.2）上，用 Newton 法直接解路径的 KKT 方程（`q101_paths.py`，残差 ≤3e-7），以 $\alpha(G_{15}-\lambda)/\lambda$ 和 $\alpha G_{51}/\lambda$ 读数：
 
@@ -310,11 +326,11 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 |---|---|---|---|
 | 早期（α ≲ 几） | 初值 Gram 各向异性 | 冻结的相对各向异性，只由数据曲率消除，衰减 $e^{-\int\kappa}$ | Q21 / X102–X104（A7） |
 | 后期，区间 (ii)：$I\notin K$（$k<k_c$） | 最大间隔问题本身在 $S$ 上不定（LP 型） | **主阶**方向差 $G_*\ne G_F$，在 $S$ 上 O(1)，持久，产生误选 | X101 + 定理 B、B1、B2 |
-| 后期，区间 (i)：$I\in\operatorname{relint}K$（$k>k_c$；总体） | 间隔问题已钉住 $S$，只剩 $T$ 平坦 | 方向都是 $I$（因子化取 $I+b_\infty T$）；**次主阶**差 $e_1/\alpha$，衰减 | 命题 C（C5、C6）+ 定理 C |
+| 后期，区间 (i)：$I\in\operatorname{relint}K$（$k>k_c$；总体） | 间隔问题已钉住 $S$，只剩 $T$ 平坦 | 方向都是 $I$（因子化取 $I+b_\infty T$）；**次主阶**差 $e_1/\alpha$，衰减 | 命题 C（C13、C6）+ 定理 C |
 
 精确的联系：
 - 定理 C′ 把"次主阶隐式偏好"与显式正则化联系起来：单条流不沿自己的路径走，但两种参数化的差等于两条路径的差（§5.1）。
-- 命题 C 的 C5（核范数最优集为 $I+bT$）是定理 B 第 3 条的总体情形。
+- 命题 C 的 C13（核范数最优集为 $I+bT$）是定理 B 第 3 条的总体情形 [E2]。
 - C6 是定理 C 在 $Y_*=\lambda E_{15}$ 时的 $e_1$。
 - 两个区间由同一个锥条件 $I\in K$ 分开；它在总体中自动成立，在有限样本中按 Wendel 型相变成立。
 - 两种平坦都来自定理 A，即核范数在 $\operatorname{Sym}G\succ0$ 区域对 $S$ 的零曲率：
@@ -334,10 +350,10 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 
 | 论断 | 判断 | 关键出处 |
 |---|---|---|
-| 因子化 → 核范数最大间隔，直接 → Frobenius | **已知** | Gunasekar et al. 2018（ICML，Thm 7，带条件，最早出处）；Lyu & Li 2020（KKT 点）；Soudry 2018。Tarzanagh 2023 Thm 2 是正则化路径而非 GD；Sheen 2024 的假设本设定不满足 |
+| 因子化 → 核范数最大间隔，直接 → Frobenius | **已知**（**[E9]** 已知的是 KKT 或驻点层面；Gunasekar v3 Thm 7 只给出一阶驻点。(I) 下的全局结论见 yinnet X217） | Gunasekar et al. 2018（ICML，Thm 7，带条件，最早出处）；Lyu & Li 2020（KKT 点）；Soudry 2018。Tarzanagh 2023 Thm 2 是正则化路径而非 GD；Sheen 2024 的假设本设定不满足 |
 | PSD 上核范数 = 迹 | 已知（教科书） | Gunasekar 2018 Remark 2 等 |
 | 定理 A 的局部展开与"对 $S$ 平坦"，以及用它同时解释非唯一与泛化变差 | **未见先例** | 同族机制：Braun–Hashimoto–Imaizumi 2026（谱几何下对偶平坦 → 非唯一 → 泛化优劣随数据翻转；只读了相关章节） |
-| 核范数解单比特泛化**更差** | 未见先例；已有比较都是相反方向（目标低秩或与测试对齐时核范数更好） | Woodworth 2020、Huang 2025、Ma 2026 |
+| 核范数解单比特泛化**更差** | 未见先例；~~已有比较都是相反方向~~ 多数已有比较是相反方向（目标低秩或与测试对齐时核范数更好），但 Lin–Chen–Xu Thm 2 已有负间隔例 **[E9]** | Woodworth 2020、Huang 2025、Ma 2026 |
 | 锥条件 / Wendel 型阈值（定理 B） | 工具已知，应用未见 | Wendel 1962；Wagner–Welzl 2001（Wendel 值是 P(0∈conv) 的**上界**，平衡分布时取等，与 §3 中实测略低于 Wendel 一致）；Hayakawa–Lyons–Oberhauser 2021（任意分布，含离散：$1/(2\alpha_T)\lesssim N\lesssim3d/\alpha_T$，$\alpha_T$ 为 Tukey 深度） |
 | 次主阶 1/log t 的参数化依赖（命题 C、定理 C、C′） | **未见先例** | 已知的只有主阶速率、Soudry Thm 4 的残差极限、Nacson 2019 的残差有界；最近邻 Moroshko 2020（初值尺度进入隐式偏好，不是数据驱动的反向项） |
 | 早期 Gram 冻结（L2 / A7） | 部分覆盖 | 零件已知（Stöger & Soltanolkotabi 2021；Arora 2019 Thm 3；Jacot 2021；Dai–Karzand–Srebro 2021 的 Schatten-2/L），但相关定理恰好排除了 $F(0)\propto I$ 的退化情形 |
@@ -361,7 +377,7 @@ $$R_w(G)=\tfrac12\big[(\operatorname{tr}G)^2/8+w\|S\|^2+\|A\|^2\big].$$
 
 ## 8. 局限与下一步
 
-**局限**：
+**局限**（2026-12-16 起以勘误框和 `cross-review-mac.md` §8 为准）：
 - 定理 C 是形式渐近展开：用了平衡小初值的极限与逐阶匹配，没有给出余项估计。
 - 区间 (ii) 中 $G_*$ 的位移为什么停在 O(1)，目前只有 LP 顶点的图像和数值，没有下界定理。
 - Wendel 只是近似（对角部分不对称、离散、有重复）；一般 n 的 $k_c$ 是外推。

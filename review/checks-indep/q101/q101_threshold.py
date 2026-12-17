@@ -13,7 +13,7 @@ Claims checked here (derivations in review/q101/q101-theory.md):
          polar(G) = I + Omega + O(A^2), Omega_ij = 2 At_ij / (p_i + p_j).
   Thm B  (threshold)        G_F = I  <=>  I in K  <=>  min ||G||_* = 8 (I is a nuclear max-margin point).
          If I in relint K and K spans the 63-dim complement of T, the nuclear optimal set is the segment I + bT,
-         |b| <= 1 (the population result C5), whatever the sample.
+         |b| <= 1 (the population result C13; erratum E2), whatever the sample.
   Thm B1 (Frobenius below threshold)  if P_K(I) satisfies the d >= 3 constraints, G_F = P_K(I); always
          ||G_F - I||_F^2 <= 8 - ||G_F||_F^2  (margin-normalised G_F).  No such bound holds for G_*.
   Wendel  P(I in relint K) ~ P(Bin(N - 1, 1/2) >= D'), D' = 62 (affine dimension of the hardest layer).
@@ -21,7 +21,9 @@ Claims checked here (derivations in review/q101/q101-theory.md):
          Y_* = argmin_{Y in V} sum_{i: d_i = 2} exp(-<X_i, Y>) exists (V = span(K) minus I, T); the direct flow
          has P_V(G - alpha I) -> Y_* exponentially fast, the balanced factored flow has
              alpha * (P_V(G - alpha I) - Y_*) -> Kc^-1 P_V Sym(Y_*),   Kc = 8 Cov_w(X) on V, w_i ~ exp(-<X_i, Y_*>).
-         With the report's population (gamma > 0) Y_* = lambda E_15 and this is C6's 4 lambda / (5 alpha).
+         With the report's population (gamma > 0) the 15/51 entries of Y_* are lambda E_15 and this is C6's 4 lambda / (5 alpha)
+         (full Y_* = Pi[lambda E_15 + log(1 - gamma^2) E_55], erratum E7; the e2 computed in part flows omits
+         -Pi(S^2 + A^2/2), erratum E5 -- see q101_crosscheck.py second).
 
 Parts
   bounds            Thm A on random matrices (exact sandwich, second-order coefficient, polar first order)
