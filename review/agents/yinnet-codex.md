@@ -1,5 +1,21 @@
 # yinnet-codex 分支记录
 
+## 2026-12-18　R5 查询与掩码的联合分布
+
+以 `49fda4c` 的 [R4 总述](../../proposal.md)为起点，对照 [QK-Joint-Law-Checks 原件](../../QK-Joint-Law-Checks/README.md)。来源只含构造、脚本和表。下列解析结论由[本分支复核](../joint-law/README.md)给出。A 至 F 是数据构造名，D₀ 是四边匹配的第二种分配，E、F 对应四环脚本局部名称 A、B。构造 C 与报告命题 C、几何事件 $C_0,C_1,C_2$ 分列。保留 Q204、Q205、Q109–Q112 编号。
+
+| 编号 | 结论及范围 | 可复核依据 |
+|---|---|---|
+| X242 | **复现** 三个原程序及三张表。双因子独立积分复核 B 前十个检查点、E 的变号及 $L=5$ 的混合修复时间。 | [复跑](../checks-indep/joint_replay.py) · [输出](../checks-indep/out/joint_replay.txt) · [双因子](../checks-indep/joint_flow.py) · [读数](../checks-indep/out/joint_flow.txt) |
+| X243 | **已证** A、B 每掩码 16 个查询。A 达 $C_2$，B 在 $C_0$ 外。B 的两个范数解各自唯一且逐行分差均为 1，各错 256 项，严格错误只重合 128 项。 | [静态证书](../joint-law/primary.md) · [整数脚本](../checks-indep/joint_law.py) · [秩与分差](../checks-indep/out/joint_law.txt) |
+| X244 | **已证** B 零打分、相等正标量 Gram 初值下，实际对偶证书的次阶矩阵块选 $r=1/6$，首幂 $\sqrt{5/6}$，256 个方向平局各半正负，晚期直接错 256 项，联合错 384 项。Q205 的可解特例。 | [平局证明](../joint-law/primary.md) · [逐行对偶](../q101/dual-limit.md) · [谱与符号](../checks-indep/out/joint_law.txt) |
+| X245 | **已证** B 仅准对称变化并固定逐行分差时，核范数最优点不新增误选。真正最优位移的对称与反对称部分各自都会改变训练分差。收窄 Q110 的机制解释。 | [受限解](../joint-law/primary.md) · [符号检验](../checks-indep/out/joint_law.txt) |
+| X246 | **已证** 均值为 $I/d$ 的纯硬行分布中，掩码概率与掩码条件下至多四阶符号矩决定是否存在 (I) 初值导致持续误选。三阶不足。 | [四阶判据](../joint-law/README.md) · [X231](../q101/flat.md) · [条件矩](../checks-indep/out/joint_law.txt) |
+| X247 | **已证** E、F 查询、负键、掩码边缘与条件一至三阶矩相同。指定初值下 E 只纠正一次，F 持续错 512 项，均无跨组打分。 | [四环](../joint-law/README.md) · [变号](../joint-law/repair.md) · [核对](../checks-indep/out/joint_flow.txt) |
+| X248 | **已证** 两组各 $4n$ 位，独立均匀选环对再按 E 或 F 选位，所有跨组硬掩码等概率。复制初值后修复时间乘 $n$，晚期误选率分别为 0 与 $1/4$。 | [分块证明](../joint-law/README.md) · [八位块核验](../checks-indep/out/joint_law.txt) |
+| X249 | **已证** C、D₀ 的相同四边匹配，C 的权重为零时指定轨迹持续错 256 项，任意正权时仅一次变号、永久全对。 | [匹配与降维](../joint-law/repair.md) · [枚举](../checks-indep/out/joint_law.txt) |
+| X250 | **已证** 上述平均 logistic 流的永久修复时刻满足 $t_c\sim(6/7)(3/2)^{11/3}\varepsilon^{-11/3}/\log(1/\varepsilon)$。Q204 的结构化案例，未推及均匀小高斯。 | [时间渐近](../joint-law/repair.md) · [数值表](../../QK-Joint-Law-Checks/matching.csv) · [独立读数](../checks-indep/out/joint_flow.txt) |
+
 ## 2026-12-17　理论总述与结论分支树
 
 [理论总述](../../proposal.md)依据 [R4 进展图](../../structure.md)串联训练支持、最大间隔选解与未见决策，区分早期干扰、持续误选和命题 C 的反向残差。文中并列八位抽样、组宽增长与最坏样本的门槛，列出 Q109 的两种 0 对 128 反例和 R5 的七个待验证目标。沿用已有证据编号。

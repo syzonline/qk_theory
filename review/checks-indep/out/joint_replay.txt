@@ -1,0 +1,29 @@
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+primary.py
+Symmetric/skew ranks 33 / 27. Restricted nuclear norm: 5.822496672455779
+A rank 62 / 34, B verified, D errors 256, H_N strict errors 256 and ties 256, J late errors 384.
+Numerical illustration at tau 30 errors 384 max normalized tie offset 7.577897887331406e-05
+matching_check.py
+Integer checks passed. Different assignments: 192
+Targets: sinh(Ac)/L, mc/L, zc-L, mc-11L/3, t_c L exp(-11L/3)
+5.333333333333333 3.6666666666666665 0.4054651081081644 1.4867053963966026 3.7907152309092966
+5 [ 6.17212942  4.24174515  0.7784022   2.87539241 12.36603298]
+10 [5.65755783 3.88913611 0.60357196 2.22469446 7.26543685]
+20 [5.4669524  3.75841724 0.49882088 1.83501155 5.18231604]
+50 [5.38051082 3.6990829  0.44137421 1.62081144 4.2811405 ]
+100 [5.35592801 3.68219591 0.42319075 1.55292468 4.02625479]
+200 [5.34438671 3.67426471 0.41427133 1.51960884 3.90617579]
+500 [5.33769671 3.6696663  0.40897409 1.49981754 3.83635847]
+1000 [5.33550541 3.66815992 0.40721735 1.49325329 3.81344776]
+cycle_check.py
+A: 16 queries per mask, conditional moments 1-3 verified
+   ranks (X, sym X, Z, sym Z) = (60, 35, 59, 34)
+   counts by 10 times H margin = {4: 128, 16: 128}; gradient closure verified
+B: 16 queries per mask, conditional moments 1-3 verified
+   ranks (X, sym X, Z, sym Z) = (60, 34, 59, 33)
+   counts by 10 times H margin = {10: 256}; gradient closure verified
+H test errors: 512/2048, no ties.
+At t>0 B's joint flow stays on the H ray. Both direct flows stay on the I ray. The eventual A result uses the scalar ODE proof.
+primary.csv 256 exact rows
+dynamics.csv 12 rows; max |diff|/max(1,|source|) = 4.376271567352319e-11
+matching.csv 8 rows; max |diff|/max(1,|source|) = 7.903114486349214e-12

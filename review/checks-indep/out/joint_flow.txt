@@ -1,0 +1,10 @@
+B tau 15 errors 256 training margin range 103.22613742060614 105.36641121265376
+B tau 20 errors 384 training margin range 596.9744871769099 599.4576319643063
+B 10 checkpoints, max scaled margin deviation 1.7716779193633513e-10
+A errors at tau=0.1,12 [0, 0]
+C errors at tau=0.1,12 [256, 0]
+D0 errors at tau=0.1,12 [256, 256]
+E errors at tau=0.1,12 [512, 0]
+F errors at tau=0.1,12 [512, 512]
+E log physical crossing time 3.033203894289042
+mixture L=5 log physical crossing time 19.238848859387332 reference 19.238848859406325
